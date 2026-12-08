@@ -1,0 +1,16 @@
+---
+// Live prices from TradingView's free ticker widget. Loads after the page, so it never slows the first view.
+const cfg = { symbols: [{ proName: 'OANDA:XAUUSD', title: 'Gold' }, { proName: 'BITSTAMP:BTCUSD', title: 'Bitcoin' }, { proName: 'TVC:USOIL', title: 'Crude oil' }, { proName: 'FX:EURUSD', title: 'EUR/USD' }, { proName: 'FX:GBPUSD', title: 'GBP/USD' }, { proName: 'FX:USDJPY', title: 'USD/JPY' }],
+  showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'en' };
+---
+<div class="ticker" aria-label="Live market prices" data-cfg={JSON.stringify(cfg)}><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
+<style>.ticker{min-height:46px;border-bottom:1px solid var(--line);background:var(--bg2)}</style>
+<script>
+document.querySelectorAll<HTMLElement>('.ticker').forEach((t) => {
+  const cfg = JSON.parse(t.dataset.cfg!);
+  const light = document.documentElement.dataset.theme === 'light' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches);
+  cfg.colorTheme = light ? 'light' : 'dark';
+  const go = () => { const s = document.createElement('script'); s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js'; s.async = true; s.text = JSON.stringify(cfg); t.querySelector('.tradingview-widget-container')!.append(s); };
+  'requestIdleCallback' in window ? requestIdleCallback(go) : setTimeout(go, 800);
+});
+</script>

@@ -1,0 +1,16 @@
+{
+  "name": "trade-route-web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:static": "astro build && node scripts/relative-links.mjs",
+    "serve": "astro build && astro preview --host"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "astro": "^7.4.14"
+  }
+}

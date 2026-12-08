@@ -1,0 +1,43 @@
+---
+// A form that builds a message and opens WhatsApp. If SITE.signupEndpoint is set, it also POSTs the answers there.
+import { SITE } from '../site';
+type F = { name: string; label: string; type?: string; options?: string[]; required?: boolean; hint?: string };
+interface Props { id: string; heading: string; fields: F[]; consents: string[]; button: string }
+const { id, heading, fields, consents, button } = Astro.props;
+---
+<form class="card waf" data-form={id} data-wa={SITE.whatsapp} data-endpoint={SITE.signupEndpoint} data-heading={heading} novalidate>
+  {fields.map((f) => <label>{f.label}{f.required && ' *'}
+    {f.options ? <select name={f.name} required={f.required}><option value="">Choose…</option>{f.options.map((o) => <option>{o}</option>)}</select>
+      : f.type === 'textarea' ? <textarea name={f.name} rows="4" required={f.required}></textarea>
+      : <input name={f.name} type={f.type || 'text'} required={f.required} autocomplete={f.type === 'tel' ? 'tel' : f.name === 'name' ? 'name' : f.type === 'email' ? 'email' : 'off'} />}
+    {f.hint && <span class="note">{f.hint}</span>}</label>)}
+  {consents.map((c, i) => <label class="check"><input type="checkbox" name={`consent${i}`} required>{c}</label>)}
+  <p class="err" role="alert" hidden></p>
+  <button class="btn btn-acc" type="submit">{button}</button>
+  <div class="done" hidden><h3>Your message is ready</h3><p class="muted">Press send in WhatsApp to finish. Nothing is registered until our team receives it.</p><a class="btn btn-acc" target="_blank" rel="noopener">Open WhatsApp</a><p class="note">Reference: <b class="ref"></b></p></div>
+</form>
+<style>.waf{gap:16px;max-width:640px}.err{color:var(--down);font-weight:700}.done{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px}</style>
+<script>
+document.querySelectorAll<HTMLFormElement>('.waf').forEach((f) => {
+  const KEY = 'trl-form-' + f.dataset.form;
+  try { const s = JSON.parse(sessionStorage.getItem(KEY) || '{}'); for (const k in s) { const el = f.elements.namedItem(k) as HTMLInputElement | null; if (el && el.type !== 'checkbox') el.value = s[k]; } } catch (e) {}
+  f.addEventListener('input', () => { const o: Record<string, string> = {}; new FormData(f).forEach((v, k) => { if (!k.startsWith('consent')) o[k] = String(v); }); try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = f.querySelector<HTMLElement>('.err')!; const bad: string[] = [];
+    f.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => { const ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.setAttribute('aria-invalid', String(!ok)); if (!ok) bad.push(el.type === 'checkbox' ? 'tick every agreement' : (el.closest('label')!.firstChild!.textContent || '').replace(/\s*\*\s*$/, '').trim()); });
+    const tel = f.querySelector<HTMLInputElement>('input[type=tel]'); if (tel && tel.value && tel.value.replace(/\D/g, '').length < 8) bad.push('WhatsApp number with country code');
+    if (bad.length) { err.hidden = false; err.textContent = 'Please fill in: ' + [...new Set(bad)].join(', '); return; }
+    err.hidden = true;
+    const ref = 'TR-' + Date.now().toString(36).toUpperCase().slice(-6);
+    const lines = [f.dataset.heading + ' · ' + ref];
+    f.querySelectorAll<HTMLInputElement>('input:not([type=checkbox]),select,textarea').forEach((el) => { if (el.value) lines.push((el.closest('label')!.firstChild!.textContent || '').replace(/\s*\*\s*$/, '').trim() + ': ' + el.value.trim()); });
+    lines.push('Agreed to all terms on the form.');
+    const text = lines.join('\n');
+    if (f.dataset.endpoint) { try { await fetch(f.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: (() => { const b = new URLSearchParams({ form: f.dataset.form!, ref, text }); new FormData(f).forEach((v, k) => { if (!k.startsWith('consent')) b.append(k, String(v)); }); return b; })() }); } catch (x) {} }
+    const d = f.querySelector<HTMLElement>('.done')!; d.hidden = false;
+    d.querySelector<HTMLAnchorElement>('a')!.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(text)}`;
+    d.querySelector('.ref')!.textContent = ref; d.querySelector('a')!.focus();
+  });
+});
+</script>

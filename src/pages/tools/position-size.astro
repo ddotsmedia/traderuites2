@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+// Contract size = units per 1.0 lot. Brokers differ: check your platform's contract specification and edit if needed.
+const MK = [['XAUUSD', 'Gold (XAUUSD)', 100], ['EURUSD', 'EURUSD and other xxx/USD pairs', 100000], ['BTCUSD', 'Bitcoin (BTCUSD)', 1], ['USOIL', 'Crude oil (USOIL)', 1000], ['CUSTOM', 'Other (enter contract size)', 1]] as const;
+---
+<Base title="Position size calculator" description="Free position size and risk calculator for gold, forex, Bitcoin and oil: find the lot size for your risk and stop loss.">
+<Hero kick="Risk calculator" title="How big should <em>this trade</em> be?" lead="Enter your balance, the share you are willing to lose, and where your stop loss goes. The calculator gives the lot size." />
+<section style="padding-top:8px"><div class="wrap g2">
+  <form class="card calc" id="calc" novalidate>
+    <label>Market<select name="mk">{MK.map(([v, n, c]) => <option value={v} data-c={c}>{n}</option>)}</select></label>
+    <label>Contract size (units per 1 lot)<input name="cs" type="number" inputmode="decimal" value="100" min="0" step="any"></label>
+    <div class="two"><label>Account balance (USD)<input name="bal" type="number" inputmode="decimal" value="1000" min="0" step="any"></label>
+    <label>Risk per trade (%)<input name="risk" type="number" inputmode="decimal" value="1" min="0" max="100" step="any"></label></div>
+    <div class="two"><label>Entry price<input name="entry" type="number" inputmode="decimal" value="2650" step="any"></label>
+    <label>Stop loss price<input name="stop" type="number" inputmode="decimal" value="2640" step="any"></label></div>
+    <label>Take profit price (optional)<input name="tp" type="number" inputmode="decimal" value="2670" step="any"></label>
+  </form>
+  <div class="card out" aria-live="polite">
+    <span class="note">Lot size</span><b class="big" id="lots">—</b>
+    <dl>
+      <div><dt>Money at risk</dt><dd id="usd">—</dd></div><div><dt>Stop distance</dt><dd id="dist">—</dd></div>
+      <div><dt>Possible profit</dt><dd id="gain">—</dd></div><div><dt>Risk to reward</dt><dd id="rr">—</dd></div>
+    </dl>
+    <p class="warn" id="warn" hidden></p>
+    <p class="note">Rounded down to 0.01 lot. Contract sizes differ by broker, so check your platform before trading. Spreads and commissions are not included. This is an educational tool, not advice.</p>
+    <a class="btn btn-line" href="/learn/03-first-risk-rules">Lesson: your first risk rules</a>
+  </div>
+</div></section>
+</Base>
+<style>.calc{gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.out{gap:14px}.big{font:600 clamp(44px,7vw,72px)/1 var(--display);color:var(--acc);font-variant-numeric:tabular-nums}
+.out dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.out dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.out dd{margin:2px 0 0;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}.warn{color:var(--down);font-weight:700}
+@media (max-width:480px){.two{grid-template-columns:1fr}}</style>
+<script>
+const f = document.getElementById('calc') as HTMLFormElement, $ = (id: string) => document.getElementById(id)!;
+const v = (n: string) => parseFloat((f.elements.namedItem(n) as HTMLInputElement).value);
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const KEY = 'trl-calc';
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) { const el = f.elements.namedItem(k) as HTMLInputElement; if (el) el.value = s[k]; } } catch (e) {}
+f.mk.addEventListener('change', () => { const o = f.mk.selectedOptions[0]; f.cs.value = o.dataset.c; f.cs.readOnly = f.mk.value !== 'CUSTOM'; calc(); });
+f.cs.readOnly = f.mk.value !== 'CUSTOM';
+function calc() {
+  const bal = v('bal'), risk = v('risk'), entry = v('entry'), stop = v('stop'), tp = v('tp'), cs = v('cs');
+  const money = bal * risk / 100, dist = Math.abs(entry - stop), w = $('warn');
+  const ok = bal > 0 && risk > 0 && dist > 0 && cs > 0;
+  const lots = ok ? Math.floor((money / (dist * cs)) * 100 + 1e-9) / 100 : NaN;
+  $('lots').textContent = ok ? lots.toFixed(2) : '—';
+  $('usd').textContent = ok ? usd.format(lots * dist * cs) : '—';
+  $('dist').textContent = dist > 0 ? String(+dist.toFixed(5)) : '—';
+  const gain = tp > 0 && ok ? Math.abs(tp - entry) * cs * lots : NaN;
+  $('gain').textContent = isFinite(gain) ? usd.format(gain) : '—';
+  $('rr').textContent = tp > 0 && dist > 0 ? '1 : ' + (Math.abs(tp - entry) / dist).toFixed(2) : '—';
+  const msg = !ok ? 'Fill in a balance, risk and a stop loss different from the entry.' : lots < 0.01 ? 'The stop is too wide for this risk: even 0.01 lot risks more. Use a closer stop or skip the trade.' : risk > 2 ? 'Risking more than 2% per trade is high for most traders.' : (tp > 0 && ((tp - entry) * (entry - stop) <= 0)) ? 'The take profit is on the same side as the stop loss.' : '';
+  w.hidden = !msg; w.textContent = msg;
+  try { const o: Record<string, string> = {}; new FormData(f).forEach((x, k) => (o[k] = String(x))); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+}
+f.addEventListener('input', calc); calc();
+</script>

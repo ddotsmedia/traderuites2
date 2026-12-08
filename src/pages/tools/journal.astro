@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+---
+<Base title="Trading journal" description="A free trading journal that stays in your browser: log trades, see your win rate and average risk to reward.">
+<Hero kick="Trading journal" title="Review every trade, <em>learn from each one</em>." lead="Your trades are saved only in this browser. Download a copy any time, and open it in Excel or Google Sheets." />
+<section style="padding-top:8px"><div class="wrap" style="display:grid;gap:24px">
+  <form class="card jf" id="jf">
+    <div class="jg">
+      <label>Date<input name="date" type="date" required></label>
+      <label>Market<input name="mk" list="mks" required placeholder="XAUUSD"><datalist id="mks"><option>XAUUSD</option><option>BTCUSD</option><option>USOIL</option><option>EURUSD</option><option>GBPUSD</option></datalist></label>
+      <label>Direction<select name="dir"><option>Buy</option><option>Sell</option></select></label>
+      <label>Risk (USD)<input name="risk" type="number" step="any" min="0" required></label>
+      <label>Result (USD, minus for a loss)<input name="pl" type="number" step="any" required></label>
+      <label>Setup<input name="setup" placeholder="e.g. demand zone + BOS"></label>
+    </div>
+    <label>What I did well, what I'll change<textarea name="note" rows="2"></textarea></label>
+    <label class="check"><input type="checkbox" name="plan" checked>I followed my plan</label>
+    <div class="row"><button class="btn btn-acc" type="submit">Add trade</button><button class="btn btn-line" type="button" id="csv">Download CSV</button></div>
+  </form>
+  <div class="stats" id="stats"></div>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th style="text-align:right">Risk</th><th style="text-align:right">Result</th><th style="text-align:right">R</th><th>Plan</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="empty" id="none">No trades yet. Practise on a demo account and log each trade here.</p>
+</div></section>
+</Base>
+<style>.jf{gap:14px}.jg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stats b{display:block;font:600 26px var(--display)}.stats span{font-size:12px;color:var(--muted)}.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}</style>
+<script>
+type T = { date: string; mk: string; dir: string; risk: number; pl: number; setup: string; note: string; plan: boolean };
+const KEY = 'trl-journal', f = document.getElementById('jf') as HTMLFormElement;
+let list: T[] = []; try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+(f.elements.namedItem('date') as HTMLInputElement).value = new Date().toLocaleDateString('en-CA');
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} draw(); };
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+function draw() {
+  const tb = document.getElementById('rows')!; tb.replaceChildren();
+  list.forEach((t, i) => { const tr = document.createElement('tr'); const r = t.risk > 0 ? t.pl / t.risk : 0;
+    [t.date, t.mk, t.dir, t.setup, usd.format(t.risk), usd.format(t.pl), r.toFixed(2), t.plan ? 'Yes' : 'No'].forEach((v, j) => { const td = document.createElement('td'); td.textContent = v; if (j >= 4 && j <= 6) td.style.textAlign = 'right'; if (j === 5) td.style.color = t.pl >= 0 ? 'var(--up)' : 'var(--down)'; tr.append(td); });
+    const td = document.createElement('td'), x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Delete trade'); x.onclick = () => { list.splice(i, 1); save(); }; td.append(x); tr.append(td); tb.append(tr); });
+  document.getElementById('none')!.hidden = list.length > 0;
+  const n = list.length, wins = list.filter((t) => t.pl > 0).length, net = list.reduce((a, t) => a + t.pl, 0);
+  const avgR = n ? list.reduce((a, t) => a + (t.risk > 0 ? t.pl / t.risk : 0), 0) / n : 0, plan = n ? list.filter((t) => t.plan).length / n : 0;
+  const st = document.getElementById('stats')!; st.replaceChildren();
+  [['Trades', String(n)], ['Win rate', n ? Math.round((wins / n) * 100) + '%' : '—'], ['Net result', usd.format(net)], ['Average R', n ? avgR.toFixed(2) : '—'], ['Followed plan', n ? Math.round(plan * 100) + '%' : '—']].forEach(([k, v]) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = v; s.textContent = k; d.append(b, s); st.append(d); });
+}
+f.addEventListener('submit', (e) => { e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return; }
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement);
+  list.unshift({ date: g('date').value, mk: g('mk').value.toUpperCase(), dir: g('dir').value, risk: +g('risk').value, pl: +g('pl').value, setup: g('setup').value, note: g('note').value, plan: g('plan').checked });
+  ['pl', 'setup', 'note'].forEach((n) => (g(n).value = '')); save(); });
+document.getElementById('csv')!.addEventListener('click', () => {
+  const esc = (v: unknown) => `"${String(v).replace(/"/g, '""')}"`;
+  const csv = ['Date,Market,Direction,Risk USD,Result USD,R,Setup,Notes,Followed plan', ...list.map((t) => [t.date, t.mk, t.dir, t.risk, t.pl, (t.risk > 0 ? t.pl / t.risk : 0).toFixed(2), t.setup, t.note, t.plan ? 'Yes' : 'No'].map(esc).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'trade-route-journal.csv'; a.click();
+});
+draw();
+</script>

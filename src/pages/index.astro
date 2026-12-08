@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import NextClass from '../components/NextClass.astro';
+import { getCollection } from 'astro:content';
+import { SITE, CHAMP } from '../site';
+import { FAQ } from '../data/faq';
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const levels = ['Beginner', 'Intermediate', 'Advanced'] as const;
+const why = [
+  ['Start from zero', 'Clear steps from the basics to advanced strategy, in Malayalam.'],
+  ['Learn together', 'Members discuss market structure and share chart analysis. Shared learning, not signals.'],
+  ['Live five days a week', 'Every chart decision explained step by step on YouTube, Monday to Friday.'],
+  ['Psychology included', 'Fear, greed and overtrading are part of the course, not an afterthought.'],
+];
+---
+<Base title={SITE.name} description="Learn gold, forex and crypto trading in Malayalam, free. Live classes Monday to Friday at 8 PM IST, an 11-lesson course and a monthly trading championship.">
+<section><div class="wrap hero">
+  <div class="copy">
+    <span class="kick">Free Malayalam trading education</span>
+    <h1>Understand the Market. <em>Master Your Knowledge.</em></h1>
+    <p class="lead">Learn gold, forex and crypto trading through a structured course, practical market analysis and mentor-led live classes. Free, with no signals and no sales pitch.</p>
+    <div class="row"><a class="btn btn-acc" href="/join">Join the free class</a><a class="btn btn-line" href="/learn">Explore our courses</a></div>
+    <NextClass />
+  </div>
+  <div class="card stats">
+    <div><b>5</b><span>live days a week</span></div><div><b>8 PM</b><span>IST class time</span></div>
+    <div><b>11</b><span>lessons, 3 levels</span></div><div><b>{CHAMP.pool}</b><span>monthly prize pool</span></div>
+  </div>
+</div></section>
+
+<section class="tight"><div class="wrap grid">{why.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="kick">The course</span><h2>A structured route through <em>three levels</em>.</h2></div>
+  <div class="grid">{levels.map((lv, i) => (
+    <div class="card"><span class="pill">Level 0{i + 1}</span><h3>{lv}</h3>
+      <ul class="ls">{lessons.filter((l) => l.data.level === lv).map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul></div>))}
+  </div>
+  <div class="row" style="margin-top:24px"><a class="btn btn-line" href="/learn">See all lessons</a><a class="btn btn-line" href="/glossary">Glossary</a><a class="btn btn-line" href="/tools/position-size">Risk calculator</a></div>
+</div></section>
+
+<section class="band"><div class="wrap g2">
+  <div class="head" style="margin:0"><span class="kick">Championship 2027</span><h2>Monthly trading championship, <em>{CHAMP.pool}</em> prize pool.</h2>
+    <p class="lead">Trade your own account the way you normally do. Ranking is by percentage return, so every account competes on equal terms. {CHAMP.winners} winners every month.</p>
+    <div class="row"><a class="btn btn-acc" href="/championship">Rules and prizes</a><a class="btn btn-line" href="/results">Results board</a></div></div>
+  <div class="card"><p class="note">Starts in</p><Countdown /></div>
+</div></section>
+
+<section><div class="wrap g2">
+  <div class="head" style="margin:0"><span class="kick">Community</span><h2>Learn with <em>Malayalam traders</em>.</h2><p class="lead">Class updates, live sessions and group discussion on the platform you already use.</p></div>
+  <div class="grid">
+    <a class="card" href={SITE.whatsappChannel} rel="noopener"><h3>WhatsApp channel</h3><p>Class updates →</p></a>
+    <a class="card" href={SITE.youtube} rel="noopener"><h3>YouTube</h3><p>Live classes →</p></a>
+    <a class="card" href={SITE.telegram} rel="noopener"><h3>Telegram</h3><p>Group discussion →</p></a>
+    <a class="card" href={SITE.instagram} rel="noopener"><h3>Instagram</h3><p>Follow →</p></a>
+  </div>
+</div></section>
+
+<section><div class="wrap g2">
+  <div class="head" style="margin:0"><span class="kick">Questions</span><h2>Frequently asked questions</h2><a class="btn btn-line" href="/faq" style="justify-self:start">All questions</a></div>
+  <div>{FAQ.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+</Base>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}.copy{display:grid;gap:24px}
+.stats{grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}.stats div{padding:28px 22px;border-bottom:1px solid var(--line)}.stats div:nth-child(odd){border-right:1px solid var(--line)}.stats div:nth-child(n+3){border-bottom:0}
+.stats b{display:block;font:600 clamp(30px,4vw,44px) var(--display);color:var(--acc)}.stats span{color:var(--muted);font-size:14px}
+.ls{margin:0;padding-left:18px;display:grid;gap:6px}.ls a{color:var(--fg);text-decoration:none}.ls a:hover{color:var(--acc)}
+.band{background:var(--bg2);border-block:1px solid var(--line)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>

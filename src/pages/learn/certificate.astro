@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { getCollection } from 'astro:content';
+const ids = (await getCollection('lessons')).map((l) => l.id);
+---
+<Base title="Course certificate" description="Finish all 11 lessons of the free Trade Route Malayalam course and download your certificate.">
+<Hero kick="Certificate" title="Finish the course, <em>get your certificate</em>." lead="Pass the quiz at the end of every lesson. When all 11 are done, your certificate is ready to download and share." />
+<section style="padding-top:8px"><div class="wrap g2" id="cert" data-ids={JSON.stringify(ids)}>
+  <div class="card"><span class="note">Your progress</span><b class="prog" id="prog">0 / 11</b><div class="bar"><span id="bar"></span></div><a class="btn btn-line" href="/learn" style="justify-self:start">Continue the course</a></div>
+  <div class="card" id="ready" hidden><label>Your name, as it should appear<input id="nm" autocomplete="name" maxlength="40"></label><button class="btn btn-acc" type="button" id="dl">Download certificate</button><p class="note">This certificate shows you finished the free course. It is not a professional or regulated qualification.</p></div>
+</div></section>
+</Base>
+<style>.prog{font:600 48px var(--display)}.bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--acc)}</style>
+<script>
+import { card, download } from '../../data/card';
+const box = document.getElementById('cert')!, ids: string[] = JSON.parse(box.dataset.ids!);
+let done: string[] = []; try { done = JSON.parse(localStorage.getItem('trl-done') || '[]'); } catch (e) {}
+const n = ids.filter((i) => done.includes(i)).length;
+document.getElementById('prog')!.textContent = `${n} / ${ids.length}`; (document.getElementById('bar') as HTMLElement).style.width = (n / ids.length) * 100 + '%';
+document.getElementById('ready')!.hidden = n < ids.length;
+document.getElementById('dl')!.addEventListener('click', () => {
+  const name = (document.getElementById('nm') as HTMLInputElement).value.trim() || 'Trade Route learner';
+  const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  download(card('Certificate of completion', [name, 'completed the 11-lesson trading course', 'Beginner · Intermediate · Advanced'], `Free course · ${date}`), 'trade-route-certificate.png');
+});
+</script>

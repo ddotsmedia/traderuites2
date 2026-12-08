@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { SITE } from '../site';
+---
+<Base title="Championship results" description="Monthly Trading Championship 2027 standings, ranked by return on deposit.">
+<Hero kick="Results board" title="The board, ranked by <em>return</em>." lead="Ranked by return on deposit (ROI). Names and account numbers are partly hidden to protect each trader's privacy." />
+<section style="padding-top:8px"><div class="wrap" id="board" data-src={SITE.sheets.results}>
+  <div class="row" id="periods" style="margin-bottom:18px"></div>
+  <div class="scroll"><table hidden><thead><tr><th>#</th><th>Trader</th><th>Account</th><th style="text-align:right">Deposit</th><th style="text-align:right">Profit</th><th style="text-align:right">ROI</th></tr></thead><tbody></tbody></table></div>
+  <div class="empty" id="empty"><h3>No results yet</h3><p style="margin-top:8px">The board fills in after the first monthly championship closes and its results are checked.</p><p style="margin-top:14px"><a class="btn btn-line" href="/championship">See the rules</a></p></div>
+  <p class="note" style="margin-top:14px">ROI is profit divided by the deposited amount.</p>
+</div></section>
+</Base>
+<script>
+import { loadCsv } from '../data/csv';
+const box = document.getElementById('board')!, src = box.dataset.src;
+if (src) loadCsv(src).then((rows) => {
+  // Expected columns: period, name, account, deposit, profit
+  if (!rows.length) return;
+  const periods = [...new Set(rows.map((r) => r.period))].sort().reverse();
+  const pbox = document.getElementById('periods')!, tb = box.querySelector('tbody')!, money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const show = (p: string) => {
+    pbox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === p)));
+    const list = rows.filter((r) => r.period === p).map((r) => ({ ...r, roi: +r.deposit > 0 ? (+r.profit / +r.deposit) * 100 : 0 })).sort((a, b) => b.roi - a.roi);
+    tb.replaceChildren(...list.map((r, i) => { const tr = document.createElement('tr'); [String(i + 1), r.name, r.account, money.format(+r.deposit), money.format(+r.profit), (r.roi >= 0 ? '+' : '') + r.roi.toFixed(2) + '%'].forEach((v, j) => { const td = document.createElement('td'); td.textContent = v; if (j > 2) td.style.textAlign = 'right'; if (j === 5) td.style.color = r.roi >= 0 ? 'var(--up)' : 'var(--down)'; tr.append(td); }); return tr; }));
+  };
+  periods.forEach((p) => { const b = document.createElement('button'); b.className = 'btn btn-line'; b.type = 'button'; b.textContent = p; b.onclick = () => show(p); pbox.append(b); });
+  box.querySelector('table')!.hidden = false; document.getElementById('empty')!.hidden = true; show(periods[0]);
+}).catch(() => {});
+</script>

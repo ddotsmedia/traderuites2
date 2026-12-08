@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, CHAMP } from '../site';
+import Lang from '../components/Lang.astro';
+import Ticker from '../components/Ticker.astro';
+interface Props { title: string; description: string; image?: string; jsonld?: object }
+const { title, description, image = '/og-image.png', jsonld } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const full = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const abs = (p: string) => (SITE.url ? SITE.url + p : p);
+const org = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: SITE.name, foundingDate: '2023-11', inLanguage: 'ml',
+  sameAs: [SITE.youtube, SITE.instagram, SITE.telegram, SITE.whatsappChannel], ...(SITE.url ? { url: SITE.url + '/' } : {}) };
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{full}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#0b0b14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{SITE.url && <link rel="canonical" href={abs(path === '/' ? '/' : path)}>}
+<meta property="og:type" content="website"><meta property="og:site_name" content={SITE.name}>
+<meta property="og:title" content={full}><meta property="og:description" content={description}>
+<meta property="og:image" content={abs(image)}><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Manrope:wght@400..800&family=Noto+Sans+Malayalam:wght@400..700&display=swap">
+<script type="application/ld+json" set:html={JSON.stringify(jsonld ?? org)} />
+<script is:inline>try{var t=localStorage.getItem('trl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.strip{background:linear-gradient(90deg,#ff7a59,#f0438a 34%,#a855f7 68%,#6366f1);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.strip .wrap{display:flex;gap:14px;align-items:center;justify-content:center;min-height:40px;flex-wrap:wrap;text-align:center}
+.strip a{background:#fff;color:#1b1340;text-decoration:none;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:70px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:700 19px var(--display);white-space:nowrap}.brand img{width:32px;height:32px}
+.links{display:flex;gap:20px;margin-inline-start:auto}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}.links a:hover,.links a[aria-current]{color:var(--fg)}
+.tools{display:flex;gap:10px;align-items:center}
+.icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;color:var(--fg)}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#menu{display:none}
+@media (max-width:560px){.lang select{max-width:92px;padding-inline:10px}}
+@media (max-width:1320px){html:not([lang=en]) #menu{display:grid}html:not([lang=en]) .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}html:not([lang=en]) .links.open{display:flex}html:not([lang=en]) .nav .wrap{position:relative}}
+@media (max-width:980px){#menu{display:grid}.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}.links.open{display:flex}.links a{padding:12px 0;font-size:16px}.nav .wrap{position:relative}.tools .btn{display:none}}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:48px 32px;font-size:14px}
+.fgrid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.fgrid h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.fgrid a{color:var(--muted);text-decoration:none}.fgrid a:hover{color:var(--fg)}
+.risk{margin-top:32px;font-size:12.5px;color:var(--muted);max-width:100ch}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>Trading Championship 2027 · Starts January 2027 · {CHAMP.winners} winners · Prize pool {CHAMP.pool}</span><a href="/championship">See the rules →</a></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a>
+  <nav class="links" id="links" aria-label="Main">{NAV.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav>
+  <div class="tools"><Lang />
+    <button class="icon" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <a class="btn btn-acc" href="/join">Join free</a>
+    <button class="icon" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</div></header>
+<Ticker />
+<main><slot /></main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a><p class="muted" style="margin-top:10px">{SITE.tagline}. Free classes, live sessions and a learning community.</p></div>
+    <div><h4>Education</h4><ul><li><a href="/learn">Courses</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/tools/position-size">Risk calculator</a></li><li><a href="/tools/calendar">Economic calendar</a></li><li><a href="/tools/journal">Trading journal</a></li><li><a href="/learn/certificate">Certificate</a></li><li><a href="/live">Live classes</a></li><li><a href="/markets">Markets</a></li><li><a href="/videos">Videos</a></li></ul></div>
+    <div><h4>Championship</h4><ul><li><a href="/championship">Rules and prizes</a></li><li><a href="/championship/join">Enter</a></li><li><a href="/results">Results</a></li><li><a href="/winners">Hall of fame</a></li></ul></div>
+    <div><h4>Quick links</h4><ul><li><a href="/about">About</a></li><li><a href="/community">Community</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/legal#privacy">Privacy policy</a></li><li><a href="/legal#terms">Terms of use</a></li><li><a href="/legal#disclaimer">Disclaimer</a></li><li><a href="/legal#risk">Risk disclosure</a></li></ul></div>
+  </div>
+  <p class="risk">Trading financial markets involves a substantial risk of loss and is not suitable for everyone. Content here is educational only and is not investment advice. Past performance does not guarantee future results.</p>
+  <p class="risk">© {year} {SITE.name}. All rights reserved.</p>
+</div></footer>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(new URL('sw.js', (document.querySelector('link[rel=icon]') as HTMLLinkElement).href)).catch(() => {});
+const m = document.getElementById('menu'), l = document.getElementById('links');
+m?.addEventListener('click', () => { const o = l!.classList.toggle('open'); m.setAttribute('aria-expanded', String(o)); });
+document.getElementById('theme')?.addEventListener('click', () => {
+  const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const next = cur === 'dark' ? 'light' : 'dark'; r.dataset.theme = next; try { localStorage.setItem('trl-theme', next); } catch (e) {}
+});
+</script>
+</body>
+</html>

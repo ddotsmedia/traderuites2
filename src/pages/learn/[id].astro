@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../site';
+export async function getStaticPaths() {
+  const all = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: d.title, description: d.summary, educationalLevel: d.level, inLanguage: 'ml', isAccessibleForFree: true, provider: { '@type': 'Organization', name: SITE.name } };
+---
+<Base title={d.title} description={d.summary} jsonld={ld}>
+<section style="padding-bottom:0"><div class="wrap head">
+  <a class="note" href="/learn">← All lessons</a><span class="kick">Lesson {d.order} · {d.level}</span><h1>{d.title}</h1><p class="lead">{d.summary}</p>
+</div></section>
+<section style="padding-top:8px"><div class="wrap lessonwrap">
+  <article class="prose"><Content />
+    {d.quiz.length > 0 && <div class="card quiz" data-id={entry.id}><h2 style="margin:0">Check your understanding</h2>
+      {d.quiz.map((q, qi) => <fieldset><legend>{qi + 1}. {q.q}</legend>{q.options.map((o, oi) => <label class="check"><input type="radio" name={`q${qi}`} value={oi} data-ok={oi === q.answer ? '1' : '0'}>{o}</label>)}</fieldset>)}
+      <div class="row"><button class="btn btn-acc" type="button">Check answers</button><span class="res" role="status" aria-live="polite"></span></div></div>}
+    <nav class="row pn">{prev && <a class="btn btn-line" href={`/learn/${prev.id}`}>← {prev.data.title}</a>}{next && <a class="btn btn-line" href={`/learn/${next.id}`}>{next.data.title} →</a>}</nav>
+  </article>
+  <aside class="side">
+    {d.video ? <div class="video"><iframe src={`https://www.youtube-nocookie.com/embed/${d.video}`} title={`Class: ${d.title}`} loading="lazy" allowfullscreen></iframe></div>
+      : <div class="card"><h3>Watch the class</h3><p>The recorded class for this lesson is on our YouTube channel.</p><a class="btn btn-line" href={SITE.youtube} rel="noopener">Open YouTube</a></div>}
+    <div class="card"><h3>Ask in the live class</h3><p>Monday to Friday at 8 PM IST.</p><a class="btn btn-acc" href="/join">Join free</a></div>
+  </aside>
+</div></section>
+</Base>
+<style>
+.lessonwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}.side{display:grid;gap:18px;position:sticky;top:96px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:6px}
+.res{font-weight:700}.pn{justify-content:space-between}.pn .btn{white-space:normal;text-align:left}
+@media (max-width:900px){.lessonwrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<script>
+document.querySelectorAll<HTMLElement>('.quiz').forEach((q) => {
+  q.querySelector('button')!.addEventListener('click', () => {
+    const sets = q.querySelectorAll('fieldset'); let right = 0;
+    sets.forEach((f) => { const c = f.querySelector<HTMLInputElement>('input:checked'); if (c && c.dataset.ok === '1') right++; });
+    q.querySelector('.res')!.textContent = `${right} of ${sets.length} correct` + (right === sets.length ? '. Lesson marked as done.' : '. Try again.');
+    if (right === sets.length) { try { const d = JSON.parse(localStorage.getItem('trl-done') || '[]'); if (!d.includes(q.dataset.id)) d.push(q.dataset.id); localStorage.setItem('trl-done', JSON.stringify(d)); } catch (e) {} }
+  });
+});
+</script>

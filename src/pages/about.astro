@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { SITE } from '../site';
+const m = SITE.mentor;
+---
+<Base title="About us" description="Trade Route Malayalam: a free learning community for Malayalam traders since November 2023.">
+<Hero kick="About us" title="A learning community built for <em>Malayalam traders</em>." lead="Trade Route Malayalam began as a free space where learners asked real questions. Classes, live sessions and content grew from those conversations." />
+<section style="padding-top:8px"><div class="wrap grid">
+  <div class="card"><h3>Our mission</h3><p>Make quality trading education accessible in Malayalam, built on structure, honesty and discipline.</p></div>
+  <div class="card"><h3>Our vision</h3><p>A trusted place where Malayalam-speaking learners understand markets before they trade.</p></div>
+  <div class="card"><h3>Our approach</h3><p>Understanding before trading. We explain the reasons behind market moves rather than promising outcomes.</p></div>
+  <div class="card"><h3>How it stays free</h3><p>Classes cost nothing. Trade Route may receive a referral benefit when members open accounts through partner links. You can learn without opening any account.</p></div>
+</div></section>
+<section><div class="wrap g2">
+  <div class="card mentor">{m.photo ? <img src={m.photo} alt={m.name} width="400" height="500"> : <div class="ph">Mentor photo to be added</div>}</div>
+  <div class="head" style="margin:0"><span class="kick">Your mentor</span><h2>{m.name || 'The Trade Route mentor'}</h2><p class="lead">{m.bio || 'Every class is taught live in Malayalam, with time set aside for your questions. Each decision is explained on the chart, step by step.'}</p></div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="head"><h2>Our history</h2></div><div class="grid"><div class="card"><span class="pill">November 2023</span><p>Started as a free community for Malayalam-speaking learners.</p></div><div class="card"><span class="pill">January 2027</span><p>Monthly trading championship begins.</p></div><div class="card"><span class="pill">Today</span><p>A structured course, live classes five days a week and group learning.</p></div></div></div></section>
+</Base>
+<style>.mentor{padding:0;overflow:hidden;max-width:400px}.mentor img{width:100%;height:auto;display:block}.ph{aspect-ratio:4/5;display:grid;place-items:center;color:var(--muted)}</style>

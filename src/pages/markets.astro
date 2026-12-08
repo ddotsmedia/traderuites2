@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+const mk = [
+  ['Gold', 'XAUUSD', 'Moves with US interest rates, the dollar and demand for safety. Our most taught market.', /gold|xau/i],
+  ['Bitcoin', 'BTCUSD', 'Trades all week, with large swings. Risk rules matter even more here.', /bitcoin|btc|crypto/i],
+  ['Crude oil', 'USOIL', 'Reacts to supply news, inventories and global growth.', /oil|crude/i],
+  ['Forex', 'Major pairs', 'Currencies move on interest rates and economic data. Sessions matter: London and New York are the busiest.', /forex|eur|usd|gbp|jpy/i],
+] as const;
+---
+<Base title="Markets we teach" description="Gold, Bitcoin, crude oil and forex: what moves each market, with educational analysis videos.">
+<Hero kick="Markets" title="The markets <em>we analyse</em>." lead="Educational analysis only. Not a guaranteed trading opportunity." />
+<section style="padding-top:8px"><div class="wrap" style="display:grid;gap:56px">{mk.map(([n, s, d, re]) => (
+  <div><div class="head" style="margin-bottom:18px"><span class="pill">{s}</span><h2>{n}</h2><p class="muted">{d}</p></div><VideoGrid filter={re} limit={3} /></div>))}</div></section>
+</Base>

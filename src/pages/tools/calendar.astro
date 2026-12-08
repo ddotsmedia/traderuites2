@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+---
+<Base title="Economic calendar" description="This week's economic events that move gold, forex and oil, in your own time zone.">
+<Hero kick="Economic calendar" title="The news that <em>moves markets</em>." lead="High-impact events for USD, EUR, GBP and JPY, shown in your time zone. Gold often moves sharply around US inflation, jobs and interest rate news." />
+<section style="padding-top:8px"><div class="wrap">
+  <div class="card cal" id="cal"><p class="note">Loading the calendar…</p></div>
+  <p class="note" style="margin-top:12px">Calendar by TradingView. Many traders avoid opening new trades a few minutes before high-impact news.</p>
+</div></section>
+</Base>
+<style>.cal{padding:0;min-height:620px;overflow:hidden}</style>
+<script>
+const box = document.getElementById('cal')!;
+const light = document.documentElement.dataset.theme === 'light' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches);
+const s = document.createElement('script'); s.async = true; s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+s.text = JSON.stringify({ colorTheme: light ? 'light' : 'dark', isTransparent: true, width: '100%', height: 620, locale: 'en', importanceFilter: '0,1', countryFilter: 'us,eu,gb,jp,cn,in' });
+const w = document.createElement('div'); w.className = 'tradingview-widget-container'; w.innerHTML = '<div class="tradingview-widget-container__widget"></div>'; w.append(s);
+box.replaceChildren(w);
+</script>

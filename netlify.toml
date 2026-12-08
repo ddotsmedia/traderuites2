@@ -1,0 +1,4 @@
+# Alternative to the GitHub workflow: connect the repository in Netlify and it builds on every push.
+[build]
+  command = "npm run build"
+  publish = "dist"

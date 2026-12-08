@@ -1,0 +1,9 @@
+# On the VPS: put this file in /opt/traderoute (or DEPLOY_PATH), then `docker compose up -d`.
+# Put a reverse proxy (Caddy/Traefik/nginx) in front for HTTPS, or change the port to "80:80".
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/ddotsmedia/traderuites2:latest}
+    container_name: traderoute-web
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:80"

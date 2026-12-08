@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { SITE } from '../site';
+---
+<Base title="Hall of fame" description="Past winners of the Trade Route Malayalam monthly trading championship.">
+<Hero kick="Hall of fame" title="Championship <em>winners</em>." lead="The top three of every month, after the fair-play review." />
+<section style="padding-top:8px"><div class="wrap" id="hof" data-src={SITE.sheets.winners}>
+  <div class="grid" id="months"></div>
+  <div class="empty" id="empty"><h3>The first winners arrive in February 2027</h3><p style="margin-top:8px">After the January championship closes and its results are checked.</p></div>
+</div></section>
+</Base>
+<script>
+import { loadCsv } from '../data/csv';
+import { card, download } from '../data/card';
+const box = document.getElementById('hof')!, src = box.dataset.src;
+if (src) loadCsv(src).then((rows) => {
+  // Expected columns: month, place, name, roi, prize
+  if (!rows.length) return;
+  const months = [...new Set(rows.map((r) => r.month))].reverse(), g = document.getElementById('months')!;
+  months.forEach((m) => { const c = document.createElement('div'); c.className = 'card'; const h = document.createElement('h3'); h.textContent = m; c.append(h);
+    rows.filter((r) => r.month === m).sort((a, b) => +a.place - +b.place).forEach((r) => { const p = document.createElement('p'); p.textContent = `${r.place}. ${r.name} · ${r.roi} · ${r.prize}`; c.append(p); });
+    const b = document.createElement('button'); b.className = 'btn btn-line'; b.type = 'button'; b.textContent = 'Download image for WhatsApp';
+    b.onclick = () => download(card(`${m} winners`, rows.filter((r) => r.month === m).sort((a, z) => +a.place - +z.place).slice(0, 3).map((r) => `${r.place}. ${r.name}  ${r.roi}`), 'Monthly Trading Championship · Ranked by return'), `winners-${m}.png`);
+    c.append(b); g.append(c); });
+  document.getElementById('empty')!.hidden = true;
+}).catch(() => {});
+</script>

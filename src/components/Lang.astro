@@ -1,0 +1,31 @@
+---
+const LANGS = [['en', 'English'], ['ml', 'മലയാളം'], ['hi', 'हिन्दी'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['kn', 'ಕನ್ನಡ'], ['mr', 'मराठी'], ['bn', 'বাংলা'], ['ur', 'اردو'], ['ar', 'العربية'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['zh', '中文']];
+---
+<label class="lang"><span class="sr">Language</span><select id="lang" aria-label="Language">{LANGS.map(([c, n]) => <option value={c} lang={c}>{n}</option>)}</select></label>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lang select{min-height:42px;width:auto;max-width:150px;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}</style>
+<script>
+// Translates the page in the browser from /i18n/<lang>.json (English text → translation).
+// Text without a translation stays in English. Lessons keep English trading terms on purpose.
+const FONTS: Record<string, string> = { hi: 'Devanagari', mr: 'Devanagari', ta: 'Tamil', te: 'Telugu', kn: 'Kannada', bn: 'Bengali', ar: 'Arabic', ur: 'Arabic', ja: 'JP', zh: 'SC' };
+const sel = document.getElementById('lang') as HTMLSelectElement;
+let lang = 'en'; try { lang = localStorage.getItem('trl-lang') || ((navigator.language || '').startsWith('ml') ? 'ml' : 'en'); } catch (e) {}
+sel.value = lang;
+sel.addEventListener('change', () => { try { localStorage.setItem('trl-lang', sel.value); } catch (e) {} location.reload(); });
+const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
+if (lang !== 'en') {
+  const base = (document.querySelector('link[rel=icon]') as HTMLLinkElement).href;
+  document.documentElement.lang = lang;
+  if (lang === 'ar' || lang === 'ur') document.documentElement.dir = 'rtl';
+  if (FONTS[lang]) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=Noto+Sans+${FONTS[lang]}:wght@400..700&display=swap`; document.head.append(l); document.body.style.fontFamily = `"Noto Sans ${FONTS[lang]}",var(--body)`; }
+  fetch(new URL(`i18n/${lang}.json`, base)).then((r) => r.json()).then((t: Record<string, string>) => {
+    const lc: Record<string, string> = {}; for (const k in t) lc[k.toLowerCase().replace(/[.:]$/, '')] = t[k];
+    const look = (k: string) => t[k] || lc[k.toLowerCase().replace(/[.:]$/, '')];
+    const tr = (s: string) => { const k = norm(s); if (look(k)) return look(k); const star = k.replace(/\s*\*$/, ''); return star !== k && look(star) ? look(star) + ' *' : null; };
+    document.querySelectorAll('h1,h2').forEach((h) => { const v = look(norm(h.textContent || '')); if (v) h.textContent = v; });
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && !/SCRIPT|STYLE|OPTION/.test(n.parentElement.tagName) || (n.parentElement?.tagName === 'OPTION' && n.parentElement.parentElement?.id !== 'lang') ? 1 : 2 });
+    const nodes: Text[] = []; while (w.nextNode()) nodes.push(w.currentNode as Text);
+    nodes.forEach((n) => { const v = tr(n.data); if (v) n.data = n.data.replace(/\S[\s\S]*\S|\S/, v); });
+    const ti = look(norm(document.title.split(' · ')[0])); if (ti) document.title = ti + ' · Trade Route';
+  }).catch(() => {});
+}
+</script>

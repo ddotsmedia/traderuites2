@@ -1,0 +1,15 @@
+export const FAQ: [string, string][] = [
+  ['Is Trade Route Malayalam completely free?', 'Yes. The course, online classes and learning resources are free of charge.'],
+  ['Do I need previous trading experience?', 'No. We start with the basics and move gradually to advanced topics. Beginners start at level one.'],
+  ['Are classes in Malayalam?', 'Yes. Explanations, live sessions and support are mainly in Malayalam. Standard English trading terms are kept so you can read charts and platforms comfortably.'],
+  ['Which markets are taught?', 'Gold (XAUUSD), Bitcoin (BTCUSD), forex and crude oil (USOIL).'],
+  ['Do you provide trading signals?', 'No. We focus on education and independent decisions. We do not run a paid signal service.'],
+  ['Are live classes available?', 'Yes. Mentor-led live sessions run on YouTube Monday to Friday at 8 PM IST, with live doubt clearing.'],
+  ['Do I need a trading account to join?', 'No. You can learn without depositing money. To join live trading, a minimum deposit of USD 100 is required in the suggested broker account.'],
+  ['Do you guarantee profits?', 'No. Trading carries financial risk and profits are never guaranteed.'],
+  ['Can I join from outside India?', 'Yes. Malayalam-speaking learners in other countries can join, subject to their local laws.'],
+  ['Who can enter the championship?', 'Anyone aged 18 or over with an account at a Trade Route partner broker and at least $50 in the ranked account when they register.'],
+  ['How is the championship ranked?', 'By percentage return on deposit, recalculated every 12 hours. Open trades count at their floating value.'],
+  ['When are prizes paid?', 'After the fair-play review, usually within 7 working days of the month closing.'],
+  ['Is forex trading legal in India?', 'The RBI allows residents to trade forex only through authorised channels and recognised Indian exchanges. Check your local rules before opening any account.'],
+];

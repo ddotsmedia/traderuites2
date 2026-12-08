@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { GLOSSARY } from '../data/glossary';
+import { getCollection } from 'astro:content';
+const ids = new Map((await getCollection('lessons')).map((l) => [l.id.replace(/^\d+-/, ''), l.id]));
+const terms = [...GLOSSARY].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base title="Trading glossary" description="Plain-language definitions of trading terms used in the Trade Route Malayalam course.">
+<Hero kick="Glossary" title="Trading terms, <em>explained simply</em>." lead={`${terms.length} terms used in our classes. Each links to the lesson that teaches it.`}>
+  <label style="max-width:420px">Search<input id="q" type="search" placeholder="Type a term, e.g. liquidity"></label>
+</Hero>
+<section style="padding-top:8px"><div class="wrap"><dl class="gl">{terms.map(([t, d, l]) => (
+  <div class="term" data-k={(t + ' ' + d).toLowerCase()}><dt>{t}</dt><dd>{d}{l && ids.get(l) && <> <a href={`/learn/${ids.get(l)}`}>Lesson →</a></>}</dd></div>))}</dl>
+  <p class="empty" id="none" hidden>No term matches.</p></div></section>
+</Base>
+<style>.gl{display:grid;gap:0;margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:32px}.term{padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:800}dd{margin:4px 0 0;color:var(--muted)}dd a{color:var(--acc)}</style>
+<script>
+const q = document.getElementById('q') as HTMLInputElement, items = document.querySelectorAll<HTMLElement>('.term');
+q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); let n = 0; items.forEach((i) => { const s = !v || i.dataset.k!.includes(v); i.hidden = !s; if (s) n++; }); document.getElementById('none')!.hidden = n > 0; });
+</script>

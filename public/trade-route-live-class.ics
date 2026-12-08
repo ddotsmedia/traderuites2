@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Trade Route Malayalam//Live class//EN
+BEGIN:VEVENT
+UID:live-class@traderoute-malayalam
+DTSTAMP:20261208T000000Z
+DTSTART:20261208T143000Z
+DTEND:20261208T160000Z
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Trade Route live class
+DESCRIPTION:Live trading class in Malayalam on YouTube: https://www.youtube.com/@traderoutemalayalam
+URL:https://www.youtube.com/@traderoutemalayalam
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Trade Route live class starts in 15 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR

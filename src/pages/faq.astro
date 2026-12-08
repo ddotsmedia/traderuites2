@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { FAQ } from '../data/faq';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="Frequently asked questions" description="Answers about the free classes, live sessions, brokers and the trading championship." jsonld={ld}>
+<Hero kick="FAQ" title="Frequently asked <em>questions</em>." />
+<section style="padding-top:8px"><div class="wrap" style="max-width:860px">{FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+<p class="muted" style="margin-top:24px">Still have a question? <a href="/contact" style="color:var(--acc)">Contact us</a>.</p></div></section>
+</Base>

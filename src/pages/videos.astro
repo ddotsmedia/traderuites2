@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+---
+<Base title="Video library" description="Recorded classes and educational market analysis from the Trade Route Malayalam YouTube channel.">
+<Hero kick="Videos" title="Classes and <em>market analysis</em>." lead="The latest uploads and live sessions from our channel. Videos are for education only and are not trading opportunities." />
+<section style="padding-top:8px"><div class="wrap"><VideoGrid limit={15} /></div></section>
+</Base>

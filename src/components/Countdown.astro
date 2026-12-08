@@ -1,0 +1,14 @@
+---
+import { CHAMP } from '../site';
+---
+<div class="cd" data-to={CHAMP.starts} role="timer" aria-label="Time until the championship starts">
+  <div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div><div><b data-u="m">00</b><span>Minutes</span></div><div><b data-u="s">00</b><span>Seconds</span></div>
+</div>
+<style>.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px}.cd div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}.cd b{display:block;font:600 clamp(26px,4vw,36px) var(--display);font-variant-numeric:tabular-nums}.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}</style>
+<script>
+document.querySelectorAll<HTMLElement>('.cd').forEach((el) => {
+  const to = Date.parse(el.dataset.to!), set = (u: string, v: number) => { el.querySelector(`[data-u="${u}"]`)!.textContent = String(v).padStart(2, '0'); };
+  const tick = () => { const s = Math.max(0, Math.floor((to - Date.now()) / 1000)); set('d', Math.floor(s / 86400)); set('h', Math.floor(s / 3600) % 24); set('m', Math.floor(s / 60) % 60); set('s', s % 60); };
+  tick(); setInterval(tick, 1000);
+});
+</script>

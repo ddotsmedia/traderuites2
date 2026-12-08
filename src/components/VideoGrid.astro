@@ -1,0 +1,11 @@
+---
+import { latestVideos } from '../data/youtube';
+import { SITE } from '../site';
+interface Props { filter?: RegExp; limit?: number }
+const { filter, limit = 12 } = Astro.props;
+const vids = (await latestVideos()).filter((v) => !filter || filter.test(v.title)).slice(0, limit);
+---
+{vids.length ? <div class="grid">{vids.map((v) => (
+  <a class="card vid" href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180"><h3>{v.title}</h3><span class="note">{v.date}</span></a>))}</div>
+: <div class="empty"><p>Watch the latest classes and analysis on our YouTube channel.</p><p style="margin-top:14px"><a class="btn btn-acc" href={SITE.youtube} rel="noopener">Open YouTube</a></p></div>}
+<style>.vid{padding:12px}.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--bg2)}.vid h3{font-size:16px;font-family:var(--body);font-weight:700}</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WaForm from '../components/WaForm.astro';
+---
+<Base title="Join the free class" description="Register free for Trade Route Malayalam live trading classes in Malayalam, Monday to Friday at 8 PM IST.">
+<Hero kick="Free class registration" title="Join the <em>free classes</em>." lead="Fill this in and send it to our team on WhatsApp. You will get the class links and group invites there." />
+<section style="padding-top:8px"><div class="wrap g2">
+  <WaForm id="join" heading="Free class registration" button="Create my WhatsApp message" fields={[
+    { name: 'name', label: 'Full name', required: true },
+    { name: 'wa', label: 'WhatsApp number', type: 'tel', required: true, hint: 'With country code, e.g. +91 or +971' },
+    { name: 'email', label: 'Email', type: 'email' },
+    { name: 'country', label: 'Country', options: ['India', 'UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Other'], required: true },
+    { name: 'exp', label: 'Your experience', options: ['New to trading', 'Some experience', 'Already trading'], required: true },
+    { name: 'live', label: 'Interested in live trading?', options: ['Classes only for now', 'Yes, tell me about live trading'] },
+  ]} consents={[
+    'I understand these are educational classes and that profits are never guaranteed.',
+    'I understand trading carries a high risk of loss. Live trading needs a minimum deposit of USD 100 in the suggested broker account.',
+    'I have read the privacy policy.',
+  ]} />
+  <div class="card"><h3>What happens next</h3><ol class="muted" style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Send the message on WhatsApp.</li><li>Our team adds you to the class group and shares the YouTube link.</li><li>Join the live class at 8 PM IST, Monday to Friday.</li></ol>
+  <p class="note"><b>For residents of India:</b> forex trading with offshore brokers may be restricted under RBI and FEMA rules. Our team will confirm the options that apply to you before any broker link is shared.</p></div>
+</div></section>
+</Base>

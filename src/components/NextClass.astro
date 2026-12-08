@@ -1,0 +1,24 @@
+---
+import { SITE } from '../site';
+const c = SITE.classTime;
+---
+<p class="nextclass" data-h={c.hour} data-m={c.minute} data-days={c.days.join(',')}><span class="dot"></span> <span class="t">Live Monday to Friday at 8:00 PM IST</span></p>
+<style>.nextclass{display:flex;gap:10px;align-items:center;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 25%,transparent)}</style>
+<script>
+// Shows the next class in the visitor's own time zone. IST is UTC+5:30 with no daylight saving.
+document.querySelectorAll<HTMLElement>('.nextclass').forEach((el) => {
+  const h = +el.dataset.h!, m = +el.dataset.m!, days = el.dataset.days!.split(',').map(Number);
+  const now = new Date(), utcMin = h * 60 + m - 330;
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 0, utcMin));
+    const istDay = new Date(d.getTime() + 330 * 60000).getUTCDay();
+    if (!days.includes(istDay)) continue;
+    const end = d.getTime() + 90 * 60000;
+    if (end < now.getTime()) continue;
+    const live = d.getTime() <= now.getTime();
+    const local = d.toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+    el.querySelector('.t')!.textContent = live ? 'Live now on YouTube' : `Next live class: ${local} your time`;
+    break;
+  }
+});
+</script>
