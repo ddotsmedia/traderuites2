@@ -1,6 +1,6 @@
 // Every setting the team may need to change lives here.
 export const SITE = {
-  url: '', // live address, no trailing slash, e.g. 'https://traderoute.example'
+  url: 'https://traderuite.live', // live address, no trailing slash
   name: 'Trade Route Malayalam',
   short: 'Trade Route',
   tagline: 'Free trading education in Malayalam',

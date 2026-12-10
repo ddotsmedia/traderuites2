@@ -1,9 +1,28 @@
-# On the VPS: put this file in /opt/traderoute (or DEPLOY_PATH), then `docker compose up -d`.
-# Put a reverse proxy (Caddy/Traefik/nginx) in front for HTTPS, or change the port to "80:80".
+# On the VPS: the deploy workflow copies this file and deploy/Caddyfile to /opt/traderoute (or DEPLOY_PATH)
+# and runs `docker compose up -d`. Caddy serves https://traderuite.live (set DOMAIN to change it).
+# Locally: `docker compose up web` and open http://localhost:8080.
 services:
   web:
     image: ${IMAGE:-ghcr.io/ddotsmedia/traderuites2:latest}
     container_name: traderoute-web
     restart: unless-stopped
     ports:
-      - "${HOST_PORT:-8080}:80"
+      - "127.0.0.1:${HOST_PORT:-8080}:80"
+  caddy:
+    image: caddy:2-alpine
+    container_name: traderoute-caddy
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:-traderuite.live}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
