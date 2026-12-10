@@ -32,6 +32,7 @@ jobs:
     environment: production
     env:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/traderoute' }}
+      DOMAIN: ${{ vars.DOMAIN || 'traderuite.live' }}
     steps:
       - uses: actions/checkout@v4
       - name: Copy compose file
@@ -41,7 +42,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          source: docker-compose.yml
+          source: docker-compose.yml,deploy/Caddyfile
           target: ${{ env.DEPLOY_PATH }}
       - name: Pull and restart
         uses: appleboy/ssh-action@v1.2.0
@@ -54,11 +55,13 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          envs: GHCR_USER,GHCR_TOKEN,IMAGE_TAG,DEPLOY_PATH
+          envs: GHCR_USER,GHCR_TOKEN,IMAGE_TAG,DEPLOY_PATH,DOMAIN
           script: |
             set -e
             cd "$DEPLOY_PATH"
             if [ -n "$GHCR_TOKEN" ]; then echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin; fi
-            IMAGE="$IMAGE_TAG" docker compose pull
-            IMAGE="$IMAGE_TAG" docker compose up -d --remove-orphans
+            export IMAGE="$IMAGE_TAG" DOMAIN
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true
             docker image prune -f

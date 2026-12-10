@@ -36,7 +36,8 @@ The video pages read the YouTube channel's latest uploads when the site is built
 - **CI:** `.github/workflows/ci.yml` builds the site and the Docker image on pull requests and non-main branches.
 - **Deploy:** `.github/workflows/deploy.yml` runs on every push to `main`, daily at 07:00 IST (refreshes the YouTube videos) and by hand. It builds the Docker image (`Dockerfile`, nginx), pushes it to `ghcr.io/ddotsmedia/traderuites2`, then SSHes into the VPS and runs `docker compose pull && up -d` with `docker-compose.yml`.
   - Repo secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (required); `VPS_PORT` (if not 22); `GHCR_USER` + `GHCR_TOKEN` (a PAT with `read:packages`, only if the image is private).
-  - Optional repo variable `DEPLOY_PATH` (default `/opt/traderoute`). The container listens on host port 8080 (`HOST_PORT` in compose); put Caddy/nginx in front for HTTPS.
+  - Optional repo variables `DEPLOY_PATH` (default `/opt/traderoute`) and `DOMAIN` (default `traderuite.live`). Caddy (`deploy/Caddyfile`) answers on ports 80/443, gets the HTTPS certificate itself and redirects `www.` to the bare domain. The site container is only on `127.0.0.1:8080`.
+  - DNS: an `A` record for `traderuite.live` and for `www` pointing at the VPS IP. Open ports 80 and 443 on the VPS firewall.
   - The VPS needs Docker with the compose plugin, and the SSH user must be able to run `docker`.
   - Netlify still works through `netlify.toml`.
 - **Results and hall of fame:** read live from the published Google Sheet, so a sheet edit shows on the site with no rebuild.
@@ -46,6 +47,5 @@ The video pages read the YouTube channel's latest uploads when the site is built
 The language menu has 19 languages. Pages are translated in the browser from `public/i18n/<code>.json` (English text → translation). Any text without an entry stays in English, so adding a translation is adding one line to that file. Malayalam covers the menus, buttons, home page, FAQ and championship; lesson bodies keep English trading terms. Translations other than Malayalam are machine-assisted and need review by native speakers.
 
 ## Before launch
-- Set `SITE.url` (enables canonical links, sitemap and full share previews).
 - Have the legal page reviewed (it is marked as a draft).
 - Add the mentor's details and photo.

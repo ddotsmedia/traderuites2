@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://traderuite.live/sitemap-index.xml
