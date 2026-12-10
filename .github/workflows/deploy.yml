@@ -33,6 +33,7 @@ jobs:
     env:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/traderoute' }}
       DOMAIN: ${{ vars.DOMAIN || 'traderuite.live' }}
+      COMPOSE_PROFILES: ${{ vars.COMPOSE_PROFILES || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Copy compose file
@@ -55,13 +56,13 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          envs: GHCR_USER,GHCR_TOKEN,IMAGE_TAG,DEPLOY_PATH,DOMAIN
+          envs: GHCR_USER,GHCR_TOKEN,IMAGE_TAG,DEPLOY_PATH,DOMAIN,COMPOSE_PROFILES
           script: |
             set -e
             cd "$DEPLOY_PATH"
             if [ -n "$GHCR_TOKEN" ]; then echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin; fi
-            export IMAGE="$IMAGE_TAG" DOMAIN
+            export IMAGE="$IMAGE_TAG" DOMAIN COMPOSE_PROFILES
             docker compose pull
             docker compose up -d --remove-orphans
-            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true
+            if [ -n "$COMPOSE_PROFILES" ]; then docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true; fi
             docker image prune -f
