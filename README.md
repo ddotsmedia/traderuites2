@@ -14,9 +14,14 @@ npm run build:static  # build with relative links: dist/ then works from any fol
 Deploy with Docker (see Automation), or host `dist/` on any static host (build command `npm run build`, output `dist`).
 
 ## Admin panel (edit the site in the browser)
-Open **https://traderuite.live/admin/** and choose **Sign In Using Access Token**. Paste a GitHub fine-grained token
-(github.com > Settings > Developer settings > Fine-grained tokens > Generate new token; Repository access: only
-`ddotsmedia/traderuites2`; Permissions: **Contents: Read and write**). The browser remembers it.
+Open **https://traderuite.live/admin/**, choose **Sign In with GitHub**, and enter the admin username and password
+in the window that opens. The login service (`deploy/admin-auth/server.mjs`, inside the site container) checks them and
+hands the panel a GitHub token that only the server holds. Set these repository secrets (Settings > Secrets and variables > Actions):
+- `ADMIN_PASSWORD`: the admin password; `ADMIN_USER` (optional, default `admin`)
+- `CMS_GITHUB_TOKEN`: a fine-grained token (github.com > Settings > Developer settings > Fine-grained tokens) for
+  `ddotsmedia/traderuites2` only, with **Contents: Read and write**
+
+Five wrong passwords from one address lock it out for 15 minutes. **Sign In Using Access Token** (paste your own token) also works.
 
 Every **Save** commits to `main`; the Build and deploy workflow then rebuilds the site and puts it live in about 2 to 3 minutes.
 On a PC with Chrome or Edge, **Work with Local Repository** edits the local clone instead (then commit and push).

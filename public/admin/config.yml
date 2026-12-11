@@ -3,6 +3,8 @@ backend:
   name: github
   repo: ddotsmedia/traderuites2
   branch: main
+  base_url: https://traderuite.live
+  auth_endpoint: admin/auth
   commit_messages:
     create: 'Admin: create {{collection}} "{{slug}}"'
     update: 'Admin: update {{collection}} "{{slug}}"'

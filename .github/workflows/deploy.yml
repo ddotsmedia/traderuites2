@@ -3,6 +3,8 @@
 # Mirrors the manual redeploy: the VPS keeps a clone in DEPLOY_PATH, builds the image
 # and runs it as container traderoute-web on 127.0.0.1:8080 behind the host nginx.
 # Needs repository secrets VPS_HOST, VPS_USER and VPS_SSH_KEY (optional VPS_PORT).
+# Admin login: secrets ADMIN_PASSWORD and CMS_GITHUB_TOKEN, optional ADMIN_USER (default admin).
+# They are written to /opt/traderoute-admin.env on the VPS; when unset, the file there is kept.
 name: Build and deploy
 on:
   push: { branches: [main] }
@@ -26,21 +28,30 @@ jobs:
         env:
           REPO_URL: https://github.com/${{ github.repository }}.git
           REF: ${{ github.sha }}
+          ADMIN_USER: ${{ secrets.ADMIN_USER }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CMS_GITHUB_TOKEN: ${{ secrets.CMS_GITHUB_TOKEN }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
           command_timeout: 20m
-          envs: DEPLOY_PATH,REPO_URL,REF
+          envs: DEPLOY_PATH,REPO_URL,REF,ADMIN_USER,ADMIN_PASSWORD,CMS_GITHUB_TOKEN
           script: |
             set -e
             [ -d "$DEPLOY_PATH/.git" ] || git clone "$REPO_URL" "$DEPLOY_PATH"
             cd "$DEPLOY_PATH"
             git fetch --quiet origin main
             git reset --hard --quiet origin/main
+            ENVF=/opt/traderoute-admin.env
+            if [ -n "$ADMIN_PASSWORD" ] && [ -n "$CMS_GITHUB_TOKEN" ]; then
+              umask 077
+              printf 'ADMIN_USER=%s\nADMIN_PASSWORD=%s\nCMS_GITHUB_TOKEN=%s\n' "${ADMIN_USER:-admin}" "$ADMIN_PASSWORD" "$CMS_GITHUB_TOKEN" > "$ENVF"
+            fi
+            [ -f "$ENVF" ] || : > "$ENVF"
             docker build -q -t traderoute-web .
             docker rm -f traderoute-web >/dev/null 2>&1 || true
-            docker run -d --name traderoute-web --restart unless-stopped -p 127.0.0.1:8080:80 traderoute-web
+            docker run -d --name traderoute-web --restart unless-stopped --env-file "$ENVF" -p 127.0.0.1:8080:80 traderoute-web
             docker image prune -f >/dev/null
             echo "Deployed $(git rev-parse --short HEAD)"
