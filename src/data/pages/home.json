@@ -1,0 +1,56 @@
+{
+  "title": "Trade Route Malayalam",
+  "description": "Learn gold, forex and crypto trading in Malayalam, free. Live classes Monday to Friday at 8 PM IST, an 11-lesson course and a monthly trading championship.",
+  "kick": "Free Malayalam trading education",
+  "heading": "Understand the Market. <em>Master Your Knowledge.</em>",
+  "lead": "Learn gold, forex and crypto trading through a structured course, practical market analysis and mentor-led live classes. Free, with no signals and no sales pitch.",
+  "primaryButton": "Join the free class",
+  "secondaryButton": "Explore our courses",
+  "stats": [
+    {
+      "value": "5",
+      "label": "live days a week"
+    },
+    {
+      "value": "8 PM",
+      "label": "IST class time"
+    },
+    {
+      "value": "11",
+      "label": "lessons, 3 levels"
+    },
+    {
+      "value": "{pool}",
+      "label": "monthly prize pool"
+    }
+  ],
+  "why": [
+    {
+      "heading": "Start from zero",
+      "text": "Clear steps from the basics to advanced strategy, in Malayalam."
+    },
+    {
+      "heading": "Learn together",
+      "text": "Members discuss market structure and share chart analysis. Shared learning, not signals."
+    },
+    {
+      "heading": "Live five days a week",
+      "text": "Every chart decision explained step by step on YouTube, Monday to Friday."
+    },
+    {
+      "heading": "Psychology included",
+      "text": "Fear, greed and overtrading are part of the course, not an afterthought."
+    }
+  ],
+  "courseKick": "The course",
+  "courseHeading": "A structured route through <em>three levels</em>.",
+  "champKick": "Championship 2027",
+  "champHeading": "Monthly trading championship, <em>{pool}</em> prize pool.",
+  "champText": "Trade your own account the way you normally do. Ranking is by percentage return, so every account competes on equal terms. {winners} winners every month.",
+  "communityKick": "Community",
+  "communityHeading": "Learn with <em>Malayalam traders</em>.",
+  "communityText": "Class updates, live sessions and group discussion on the platform you already use.",
+  "faqKick": "Questions",
+  "faqHeading": "Frequently asked questions",
+  "faqCount": 5
+}

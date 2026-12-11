@@ -1,0 +1,118 @@
+{
+  "site": {
+    "url": "https://traderuite.live",
+    "name": "Trade Route Malayalam",
+    "short": "Trade Route",
+    "tagline": "Free trading education in Malayalam",
+    "whatsapp": "919809909009",
+    "whatsappDisplay": "+91 98099 09009",
+    "whatsapp2Display": "+91 85477 66873",
+    "whatsapp2": "918547766873",
+    "youtube": "https://www.youtube.com/@traderoutemalayalam",
+    "youtubeChannelId": "UCyrack5U7n2JsV33xaHcgsg",
+    "whatsappChannel": "https://whatsapp.com/channel/0029VasclWy5PO0sbls2zA3T",
+    "telegram": "https://t.me/Trade_Route_Malayalam",
+    "instagram": "https://www.instagram.com/traderoutementor",
+    "classTime": {
+      "hour": 20,
+      "minute": 0,
+      "tz": "Asia/Kolkata",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "sheets": {
+      "results": "",
+      "winners": ""
+    },
+    "signupEndpoint": "",
+    "mentor": {
+      "name": "",
+      "role": "Lead mentor",
+      "photo": "",
+      "bio": ""
+    }
+  },
+  "championship": {
+    "starts": "2027-01-01T00:00:00+05:30",
+    "pool": "$1,650",
+    "winners": 20,
+    "tiers": [
+      {
+        "place": "1st",
+        "prize": "$500",
+        "n": 1,
+        "paid": "Trade Route wallet"
+      },
+      {
+        "place": "2nd",
+        "prize": "$350",
+        "n": 1,
+        "paid": "Trade Route wallet"
+      },
+      {
+        "place": "3rd",
+        "prize": "$150",
+        "n": 1,
+        "paid": "Trade Route wallet"
+      },
+      {
+        "place": "4th to 5th",
+        "prize": "$50 each",
+        "n": 2,
+        "paid": "Trade Route wallet"
+      },
+      {
+        "place": "6th to 10th",
+        "prize": "$50 each",
+        "n": 5,
+        "paid": "Exness Dollars (EXD), Exness accounts only"
+      },
+      {
+        "place": "11th to 20th",
+        "prize": "$30 each",
+        "n": 10,
+        "paid": "Exness Dollars (EXD), Exness accounts only"
+      }
+    ]
+  },
+  "nav": [
+    {
+      "href": "/learn",
+      "label": "Courses"
+    },
+    {
+      "href": "/live",
+      "label": "Live classes"
+    },
+    {
+      "href": "/championship",
+      "label": "Championship"
+    },
+    {
+      "href": "/results",
+      "label": "Results"
+    },
+    {
+      "href": "/community",
+      "label": "Community"
+    },
+    {
+      "href": "/about",
+      "label": "About"
+    }
+  ],
+  "footer": {
+    "about": "Free classes, live sessions and a learning community.",
+    "risk": "Trading financial markets involves a substantial risk of loss and is not suitable for everyone. Content here is educational only and is not investment advice. Past performance does not guarantee future results."
+  },
+  "strip": {
+    "text": "Trading Championship 2027 · Starts January 2027 · {winners} winners · Prize pool {pool}",
+    "link": "/championship",
+    "linkText": "See the rules →"
+  }
+}

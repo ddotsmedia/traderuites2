@@ -1,0 +1,33 @@
+{
+  "title": "Markets we teach",
+  "description": "Gold, Bitcoin, crude oil and forex: what moves each market, with educational analysis videos.",
+  "kick": "Markets",
+  "heading": "The markets <em>we analyse</em>.",
+  "lead": "Educational analysis only. Not a guaranteed trading opportunity.",
+  "markets": [
+    {
+      "name": "Gold",
+      "symbol": "XAUUSD",
+      "text": "Moves with US interest rates, the dollar and demand for safety. Our most taught market.",
+      "keywords": "gold, xau"
+    },
+    {
+      "name": "Bitcoin",
+      "symbol": "BTCUSD",
+      "text": "Trades all week, with large swings. Risk rules matter even more here.",
+      "keywords": "bitcoin, btc, crypto"
+    },
+    {
+      "name": "Crude oil",
+      "symbol": "USOIL",
+      "text": "Reacts to supply news, inventories and global growth.",
+      "keywords": "oil, crude"
+    },
+    {
+      "name": "Forex",
+      "symbol": "Major pairs",
+      "text": "Currencies move on interest rates and economic data. Sessions matter: London and New York are the busiest.",
+      "keywords": "forex, eur, usd, gbp, jpy"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 ---
-interface Props { kick: string; title: string; lead?: string }
-const { kick, title, lead } = Astro.props;
+import { md } from '../data/text';
+interface Props { kick: string; title: string; lead?: string; vars?: Record<string, string | number> }
+const { kick, title, lead, vars = {} } = Astro.props;
 ---
 <section style="padding-bottom:24px"><div class="wrap head" style="margin-bottom:0">
-  <span class="kick">{kick}</span><h1 set:html={title} />{lead && <p class="lead">{lead}</p>}<slot />
+  <span class="kick">{kick}</span><h1 set:html={md(title, vars)} />{lead && <p class="lead" set:html={md(lead, vars)} />}<slot />
 </div></section>

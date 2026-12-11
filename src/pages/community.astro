@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/community.json';
+import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
 import { SITE } from '../site';
-const ch = [['WhatsApp channel', 'Class updates and announcements.', SITE.whatsappChannel, 'Join on WhatsApp'], ['YouTube', 'Live classes Monday to Friday and recordings.', SITE.youtube, 'Watch live'], ['Telegram', 'Group discussion and chart sharing.', SITE.telegram, 'Join the group'], ['Instagram', 'Short lessons and updates.', SITE.instagram, 'Follow']];
-const rules = ['Be respectful. No harassment or spam.', 'No selling signals, asking for money or offering account management.', 'Share charts to learn, not to call trades.', 'Questions are welcome at every level.'];
+const ch = P.channels.map((c) => [c.heading, c.text, (SITE as Record<string, any>)[c.link] || c.link, c.button]);
 ---
-<Base title="Community" description="Join the Trade Route Malayalam learning community on WhatsApp, Telegram, YouTube and Instagram.">
-<Hero kick="Community" title="Learners helping <em>learners</em>." lead="Group discussions on market structure, live doubt clearing and shared chart review." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap grid">{ch.map(([h, p, u, c]) => <a class="card" href={u} rel="noopener"><h3>{h}</h3><p>{p}</p><span style="color:var(--acc);font-weight:700">{c} →</span></a>)}</div></section>
-<section><div class="wrap g2"><div class="head" style="margin:0"><h2>Group rules</h2><p class="muted">So everyone can learn in peace.</p></div><ul class="card" style="margin:0;padding-left:44px">{rules.map((r) => <li>{r}</li>)}</ul></div></section>
-<section class="tight"><div class="wrap"><div class="empty"><h3>Learner stories</h3><p style="margin-top:8px">Verified feedback from students will appear here, only with each student's consent.</p></div></div></section>
+<section><div class="wrap g2"><div class="head" style="margin:0"><h2>{P.rulesHeading}</h2><p class="muted">{P.rulesText}</p></div><ul class="card" style="margin:0;padding-left:44px">{P.rules.map((r) => <li set:html={md(r)} />)}</ul></div></section>
+<section class="tight"><div class="wrap"><div class="empty"><h3>{P.storiesHeading}</h3><p style="margin-top:8px" set:html={md(P.storiesText)} /></div></div></section>
 </Base>

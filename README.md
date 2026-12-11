@@ -13,19 +13,37 @@ npm run build:static  # build with relative links: dist/ then works from any fol
 ```
 Deploy with Docker (see Automation), or host `dist/` on any static host (build command `npm run build`, output `dist`).
 
-## What to edit
+## Admin panel (edit the site in the browser)
+Open **https://traderuite.live/admin/** and choose **Sign In Using Access Token**. Paste a GitHub fine-grained token
+(github.com > Settings > Developer settings > Fine-grained tokens > Generate new token; Repository access: only
+`ddotsmedia/traderuites2`; Permissions: **Contents: Read and write**). The browser remembers it.
+
+Every **Save** commits to `main`; the Build and deploy workflow then rebuilds the site and puts it live in about 2 to 3 minutes.
+On a PC with Chrome or Edge, **Work with Local Repository** edits the local clone instead (then commit and push).
+
+The panel ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), served from the site itself) edits:
+- **Pages**: headings, text, cards, buttons and SEO title and description of every page, plus the legal page
+- **Course lessons** (text, video, quiz) and **Blog posts**: add, edit, delete
+- **FAQ and glossary**
+- **Site settings**: contacts, social links, class time, mentor and photo, championship prizes, menu, footer and the top bar
+
+Uploaded images go to `public/img/`. The panel layout is `public/admin/config.yml`.
+
+## What to edit (in code)
 | What | Where |
 | --- | --- |
-| Domain, WhatsApp numbers, social links, class time, mentor | `src/site.ts` |
-| Championship start date, prize tiers | `src/site.ts` (CHAMP) |
-| Results and hall of fame | Publish Google Sheet tabs as CSV and paste the links into `SITE.sheets` |
-| Store every sign-up | Follow the 3 steps at the top of `scripts/google-sheet-signups.gs`, then paste its URL into `SITE.signupEndpoint` |
+| Page text and SEO | `src/data/pages/*.json`, legal page `src/data/pages/legal.md` |
+| Domain, WhatsApp numbers, social links, class time, mentor, prizes, menu, footer | `src/data/settings.json` |
+| Results and hall of fame | Publish Google Sheet tabs as CSV and paste the links into Site settings > sheets |
+| Store every sign-up | Follow the 3 steps at the top of `scripts/google-sheet-signups.gs`, then paste its URL into Site settings > signupEndpoint |
 | Live price ticker symbols | `src/components/Ticker.astro` |
 | Calculator contract sizes | `src/pages/tools/position-size.astro` |
 | Lessons and quizzes | `src/content/lessons/*.md` (add `video: <YouTube id>` to embed the class) |
 | Blog posts | add a `.md` file to `src/content/blog/` |
-| Glossary, FAQ | `src/data/glossary.ts`, `src/data/faq.ts` |
+| Glossary, FAQ | `src/data/glossary.json`, `src/data/faq.json` |
 | Colours and fonts | `src/styles/global.css` |
+
+In page text, `<em>...</em>` colours words, `**bold**` and `[text](/link)` work, and `{pool}` / `{winners}` insert the prize values.
 
 Results sheet columns: `period, name, account, deposit, profit` (name and account already masked).
 Winners sheet columns: `month, place, name, roi, prize`.
@@ -34,9 +52,8 @@ The video pages read the YouTube channel's latest uploads when the site is built
 
 ## Automation
 - **CI:** `.github/workflows/ci.yml` builds the site and the Docker image on pull requests and non-main branches.
-- **Deploy:** `.github/workflows/deploy.yml` runs on every push to `main`, daily at 07:00 IST (refreshes the YouTube videos) and by hand. It builds the Docker image (`Dockerfile`, nginx), pushes it to `ghcr.io/ddotsmedia/traderuites2`, then SSHes into the VPS and runs `docker compose pull && up -d` with `docker-compose.yml`.
-  - Repo secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (required); `VPS_PORT` (if not 22); `GHCR_USER` + `GHCR_TOKEN` (a PAT with `read:packages`, only if the image is private).
-  - Optional repo variables `DEPLOY_PATH` (default `/opt/traderoute`) and `DOMAIN` (default `traderuite.live`). Caddy (`deploy/Caddyfile`) answers on ports 80/443, gets the HTTPS certificate itself and redirects `www.` to the bare domain. The site container is only on `127.0.0.1:8080`.
+- **Deploy:** `.github/workflows/deploy.yml` runs on every push to `main` (including admin panel saves), daily at 07:00 IST (refreshes the YouTube videos) and by hand. It checks the build, then SSHes into the VPS, updates the clone in `/opt/traderuites2`, rebuilds the image and restarts container `traderoute-web` on `127.0.0.1:8080` behind the host nginx.
+  - Repo secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (required); `VPS_PORT` (if not 22). Optional repo variable `DEPLOY_PATH` (default `/opt/traderuites2`).
   - DNS: an `A` record for `traderuite.live` and for `www` pointing at the VPS IP. Open ports 80 and 443 on the VPS firewall.
   - The VPS needs Docker with the compose plugin, and the SSH user must be able to run `docker`.
   - Netlify still works through `netlify.toml`.

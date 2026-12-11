@@ -1,4 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/404.json';
+import { md } from '../data/text';
 ---
-<Base title="Page not found" description="This page does not exist."><section><div class="wrap head"><h1>Page not <em>found</em>.</h1><p class="lead">The page may have moved.</p><div class="row"><a class="btn btn-acc" href="/">Home</a><a class="btn btn-line" href="/learn">Course</a></div></div></section></Base>
+<Base title={P.title} description={P.description}><section><div class="wrap head"><h1 set:html={md(P.heading)} /><p class="lead" set:html={md(P.lead)} /><div class="row"><a class="btn btn-acc" href="/">Home</a><a class="btn btn-line" href="/learn">Course</a></div></div></section></Base>

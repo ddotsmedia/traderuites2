@@ -1,29 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/championship.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import Countdown from '../../components/Countdown.astro';
 import { CHAMP } from '../../site';
-const rules = [
-  ['Who can take part', 'Anyone aged 18 or over with an account at a Trade Route partner broker and at least $50 in the ranked account when they register. Check that trading is allowed where you live.'],
-  ['How to join', 'Open a partner broker account through Trade Route. Register and lock your MT5 account. Trade as usual. Claim your ranking.'],
-  ['What you can trade', 'Any pair, any session and any strategy, within these rules.'],
-  ['How ranking works', 'Traders are ranked by percentage return. The board is recalculated every 12 hours. Open trades count at their floating value.'],
-  ['Account rules', 'Your ranked MT5 account is locked when you register. It cannot be switched or replaced during the championship.'],
-  ['Winners and prizes', 'The top 20 traders win prizes. 1st to 5th place are paid to your Trade Route wallet. 6th to 20th are paid in Exness Dollars (EXD), to Exness accounts only.'],
-  ['Fair play review', 'Before any payout, winners are checked for rule breaches, such as account sharing, copy-trading between entries or abusing price errors.'],
-  ['Payouts', 'Paid after the fair-play review, usually within 7 working days of the month closing.'],
-  ['Regulations and risk', 'Trading carries a substantial risk of loss, and prizes depend on your return. Nothing here is investment advice. In India, the RBI restricts forex trading by residents to authorised channels, so check your local rules before opening any account.'],
-];
 ---
-<Base title="Trading Championship 2027" description={`Monthly trading championship from January 2027: ${CHAMP.winners} winners, ${CHAMP.pool} prize pool, ranked by percentage return.`}>
-<Hero kick="Starts January 2027" title="Monthly <em>trading championship</em>" lead={`${CHAMP.winners} winners every month, ${CHAMP.pool} prize pool. Trade your own account the way you normally do. Ranking is by percentage return, so every account competes on equal terms.`}>
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead}>
   <Countdown /><div class="row"><a class="btn btn-acc" href="/championship/join">Enter the championship</a><a class="btn btn-line" href="/results">Results board</a></div>
 </Hero>
-<section class="tight"><div class="wrap"><div class="head"><h2>Prize tiers</h2></div><div class="scroll"><table>
+<section class="tight"><div class="wrap"><div class="head"><h2>{P.tiersHeading}</h2></div><div class="scroll"><table>
   <thead><tr><th>Place</th><th>Prize</th><th>Winners</th><th>Paid as</th></tr></thead>
   <tbody>{CHAMP.tiers.map((t) => <tr><td><b>{t.place}</b></td><td>{t.prize}</td><td>{t.n}</td><td>{t.paid}</td></tr>)}</tbody>
   <tfoot><tr><td><b>Total</b></td><td><b>{CHAMP.pool}</b></td><td><b>{CHAMP.winners}</b></td><td></td></tr></tfoot></table></div>
-  <p class="note" style="margin-top:10px">The name and code of the Exness prize currency are still to be confirmed.</p></div></section>
-<section><div class="wrap"><div class="head"><h2>Rules and regulations</h2></div><ol class="rules">{rules.map(([h, p]) => <li class="card"><h3>{h}</h3><p>{p}</p></li>)}</ol></div></section>
+  {P.tiersNote && <p class="note" style="margin-top:10px" set:html={md(P.tiersNote)} />}</div></section>
+<section><div class="wrap"><div class="head"><h2>{P.rulesHeading}</h2></div><ol class="rules">{P.rules.map((r) => <li class="card"><h3>{r.heading}</h3><p set:html={md(r.text)} /></li>)}</ol></div></section>
 </Base>
 <style>.rules{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));counter-reset:r}.rules li{counter-increment:r}.rules h3::before{content:counter(r,decimal-leading-zero) "  ";color:var(--acc)}</style>

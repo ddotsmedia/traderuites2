@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/certificate.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
 const ids = (await getCollection('lessons')).map((l) => l.id);
 ---
-<Base title="Course certificate" description="Finish all 11 lessons of the free Trade Route Malayalam course and download your certificate.">
-<Hero kick="Certificate" title="Finish the course, <em>get your certificate</em>." lead="Pass the quiz at the end of every lesson. When all 11 are done, your certificate is ready to download and share." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap g2" id="cert" data-ids={JSON.stringify(ids)}>
   <div class="card"><span class="note">Your progress</span><b class="prog" id="prog">0 / 11</b><div class="bar"><span id="bar"></span></div><a class="btn btn-line" href="/learn" style="justify-self:start">Continue the course</a></div>
   <div class="card" id="ready" hidden><label>Your name, as it should appear<input id="nm" autocomplete="name" maxlength="40"></label><button class="btn btn-acc" type="button" id="dl">Download certificate</button><p class="note">This certificate shows you finished the free course. It is not a professional or regulated qualification.</p></div>

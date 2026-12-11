@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV, CHAMP } from '../site';
+import { SITE, NAV, CHAMP, FOOTER, STRIP } from '../site';
+import { md } from '../data/text';
 import Lang from '../components/Lang.astro';
 import Ticker from '../components/Ticker.astro';
 interface Props { title: string; description: string; image?: string; jsonld?: object }
@@ -52,7 +53,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-block:48px 32px;
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span>Trading Championship 2027 · Starts January 2027 · {CHAMP.winners} winners · Prize pool {CHAMP.pool}</span><a href="/championship">See the rules →</a></div></div>
+<div class="strip"><div class="wrap"><span set:html={md(STRIP.text)} /><a href={STRIP.link}>{STRIP.linkText}</a></div></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a>
   <nav class="links" id="links" aria-label="Main">{NAV.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav>
@@ -66,13 +67,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-block:48px 32px;
 <main><slot /></main>
 <footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a><p class="muted" style="margin-top:10px">{SITE.tagline}. Free classes, live sessions and a learning community.</p></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a><p class="muted" style="margin-top:10px">{SITE.tagline}. {FOOTER.about}</p></div>
     <div><h4>Education</h4><ul><li><a href="/learn">Courses</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/tools/position-size">Risk calculator</a></li><li><a href="/tools/calendar">Economic calendar</a></li><li><a href="/tools/journal">Trading journal</a></li><li><a href="/learn/certificate">Certificate</a></li><li><a href="/live">Live classes</a></li><li><a href="/markets">Markets</a></li><li><a href="/videos">Videos</a></li></ul></div>
     <div><h4>Championship</h4><ul><li><a href="/championship">Rules and prizes</a></li><li><a href="/championship/join">Enter</a></li><li><a href="/results">Results</a></li><li><a href="/winners">Hall of fame</a></li></ul></div>
     <div><h4>Quick links</h4><ul><li><a href="/about">About</a></li><li><a href="/community">Community</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Contact</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="/legal#privacy">Privacy policy</a></li><li><a href="/legal#terms">Terms of use</a></li><li><a href="/legal#disclaimer">Disclaimer</a></li><li><a href="/legal#risk">Risk disclosure</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/legal#privacy-policy">Privacy policy</a></li><li><a href="/legal#terms-of-use">Terms of use</a></li><li><a href="/legal#disclaimer">Disclaimer</a></li><li><a href="/legal#risk-disclosure">Risk disclosure</a></li></ul></div>
   </div>
-  <p class="risk">Trading financial markets involves a substantial risk of loss and is not suitable for everyone. Content here is educational only and is not investment advice. Past performance does not guarantee future results.</p>
+  <p class="risk">{FOOTER.risk}</p>
   <p class="risk">© {year} {SITE.name}. All rights reserved.</p>
 </div></footer>
 <script>

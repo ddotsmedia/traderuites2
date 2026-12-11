@@ -1,0 +1,10 @@
+{
+  "title": "Championship results",
+  "description": "Monthly Trading Championship 2027 standings, ranked by return on deposit.",
+  "kick": "Results board",
+  "heading": "The board, ranked by <em>return</em>.",
+  "lead": "Ranked by return on deposit (ROI). Names and account numbers are partly hidden to protect each trader's privacy.",
+  "emptyHeading": "No results yet",
+  "emptyText": "The board fills in after the first monthly championship closes and its results are checked.",
+  "note": "ROI is profit divided by the deposited amount."
+}

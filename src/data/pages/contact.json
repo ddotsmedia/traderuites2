@@ -1,0 +1,17 @@
+{
+  "title": "Contact",
+  "description": "Contact Trade Route Malayalam on WhatsApp about courses, live classes or the community.",
+  "kick": "Contact",
+  "heading": "Let's start a <em>conversation</em>.",
+  "lead": "Questions about the course, live classes or community? Our team answers on WhatsApp.",
+  "formHeading": "Website enquiry",
+  "formButton": "Write my WhatsApp message",
+  "subjects": [
+    "Courses",
+    "Live classes",
+    "Community",
+    "Championship",
+    "Other"
+  ],
+  "telegramLabel": "Trade Route group"
+}
