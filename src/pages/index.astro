@@ -4,35 +4,32 @@ import Countdown from '../components/Countdown.astro';
 import NextClass from '../components/NextClass.astro';
 import { getCollection } from 'astro:content';
 import { SITE, CHAMP } from '../site';
-import { FAQ } from '../data/faq';
+import F from '../data/faq.json';
+import P from '../data/pages/home.json';
+import { fill, md } from '../data/text';
 const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
 const levels = ['Beginner', 'Intermediate', 'Advanced'] as const;
-const why = [
-  ['Start from zero', 'Clear steps from the basics to advanced strategy, in Malayalam.'],
-  ['Learn together', 'Members discuss market structure and share chart analysis. Shared learning, not signals.'],
-  ['Live five days a week', 'Every chart decision explained step by step on YouTube, Monday to Friday.'],
-  ['Psychology included', 'Fear, greed and overtrading are part of the course, not an afterthought.'],
-];
+const why = P.why.map((c) => [c.heading, c.text]);
+const FAQ = F.items.slice(0, P.faqCount).map((f) => [f.q, f.a]);
 ---
-<Base title={SITE.name} description="Learn gold, forex and crypto trading in Malayalam, free. Live classes Monday to Friday at 8 PM IST, an 11-lesson course and a monthly trading championship.">
+<Base title={P.title} description={fill(P.description)}>
 <section><div class="wrap hero">
   <div class="copy">
-    <span class="kick">Free Malayalam trading education</span>
-    <h1>Understand the Market. <em>Master Your Knowledge.</em></h1>
-    <p class="lead">Learn gold, forex and crypto trading through a structured course, practical market analysis and mentor-led live classes. Free, with no signals and no sales pitch.</p>
-    <div class="row"><a class="btn btn-acc" href="/join">Join the free class</a><a class="btn btn-line" href="/learn">Explore our courses</a></div>
+    <span class="kick">{P.kick}</span>
+    <h1 set:html={md(P.heading)} />
+    <p class="lead" set:html={md(P.lead)} />
+    <div class="row"><a class="btn btn-acc" href="/join">{P.primaryButton}</a><a class="btn btn-line" href="/learn">{P.secondaryButton}</a></div>
     <NextClass />
   </div>
   <div class="card stats">
-    <div><b>5</b><span>live days a week</span></div><div><b>8 PM</b><span>IST class time</span></div>
-    <div><b>11</b><span>lessons, 3 levels</span></div><div><b>{CHAMP.pool}</b><span>monthly prize pool</span></div>
+    {P.stats.map((x) => <div><b>{fill(x.value)}</b><span>{fill(x.label)}</span></div>)}
   </div>
 </div></section>
 
-<section class="tight"><div class="wrap grid">{why.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}</div></section>
+<section class="tight"><div class="wrap grid">{why.map(([h, p]) => <div class="card"><h3>{h}</h3><p set:html={md(p)} /></div>)}</div></section>
 
 <section><div class="wrap">
-  <div class="head"><span class="kick">The course</span><h2>A structured route through <em>three levels</em>.</h2></div>
+  <div class="head"><span class="kick">{P.courseKick}</span><h2 set:html={md(P.courseHeading)} /></div>
   <div class="grid">{levels.map((lv, i) => (
     <div class="card"><span class="pill">Level 0{i + 1}</span><h3>{lv}</h3>
       <ul class="ls">{lessons.filter((l) => l.data.level === lv).map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul></div>))}
@@ -41,14 +38,14 @@ const why = [
 </div></section>
 
 <section class="band"><div class="wrap g2">
-  <div class="head" style="margin:0"><span class="kick">Championship 2027</span><h2>Monthly trading championship, <em>{CHAMP.pool}</em> prize pool.</h2>
-    <p class="lead">Trade your own account the way you normally do. Ranking is by percentage return, so every account competes on equal terms. {CHAMP.winners} winners every month.</p>
+  <div class="head" style="margin:0"><span class="kick">{P.champKick}</span><h2 set:html={md(P.champHeading)} />
+    <p class="lead" set:html={md(P.champText)} />
     <div class="row"><a class="btn btn-acc" href="/championship">Rules and prizes</a><a class="btn btn-line" href="/results">Results board</a></div></div>
   <div class="card"><p class="note">Starts in</p><Countdown /></div>
 </div></section>
 
 <section><div class="wrap g2">
-  <div class="head" style="margin:0"><span class="kick">Community</span><h2>Learn with <em>Malayalam traders</em>.</h2><p class="lead">Class updates, live sessions and group discussion on the platform you already use.</p></div>
+  <div class="head" style="margin:0"><span class="kick">{P.communityKick}</span><h2 set:html={md(P.communityHeading)} /><p class="lead" set:html={md(P.communityText)} /></div>
   <div class="grid">
     <a class="card" href={SITE.whatsappChannel} rel="noopener"><h3>WhatsApp channel</h3><p>Class updates →</p></a>
     <a class="card" href={SITE.youtube} rel="noopener"><h3>YouTube</h3><p>Live classes →</p></a>
@@ -58,8 +55,8 @@ const why = [
 </div></section>
 
 <section><div class="wrap g2">
-  <div class="head" style="margin:0"><span class="kick">Questions</span><h2>Frequently asked questions</h2><a class="btn btn-line" href="/faq" style="justify-self:start">All questions</a></div>
-  <div>{FAQ.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  <div class="head" style="margin:0"><span class="kick">{P.faqKick}</span><h2 set:html={md(P.faqHeading)} /><a class="btn btn-line" href="/faq" style="justify-self:start">All questions</a></div>
+  <div>{FAQ.map(([q, a]) => <details><summary>{q}</summary><p set:html={md(a)} /></details>)}</div>
 </div></section>
 </Base>
 <style>

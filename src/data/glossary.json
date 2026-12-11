@@ -1,0 +1,203 @@
+{
+  "terms": [
+    {
+      "term": "Ask",
+      "definition": "The price at which you can buy."
+    },
+    {
+      "term": "Bid",
+      "definition": "The price at which you can sell."
+    },
+    {
+      "term": "Spread",
+      "definition": "The difference between the bid and the ask; a cost on every trade."
+    },
+    {
+      "term": "Pip",
+      "definition": "The standard unit of price change for a currency pair, usually the fourth decimal place."
+    },
+    {
+      "term": "Lot",
+      "definition": "A trade size. One standard lot is 100,000 units of the base currency."
+    },
+    {
+      "term": "Leverage",
+      "definition": "Borrowed exposure from the broker. It increases gains and losses equally."
+    },
+    {
+      "term": "Margin",
+      "definition": "The money held by the broker to keep a leveraged trade open."
+    },
+    {
+      "term": "Margin call",
+      "definition": "A warning that your account no longer has enough margin for open trades."
+    },
+    {
+      "term": "Stop loss",
+      "definition": "An order that closes a trade at a set loss.",
+      "lesson": "first-risk-rules"
+    },
+    {
+      "term": "Take profit",
+      "definition": "An order that closes a trade at a set profit."
+    },
+    {
+      "term": "Risk to reward",
+      "definition": "The possible gain of a trade divided by its possible loss.",
+      "lesson": "risk-management"
+    },
+    {
+      "term": "Drawdown",
+      "definition": "The fall from an account's peak to its lowest point."
+    },
+    {
+      "term": "Candlestick",
+      "definition": "A chart bar showing open, high, low and close for one period.",
+      "lesson": "how-markets-move"
+    },
+    {
+      "term": "Wick",
+      "definition": "The thin line of a candle showing prices reached but not held.",
+      "lesson": "how-markets-move"
+    },
+    {
+      "term": "Timeframe",
+      "definition": "The period each candle covers, such as 5 minutes, 4 hours or 1 day.",
+      "lesson": "how-markets-move"
+    },
+    {
+      "term": "Trend",
+      "definition": "The general direction of price: up, down or sideways.",
+      "lesson": "trend-support-resistance"
+    },
+    {
+      "term": "Support",
+      "definition": "A level where falling price has tended to stop.",
+      "lesson": "trend-support-resistance"
+    },
+    {
+      "term": "Resistance",
+      "definition": "A level where rising price has tended to stop.",
+      "lesson": "trend-support-resistance"
+    },
+    {
+      "term": "Price action",
+      "definition": "Reading the chart itself rather than indicators.",
+      "lesson": "price-action"
+    },
+    {
+      "term": "Pin bar",
+      "definition": "A candle with a long wick and small body, showing rejection.",
+      "lesson": "price-action"
+    },
+    {
+      "term": "Engulfing candle",
+      "definition": "A candle whose body covers the whole body of the previous one.",
+      "lesson": "price-action"
+    },
+    {
+      "term": "Market structure",
+      "definition": "The pattern of swing highs and lows.",
+      "lesson": "market-structure"
+    },
+    {
+      "term": "Break of structure (BOS)",
+      "definition": "Price breaks the last swing in the trend's direction.",
+      "lesson": "market-structure"
+    },
+    {
+      "term": "Change of character (CHoCH)",
+      "definition": "Price breaks the last swing against the trend.",
+      "lesson": "market-structure"
+    },
+    {
+      "term": "Liquidity",
+      "definition": "Where many orders sit, often stop losses beyond swing points.",
+      "lesson": "liquidity"
+    },
+    {
+      "term": "Liquidity sweep",
+      "definition": "Price runs through clustered stops, then reverses.",
+      "lesson": "liquidity"
+    },
+    {
+      "term": "Stop hunt",
+      "definition": "Another name for a move that takes out obvious stop losses.",
+      "lesson": "liquidity"
+    },
+    {
+      "term": "Supply zone",
+      "definition": "The base before a strong move down.",
+      "lesson": "supply-demand"
+    },
+    {
+      "term": "Demand zone",
+      "definition": "The base before a strong move up.",
+      "lesson": "supply-demand"
+    },
+    {
+      "term": "Order flow",
+      "definition": "The buying and selling pressure behind price moves.",
+      "lesson": "order-flow"
+    },
+    {
+      "term": "Fair value gap",
+      "definition": "A gap between candle wicks left by a very fast move.",
+      "lesson": "order-flow"
+    },
+    {
+      "term": "Displacement",
+      "definition": "A fast, one-directional move showing aggressive orders.",
+      "lesson": "order-flow"
+    },
+    {
+      "term": "Expectancy",
+      "definition": "The average result per trade over many trades.",
+      "lesson": "risk-management"
+    },
+    {
+      "term": "Correlation",
+      "definition": "How closely two markets move together.",
+      "lesson": "risk-management"
+    },
+    {
+      "term": "Trading journal",
+      "definition": "A record of each trade, its reason, result and lessons.",
+      "lesson": "strategy-journal"
+    },
+    {
+      "term": "Overtrading",
+      "definition": "Taking trades without a valid setup, often from boredom.",
+      "lesson": "trading-psychology"
+    },
+    {
+      "term": "Revenge trading",
+      "definition": "Trading to win back a loss quickly, usually breaking rules.",
+      "lesson": "trading-psychology"
+    },
+    {
+      "term": "XAUUSD",
+      "definition": "Gold priced in US dollars."
+    },
+    {
+      "term": "BTCUSD",
+      "definition": "Bitcoin priced in US dollars."
+    },
+    {
+      "term": "USOIL",
+      "definition": "US crude oil (WTI) priced in US dollars."
+    },
+    {
+      "term": "MT5",
+      "definition": "MetaTrader 5, the trading platform used for the championship."
+    },
+    {
+      "term": "Demo account",
+      "definition": "A practice account with virtual money."
+    },
+    {
+      "term": "ROI",
+      "definition": "Return on investment: profit divided by deposit, used to rank the championship."
+    }
+  ]
+}

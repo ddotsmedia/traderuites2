@@ -1,0 +1,20 @@
+{
+  "title": "Enter the championship",
+  "description": "Register for the Trade Route Malayalam monthly trading championship and lock your MT5 account.",
+  "kick": "Championship entry",
+  "heading": "Enter the <em>championship</em>.",
+  "lead": "Register and lock your MT5 account. Our team checks your entry and confirms on WhatsApp.",
+  "formHeading": "Championship entry",
+  "formButton": "Create my entry message",
+  "brokers": [
+    "Exness",
+    "Other partner broker"
+  ],
+  "consents": [
+    "I am 18 or over, and trading is allowed where I live.",
+    "I have read the championship rules, including the account lock and fair-play review.",
+    "I understand prizes depend on my return and that trading carries a high risk of loss."
+  ],
+  "sideHeading": "Before you enter",
+  "sideText": "Read the [rules and prize tiers](/championship). Open your account through Trade Route first: our team sends the partner link after you register for the free class."
+}

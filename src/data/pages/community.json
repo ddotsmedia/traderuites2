@@ -1,0 +1,43 @@
+{
+  "title": "Community",
+  "description": "Join the Trade Route Malayalam learning community on WhatsApp, Telegram, YouTube and Instagram.",
+  "kick": "Community",
+  "heading": "Learners helping <em>learners</em>.",
+  "lead": "Group discussions on market structure, live doubt clearing and shared chart review.",
+  "channels": [
+    {
+      "heading": "WhatsApp channel",
+      "text": "Class updates and announcements.",
+      "link": "whatsappChannel",
+      "button": "Join on WhatsApp"
+    },
+    {
+      "heading": "YouTube",
+      "text": "Live classes Monday to Friday and recordings.",
+      "link": "youtube",
+      "button": "Watch live"
+    },
+    {
+      "heading": "Telegram",
+      "text": "Group discussion and chart sharing.",
+      "link": "telegram",
+      "button": "Join the group"
+    },
+    {
+      "heading": "Instagram",
+      "text": "Short lessons and updates.",
+      "link": "instagram",
+      "button": "Follow"
+    }
+  ],
+  "rulesHeading": "Group rules",
+  "rulesText": "So everyone can learn in peace.",
+  "rules": [
+    "Be respectful. No harassment or spam.",
+    "No selling signals, asking for money or offering account management.",
+    "Share charts to learn, not to call trades.",
+    "Questions are welcome at every level."
+  ],
+  "storiesHeading": "Learner stories",
+  "storiesText": "Verified feedback from students will appear here, only with each student's consent."
+}

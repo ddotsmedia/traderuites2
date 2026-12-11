@@ -1,67 +1,57 @@
-# On every push to main, daily at 07:00 IST (to pick up new YouTube videos), or by hand:
-# build the site, push the image to GHCR, then deploy it to the VPS over SSH.
+# On every push to main (including saves from the /admin panel), daily at 07:00 IST
+# (to pick up new YouTube videos), or by hand: rebuild and restart the site on the VPS.
+# Mirrors the manual redeploy: the VPS keeps a clone in DEPLOY_PATH, builds the image
+# and runs it as container traderoute-web on 127.0.0.1:8080 behind the host nginx.
+# Needs repository secrets VPS_HOST, VPS_USER and VPS_SSH_KEY (optional VPS_PORT).
+# Admin login: secrets ADMIN_PASSWORD and CMS_GITHUB_TOKEN, optional ADMIN_USER (default admin).
+# They are written to /opt/traderoute-admin.env on the VPS; when unset, the file there is kept.
 name: Build and deploy
 on:
   push: { branches: [main] }
   schedule: [{ cron: '30 1 * * *' }]
   workflow_dispatch:
-permissions: { contents: read, packages: write }
+permissions: { contents: read }
 concurrency: { group: deploy, cancel-in-progress: false }
-env:
-  IMAGE: ghcr.io/${{ github.repository }}
 jobs:
-  image:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
   deploy:
-    needs: image
     runs-on: ubuntu-latest
-    environment: production
     env:
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/traderoute' }}
-      DOMAIN: ${{ vars.DOMAIN || 'traderuite.live' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/traderuites2' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Copy compose file
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || 22 }}
-          source: docker-compose.yml,deploy/Caddyfile
-          target: ${{ env.DEPLOY_PATH }}
-      - name: Pull and restart
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Check that the site builds before touching the server
+        run: npm ci && npm run build
+      - name: Pull, rebuild and restart on the VPS
         uses: appleboy/ssh-action@v1.2.0
         env:
-          GHCR_USER: ${{ secrets.GHCR_USER }}
-          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
-          IMAGE_TAG: ${{ env.IMAGE }}:${{ github.sha }}
+          REPO_URL: https://github.com/${{ github.repository }}.git
+          REF: ${{ github.sha }}
+          ADMIN_USER: ${{ secrets.ADMIN_USER }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CMS_GITHUB_TOKEN: ${{ secrets.CMS_GITHUB_TOKEN }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          envs: GHCR_USER,GHCR_TOKEN,IMAGE_TAG,DEPLOY_PATH,DOMAIN
+          command_timeout: 20m
+          envs: DEPLOY_PATH,REPO_URL,REF,ADMIN_USER,ADMIN_PASSWORD,CMS_GITHUB_TOKEN
           script: |
             set -e
+            [ -d "$DEPLOY_PATH/.git" ] || git clone "$REPO_URL" "$DEPLOY_PATH"
             cd "$DEPLOY_PATH"
-            if [ -n "$GHCR_TOKEN" ]; then echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin; fi
-            export IMAGE="$IMAGE_TAG" DOMAIN
-            docker compose pull
-            docker compose up -d --remove-orphans
-            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true
-            docker image prune -f
+            git fetch --quiet origin main
+            git reset --hard --quiet origin/main
+            ENVF=/opt/traderoute-admin.env
+            if [ -n "$ADMIN_PASSWORD" ] && [ -n "$CMS_GITHUB_TOKEN" ]; then
+              umask 077
+              printf 'ADMIN_USER=%s\nADMIN_PASSWORD=%s\nCMS_GITHUB_TOKEN=%s\n' "${ADMIN_USER:-admin}" "$ADMIN_PASSWORD" "$CMS_GITHUB_TOKEN" > "$ENVF"
+            fi
+            [ -f "$ENVF" ] || : > "$ENVF"
+            docker build -q -t traderoute-web .
+            docker rm -f traderoute-web >/dev/null 2>&1 || true
+            docker run -d --name traderoute-web --restart unless-stopped --env-file "$ENVF" -p 127.0.0.1:8080:80 traderoute-web
+            docker image prune -f >/dev/null
+            echo "Deployed $(git rev-parse --short HEAD)"

@@ -1,0 +1,43 @@
+{
+  "title": "About us",
+  "description": "Trade Route Malayalam: a free learning community for Malayalam traders since November 2023.",
+  "kick": "About us",
+  "heading": "A learning community built for <em>Malayalam traders</em>.",
+  "lead": "Trade Route Malayalam began as a free space where learners asked real questions. Classes, live sessions and content grew from those conversations.",
+  "cards": [
+    {
+      "heading": "Our mission",
+      "text": "Make quality trading education accessible in Malayalam, built on structure, honesty and discipline."
+    },
+    {
+      "heading": "Our vision",
+      "text": "A trusted place where Malayalam-speaking learners understand markets before they trade."
+    },
+    {
+      "heading": "Our approach",
+      "text": "Understanding before trading. We explain the reasons behind market moves rather than promising outcomes."
+    },
+    {
+      "heading": "How it stays free",
+      "text": "Classes cost nothing. Trade Route may receive a referral benefit when members open accounts through partner links. You can learn without opening any account."
+    }
+  ],
+  "mentorKick": "Your mentor",
+  "mentorFallbackName": "The Trade Route mentor",
+  "mentorFallbackBio": "Every class is taught live in Malayalam, with time set aside for your questions. Each decision is explained on the chart, step by step.",
+  "historyHeading": "Our history",
+  "history": [
+    {
+      "date": "November 2023",
+      "text": "Started as a free community for Malayalam-speaking learners."
+    },
+    {
+      "date": "January 2027",
+      "text": "Monthly trading championship begins."
+    },
+    {
+      "date": "Today",
+      "text": "A structured course, live classes five days a week and group learning."
+    }
+  ]
+}

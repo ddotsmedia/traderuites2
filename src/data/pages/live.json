@@ -1,0 +1,38 @@
+{
+  "title": "Live classes",
+  "description": "Live trading classes in Malayalam on YouTube, Monday to Friday at 8 PM IST, with live doubt clearing.",
+  "kick": "Live classes",
+  "heading": "Learn live, <em>five days a week</em>.",
+  "lead": "Learn the concept, watch it on a real chart, and ask your doubts directly. We do not sell signals. We teach you to read the market.",
+  "note": "\"Add to my calendar\" puts every class in your phone calendar with a reminder 15 minutes before. To install this site as an app, use \"Add to Home screen\" in your browser menu.",
+  "schedule": [
+    {
+      "day": "Monday",
+      "time": "8:00 PM IST",
+      "text": "Live market session"
+    },
+    {
+      "day": "Tuesday",
+      "time": "8:00 PM IST",
+      "text": "Live market session"
+    },
+    {
+      "day": "Wednesday",
+      "time": "8:00 PM IST",
+      "text": "Live market session"
+    },
+    {
+      "day": "Thursday",
+      "time": "8:00 PM IST",
+      "text": "Live market session"
+    },
+    {
+      "day": "Friday",
+      "time": "8:00 PM IST",
+      "text": "Live market session"
+    }
+  ],
+  "timezoneNote": "8 PM IST is 6:30 PM in the UAE and Oman, 5:30 PM in Saudi Arabia, Qatar and Kuwait.",
+  "videosKick": "Recent classes",
+  "videosHeading": "Latest from the channel"
+}
