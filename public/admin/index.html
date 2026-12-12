@@ -18,11 +18,26 @@
   <script>
     (function () {
       const a = document.getElementById('tr-dash');
+      // The entry editor opens as a modal dialog, which covers the page and blocks clicks outside it.
+      // So the button is moved into whichever modal is open (or back to the page), keeping it visible and clickable.
       const keep = () => {
-        if (document.body.lastElementChild !== a) document.body.appendChild(a); // re-attach if the editor moved or removed it
+        const modals = document.querySelectorAll('dialog[open]');
+        let host = document.body;
+        for (const d of modals) { try { if (d.matches(':modal')) host = d; } catch (e) {} }
+        if (a.parentNode !== host || host.lastElementChild !== a) host.appendChild(a);
         if (a.showPopover && !a.matches(':popover-open')) { try { a.showPopover(); } catch (e) {} }
       };
-      keep(); setInterval(keep, 1500);
+      keep(); setInterval(keep, 700);
+      new MutationObserver(keep).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+      // Came here from the dashboard? Closing the editor (after saving or deleting) goes straight back to it.
+      const inEditor = (h) => /\/entries\/|\/new(\?|$)/.test(h);
+      addEventListener('hashchange', (e) => {
+        let from = ''; try { from = sessionStorage.getItem('tr-from-dash') || ''; } catch (err) {}
+        if (from && inEditor(new URL(e.oldURL).hash) && !inEditor(location.hash)) {
+          try { sessionStorage.removeItem('tr-from-dash'); } catch (err) {}
+          location.href = '/admin/dashboard/';
+        }
+      });
     })();
   </script>
 </body>
