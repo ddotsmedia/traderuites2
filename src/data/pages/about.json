@@ -1,4 +1,5 @@
 {
+  "hidden": false,
   "title": "About us",
   "description": "Trade Route Malayalam: a free learning community for Malayalam traders since November 2023.",
   "kick": "About us",
@@ -19,7 +20,7 @@
     },
     {
       "heading": "How it stays free",
-      "text": "Classes cost nothing. Trade Route may receive a referral benefit when members open accounts through partner links. You can learn without opening any account."
+      "text": "Classes cost nothing. Trade Route may receive a referral benefit when members open accounts through partner links. You can't learn without opening any account."
     }
   ],
   "mentorKick": "Your mentor",
