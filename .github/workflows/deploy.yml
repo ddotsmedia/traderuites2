@@ -1,5 +1,5 @@
 # On every push to main (including saves from the /admin panel), daily at 07:00 IST
-# (to pick up new YouTube videos), or by hand: rebuild and restart the site on the VPS.
+# (to pick up new YouTube videos and sheet data), or by hand: rebuild and restart the site on the VPS.
 # Mirrors the manual redeploy: the VPS keeps a clone in DEPLOY_PATH, builds the image
 # and runs it as container traderoute-web on 127.0.0.1:8080 behind the host nginx.
 # Needs repository secrets VPS_HOST, VPS_USER and VPS_SSH_KEY (optional VPS_PORT).
@@ -54,4 +54,24 @@ jobs:
             docker rm -f traderoute-web >/dev/null 2>&1 || true
             docker run -d --name traderoute-web --restart unless-stopped --env-file "$ENVF" -p 127.0.0.1:8080:80 traderoute-web
             docker image prune -f >/dev/null
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              curl -fsS -o /dev/null http://127.0.0.1:8080/ && break
+              [ "$i" = 10 ] && { echo "::error::Site container not answering on 127.0.0.1:8080"; docker logs --tail 50 traderoute-web; exit 1; }
+              sleep 3
+            done
             echo "Deployed $(git rev-parse --short HEAD)"
+      - name: Check the live site answers
+        run: |
+          url="https://${{ vars.DOMAIN || 'traderuite.live' }}"
+          for path in / /admin/; do
+            for i in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url$path" || true)
+              [ "$code" = 200 ] && { echo "$url$path -> 200"; break; }
+              [ "$i" = 6 ] && { echo "::error::$url$path returned $code after deploy"; exit 1; }
+              sleep 10
+            done
+          done
+          echo "Deployed ${GITHUB_SHA::7} to $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Report failure
+        if: failure()
+        run: echo "::error::Deploy of ${GITHUB_SHA::7} failed. The previous container may still be serving; open this run's log for the failing step." && echo "### Deploy failed" >> "$GITHUB_STEP_SUMMARY"
