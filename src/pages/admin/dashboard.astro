@@ -1,0 +1,246 @@
+---
+// Admin dashboard at /admin/dashboard/. Build-time content stats plus live GitHub activity (public repo API).
+import '../../styles/global.css';
+import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import settings from '../../data/settings.json';
+import faq from '../../data/faq.json';
+import glossary from '../../data/glossary.json';
+
+const REPO = 'ddotsmedia/traderuites2';
+const S: any = (settings as any).site;
+const cfg = fs.readFileSync('public/admin/config.yml', 'utf8');
+const pageFiles = [...cfg.matchAll(/^  - name: '?([\w-]+)'?\n    label: (.+)\n    file: src\/data\/pages\//gm)].map(m => ({ name: m[1], label: m[2].replace(/^'|'$/g, '') }));
+const VIEW: Record<string, string> = { home: '/', '404': '/404/', 'championship-join': '/championship/join/', 'position-size': '/tools/position-size/', calendar: '/tools/calendar/', journal: '/tools/journal/', certificate: '/learn/certificate/' };
+const view = (n: string) => VIEW[n] ?? `/${n}/`;
+const edit = (c: string, e: string) => `/admin/#/collections/${c}/entries/${e}`;
+
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const words = (s = '') => s.split(/\s+/).filter(Boolean).length;
+const lessonWords = lessons.reduce((n, l) => n + words(l.body), 0);
+const levels = ['Beginner', 'Intermediate', 'Advanced'].map(lv => ({ lv, n: lessons.filter(l => l.data.level === lv).length }));
+const faqN = (faq as any).items?.length ?? 0, glossN = (glossary as any).terms?.length ?? 0;
+
+const setup = [
+  ['Mentor name', S.mentor?.name, 'settings'], ['Mentor photo', S.mentor?.photo, 'settings'], ['Mentor bio', S.mentor?.bio, 'settings'],
+  ['Results sheet link', S.sheets?.results, 'settings'], ['Winners sheet link', S.sheets?.winners, 'settings'], ['Sign-up endpoint', S.signupEndpoint, 'settings'],
+  ['YouTube channel', S.youtube, 'settings'], ['WhatsApp number', S.whatsapp, 'settings'],
+  ['Every lesson has a video', lessons.every(l => l.data.video), 'lessons'], ['Every lesson has a quiz', lessons.every(l => l.data.quiz.length), 'lessons'],
+].map(([label, ok, c]) => ({ label: label as string, ok: !!ok, c: c as string }));
+const done = setup.filter(s => s.ok).length, pct = Math.round((done / setup.length) * 100);
+const kpis = [
+  ['Pages', pageFiles.length, 'description', '#a78bfa'], ['Lessons', lessons.length, 'school', '#3ddc97'], ['Blog posts', posts.length, 'edit_note', '#ff7a59'],
+  ['FAQ answers', faqN, 'help', '#f0438a'], ['Glossary terms', glossN, 'menu_book', '#38bdf8'], ['Lesson words', lessonWords.toLocaleString('en'), 'notes', '#facc15'],
+];
+const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Dashboard · {S.name} admin</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Manrope:wght@400..800&family=Material+Symbols+Outlined:opsz,wght@20..24,400&display=swap">
+<script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="/admin/dashboard/"><img src="/favicon.svg" alt="" width="30" height="30"><span>{S.short}<small>Admin</small></span></a>
+    <nav>
+      <a class="on" href="/admin/dashboard/"><i>space_dashboard</i>Dashboard</a>
+      <a href="/admin/#/collections/pages"><i>description</i>Pages</a>
+      <a href="/admin/#/collections/lessons"><i>school</i>Lessons</a>
+      <a href="/admin/#/collections/blog"><i>edit_note</i>Blog</a>
+      <a href="/admin/#/collections/lists"><i>list</i>FAQ & glossary</a>
+      <a href="/admin/#/collections/settings"><i>settings</i>Settings</a>
+      <a href="/admin/#/assets"><i>photo_library</i>Media</a>
+    </nav>
+    <div class="side-foot"><a href="/" target="_blank" rel="noopener"><i>open_in_new</i>View live site</a><a href={`https://github.com/${REPO}`} target="_blank" rel="noopener"><i>code</i>Repository</a></div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div><p class="kick">Admin dashboard</p><h1 id="hello">Welcome back</h1><p class="muted" id="today"></p></div>
+      <div class="row">
+        <button class="btn btn-line" id="theme" type="button"><i>contrast</i>Theme</button>
+        <a class="btn btn-line" href="/admin/#/collections/blog/new"><i>add</i>New post</a>
+        <a class="btn btn-acc" href="/admin/"><i>edit</i>Open editor</a>
+      </div>
+    </header>
+
+    <section class="kpis">
+      {kpis.map(([l, v, ic, c]) => <div class="kpi" style={`--c:${c}`}><i>{ic}</i><b>{v}</b><span>{l}</span></div>)}
+    </section>
+
+    <section class="status">
+      <div class="st"><span class="dot" id="site-dot"></span><div><small>Live site</small><b id="site-st">Checking…</b></div></div>
+      <div class="st"><span class="dot" id="dep-dot"></span><div><small>Latest deploy</small><b id="dep-st">Checking…</b></div><a id="dep-link" class="mini" target="_blank" rel="noopener" hidden>Log</a></div>
+      <div class="st"><span class="dot ok"></span><div><small>Last edit</small><b id="last-edit">…</b></div></div>
+      <div class="st"><span class="dot live"></span><div><small>Next live class</small><b id="next-class">…</b></div></div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel wide">
+        <div class="ph"><h2>Edit activity</h2><span class="pill" id="act-total">Last 30 days</span></div>
+        <div id="chart" class="chart" aria-label="Edits per day, last 30 days"></div>
+        <div class="legend"><span><em style="background:var(--acc)"></em>Admin panel edits</span><span><em style="background:var(--muted)"></em>Code changes</span></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>Launch checklist</h2><span class="pill">{done}/{setup.length}</span></div>
+        <div class="ring" style={`--p:${pct}`}><b>{pct}%</b><small>complete</small></div>
+        <ul class="checks">
+          {setup.map(s => <li class={s.ok ? 'ok' : ''}><i>{s.ok ? 'check_circle' : 'radio_button_unchecked'}</i><span>{s.label}</span>{!s.ok && <a href={`/admin/#/collections/${s.c}`}>Fix</a>}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel wide">
+        <div class="ph"><h2>Recent edits</h2><a class="mini" href={`https://github.com/${REPO}/commits/main`} target="_blank" rel="noopener">All history</a></div>
+        <ol class="feed" id="feed"><li class="muted">Loading recent edits…</li></ol>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>Course</h2><a class="mini" href="/admin/#/collections/lessons/new">Add lesson</a></div>
+        <div class="bars">
+          {levels.map(x => <div><span>{x.lv}</span><div class="bar"><em style={`width:${lessons.length ? (x.n / lessons.length) * 100 : 0}%`}></em></div><b>{x.n}</b></div>)}
+        </div>
+        <ul class="list">
+          {lessons.map(l => <li><span class="num">{l.data.order}</span><a href={edit('lessons', l.id)}>{l.data.title}</a>
+            <span class="tags">{l.data.video ? <i title="Has video">smart_display</i> : <i class="off" title="No video">videocam_off</i>}{l.data.quiz.length ? <i title={`${l.data.quiz.length} quiz questions`}>quiz</i> : <i class="off" title="No quiz">help_center</i>}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>Quick edit: pages</h2><input id="filter" type="search" placeholder="Filter pages…" aria-label="Filter pages"></div>
+      <div class="pages" id="pages">
+        {pageFiles.map(p => <div class="pg" data-k={`${p.label} ${p.name}`.toLowerCase()}><div><b>{p.label}</b><small>{view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener">View</a><a class="mini acc" href={edit('pages', p.name)}>Edit</a></div></div>)}
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <div class="ph"><h2>Blog posts</h2><a class="mini" href="/admin/#/collections/blog/new">New post</a></div>
+        <ul class="list">{posts.length ? posts.map(p => <li><a href={edit('blog', p.id)}>{p.data.title}</a><small>{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></li>) : <li class="muted">No posts yet.</li>}</ul>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>Shortcuts</h2></div>
+        <div class="shortcuts">
+          <a href="/admin/#/collections/settings/entries/settings"><i>tune</i>Site settings & prizes</a>
+          <a href="/admin/#/collections/lists/entries/faq"><i>help</i>FAQ questions</a>
+          <a href="/admin/#/collections/lists/entries/glossary"><i>menu_book</i>Glossary terms</a>
+          <a href="/admin/#/collections/pages/entries/winners"><i>emoji_events</i>Winners page</a>
+          <a href={S.youtube} target="_blank" rel="noopener"><i>smart_display</i>YouTube channel</a>
+          <a href={`https://github.com/${REPO}/actions`} target="_blank" rel="noopener"><i>rocket_launch</i>Deploy history</a>
+        </div>
+      </div>
+    </section>
+    <p class="note foot">Each save in the editor commits to GitHub, then the site rebuilds and goes live in a few minutes. Stats above were counted at the last deploy.</p>
+  </main>
+</div>
+
+<script define:vars={{ REPO, ct }}>
+const $ = (id) => document.getElementById(id);
+const rel = (d) => { const s = (Date.now() - new Date(d)) / 1000; const u = [[86400, 'day'], [3600, 'hour'], [60, 'minute']]; for (const [n, w] of u) if (s >= n) { const v = Math.floor(s / n); return `${v} ${w}${v > 1 ? 's' : ''} ago`; } return 'just now'; };
+const h = new Date().getHours();
+$('hello').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+$('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+$('theme').onclick = () => { const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), n = cur === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('theme', n) } catch (e) {} };
+$('filter').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('.pg').forEach(p => p.hidden = !p.dataset.k.includes(q)); };
+const setSt = (dot, txt, cls, t) => { $(dot).className = 'dot ' + cls; $(txt).textContent = t; };
+
+// Next live class (class time is India time, UTC+5:30).
+(function tick() {
+  const now = new Date(), ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(ist); d.setDate(d.getDate() + i); d.setHours(ct.hour, ct.minute, 0, 0);
+    if (ct.days.includes(d.getDay()) && d > ist) {
+      const m = Math.round((d - ist) / 60000), hh = Math.floor(m / 60), mm = m % 60;
+      $('next-class').textContent = (hh >= 24 ? d.toLocaleDateString('en-GB', { weekday: 'short' }) + ', ' : 'in ') + (hh >= 24 ? `${String(ct.hour).padStart(2, '0')}:${String(ct.minute).padStart(2, '0')} IST` : `${hh}h ${mm}m`);
+      break;
+    }
+  }
+  setTimeout(tick, 30000);
+})();
+
+fetch('/', { method: 'HEAD', cache: 'no-store' }).then(r => setSt('site-dot', 'site-st', r.ok ? 'ok' : 'bad', r.ok ? 'Online' : `Error ${r.status}`)).catch(() => setSt('site-dot', 'site-st', 'bad', 'Unreachable'));
+
+fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=1&branch=main`).then(r => r.json()).then(j => {
+  const run = j.workflow_runs?.[0]; if (!run) return setSt('dep-dot', 'dep-st', '', 'No runs yet');
+  const busy = run.status !== 'completed', ok = run.conclusion === 'success';
+  setSt('dep-dot', 'dep-st', busy ? 'busy' : ok ? 'ok' : 'bad', (busy ? 'Deploying now' : ok ? 'Succeeded' : 'Failed') + ' · ' + rel(run.updated_at));
+  $('dep-link').href = run.html_url; $('dep-link').hidden = false;
+}).catch(() => setSt('dep-dot', 'dep-st', '', 'Unavailable'));
+
+fetch(`https://api.github.com/repos/${REPO}/commits?sha=main&per_page=100&since=${new Date(Date.now() - 30 * 864e5).toISOString()}`).then(r => r.json()).then(list => {
+  if (!Array.isArray(list)) throw 0;
+  const isAdmin = (c) => /^Admin:/.test(c.commit.message);
+  $('last-edit').textContent = list[0] ? rel(list[0].commit.author.date) : 'None in 30 days';
+  $('act-total').textContent = `${list.length} changes · ${list.filter(isAdmin).length} from the editor`;
+  // Chart: stacked bars per day.
+  const days = [...Array(30)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 29 + i); return { d, a: 0, o: 0 }; });
+  list.forEach(c => { const t = new Date(c.commit.author.date); t.setHours(0, 0, 0, 0); const day = days.find(x => +x.d === +t); if (day) isAdmin(c) ? day.a++ : day.o++; });
+  const max = Math.max(1, ...days.map(x => x.a + x.o)), W = 600, H = 150, bw = W / 30;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H + 18}" preserveAspectRatio="none" role="img">` + days.map((x, i) => {
+    const ha = (x.a / max) * H, ho = (x.o / max) * H, lx = i * bw + 3, w = bw - 6;
+    return `<g><title>${x.d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}: ${x.a} editor, ${x.o} code</title><rect x="${lx}" y="0" width="${w}" height="${H}" fill="transparent"/>` +
+      `<rect x="${lx}" y="${H - ho}" width="${w}" height="${ho}" rx="3" fill="var(--muted)" opacity=".45"/><rect x="${lx}" y="${H - ho - ha}" width="${w}" height="${ha}" rx="3" fill="var(--acc)"/>` +
+      (i % 7 === 1 ? `<text x="${lx + w / 2}" y="${H + 14}" text-anchor="middle">${x.d.getDate()}/${x.d.getMonth() + 1}</text>` : '') + '</g>';
+  }).join('') + '</svg>';
+  $('feed').innerHTML = list.slice(0, 8).map(c => {
+    const msg = c.commit.message.split('\n')[0].replace(/[<>&]/g, ''), a = isAdmin(c);
+    return `<li><i class="${a ? 'a' : ''}">${a ? 'edit_document' : 'terminal'}</i><div><a href="${c.html_url}" target="_blank" rel="noopener">${msg}</a><small>${a ? 'Admin panel' : (c.commit.author.name || '').replace(/[<>&]/g, '')} · ${rel(c.commit.author.date)}</small></div></li>`;
+  }).join('') || '<li class="muted">No edits in the last 30 days.</li>';
+}).catch(() => { $('feed').innerHTML = '<li class="muted">Could not load activity from GitHub right now. Try again in a minute.</li>'; $('last-edit').textContent = 'Unavailable'; });
+</script>
+
+<style is:global>
+i{font-family:'Material Symbols Outlined';font-style:normal;font-size:20px;line-height:1;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;flex:none}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:22px 14px;border-right:1px solid var(--line);background:var(--nav);backdrop-filter:blur(14px)}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--display);font-size:19px;font-weight:600;padding:0 8px}.brand small{display:block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.side nav{display:grid;gap:4px}.side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+.side a:hover{background:var(--card2);color:var(--fg)}.side a.on{background:linear-gradient(90deg,rgba(167,139,250,.22),rgba(167,139,250,.05));color:var(--fg);box-shadow:inset 2px 0 0 var(--acc)}
+.side-foot{margin-top:auto;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:14px}
+main{padding:28px clamp(18px,3vw,40px) 40px;display:grid;gap:22px;align-content:start;max-width:1400px;width:100%}
+main section{padding:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}.top h1{font-size:clamp(30px,3.4vw,44px);margin:6px 0 4px}
+.btn i{font-size:18px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.kpi{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:4px}
+.kpi::after{content:"";position:absolute;inset:auto -30px -40px auto;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.13;filter:blur(8px)}
+.kpi i{color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px}
+.kpi b{font:600 32px/1 var(--display)}.kpi span{color:var(--muted);font-size:13px;font-weight:600}
+.status{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.st{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.st small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.st b{font-size:15px}.st .mini{margin-left:auto}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--muted);flex:none}.dot.ok{background:var(--up);box-shadow:0 0 0 4px rgba(61,220,151,.18)}.dot.bad{background:var(--down);box-shadow:0 0 0 4px rgba(255,107,138,.18)}
+.dot.busy,.dot.live{background:#facc15;animation:pulse 1.6s infinite}.dot.live{background:#f0438a}
+@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}0%{box-shadow:0 0 0 0 rgba(250,204,21,.5)}}
+.grid2{display:grid;gap:22px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:16px;align-content:start}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ph h2{font-size:21px}.ph input{max-width:240px;min-height:38px;padding:8px 12px;font-size:14px}
+.mini{font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}.mini:hover,.mini.acc{color:var(--acc);border-color:var(--acc)}
+.chart svg{width:100%;height:190px;display:block}.chart text{fill:var(--muted);font-size:10px;font-family:var(--body)}.chart g:hover rect:first-child{fill:var(--card2)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}.legend em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.ring{--p:0;width:150px;aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--bg2) 78%,transparent 79%),conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+.ring b{font:600 34px/1 var(--display)}.ring small{color:var(--muted);font-size:12px}
+.checks,.list,.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}.checks li i{color:var(--muted)}.checks li.ok i{color:var(--up)}.checks li.ok span{color:var(--muted)}.checks a{margin-left:auto;font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
+.feed li{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.feed li i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--muted)}.feed li i.a{color:var(--acc);background:rgba(167,139,250,.14)}
+.feed a{text-decoration:none;font-weight:600;font-size:14px}.feed a:hover{color:var(--acc)}.feed small,.list small{display:block;color:var(--muted);font-size:12px}
+.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.list a{text-decoration:none;font-weight:600;flex:1}.list a:hover{color:var(--acc)}
+.num{width:24px;height:24px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--acc);flex:none}
+.tags{display:flex;gap:4px}.tags i{font-size:18px;color:var(--up)}.tags i.off{color:var(--down);opacity:.7}
+.bars{display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:96px 1fr 24px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.bars b{color:var(--fg);text-align:right}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),#f0438a)}
+.pages{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);transition:border-color .2s}.pg:hover{border-color:var(--acc)}.pg b{font-size:14px;display:block}.pg small{color:var(--muted);font-size:12px}.pg .row{gap:6px;flex-wrap:nowrap}
+.shortcuts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.shortcuts a{display:flex;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600;font-size:14px;background:var(--card2)}.shortcuts a:hover{border-color:var(--acc)}.shortcuts i{color:var(--acc)}
+.foot{text-align:center}
+@media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.side nav{display:flex;overflow-x:auto;gap:2px;width:100%}.side nav a{white-space:nowrap}.side-foot{display:none}.shortcuts{grid-template-columns:1fr}}
+</style>
+</body>
+</html>
