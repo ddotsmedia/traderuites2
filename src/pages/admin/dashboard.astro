@@ -253,6 +253,8 @@ gh(`/commits?sha=main&per_page=100&since=${new Date(Date.now() - 84 * 864e5).toI
     return `<li><i class="${a ? 'a' : ''}">${a ? 'edit_document' : 'terminal'}</i><div><a href="${c.html_url}" target="_blank" rel="noopener">${msg}</a><small>${a ? 'Admin panel' : (c.commit.author.name || '').replace(/[<>&]/g, '')} · ${rel(c.commit.author.date)}</small></div></li>`;
   }).join('') || '<li class="muted">No edits in the last 30 days.</li>';
 }).catch((e) => { $('feed').innerHTML = '<li class="muted">Could not load activity from GitHub right now. Try again in a minute.</li>'; $('last-edit').textContent = 'Unavailable'; });
+// Opening the editor from here: the editor returns to the dashboard when it is closed.
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="/admin/#"]'); if (l) try { sessionStorage.setItem('tr-from-dash', '1'); } catch (err) {} });
 // One-click Delete / Restore: commits straight to GitHub with the admin panel's own sign-in token.
 const tok = () => { for (const k of ['sveltia-cms.user', 'decap-cms-user']) { try { const u = JSON.parse(localStorage.getItem(k) || 'null'); if (u && u.token) return u.token; } catch (e) {} } return ''; };
 const b64d = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
