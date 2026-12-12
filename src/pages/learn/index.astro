@@ -4,7 +4,7 @@ import P from '../../data/pages/learn.json';
 import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
-const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const levels = P.levels.map((l) => [l.level, l.text]);
 ---
 <Base title={P.title} description={fill(P.description)}>
