@@ -38,7 +38,7 @@ collections:
 - name: pages
   label: Pages
   icon: description
-  description: The text on every built-in page. To switch one off, use Site settings > Switched-off pages. To add your own pages, use Pages you add.
+  description: Edit any page here. To delete a page, open it and turn on Delete this page from the site (turn it off to restore it). To add a new page, use Pages you add.
   files:
   - name: home
     label: Home
@@ -138,6 +138,12 @@ collections:
     label: About
     file: src/data/pages/about.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -200,6 +206,12 @@ collections:
     label: Live classes
     file: src/data/pages/live.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -252,6 +264,12 @@ collections:
     label: Community
     file: src/data/pages/community.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -316,6 +334,12 @@ collections:
     label: Contact
     file: src/data/pages/contact.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -356,6 +380,12 @@ collections:
     label: Join (free class)
     file: src/data/pages/join.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -415,6 +445,12 @@ collections:
     label: Championship
     file: src/data/pages/championship.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -462,6 +498,12 @@ collections:
     label: Championship entry
     file: src/data/pages/championship-join.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -514,6 +556,12 @@ collections:
     label: Results board
     file: src/data/pages/results.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -549,6 +597,12 @@ collections:
     label: Hall of fame
     file: src/data/pages/winners.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -579,6 +633,12 @@ collections:
     label: Markets
     file: src/data/pages/markets.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -621,6 +681,12 @@ collections:
     label: Videos
     file: src/data/pages/videos.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -649,6 +715,12 @@ collections:
     label: Course overview
     file: src/data/pages/learn.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -684,6 +756,12 @@ collections:
     label: Blog index
     file: src/data/pages/blog.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -707,6 +785,12 @@ collections:
     label: FAQ page
     file: src/data/pages/faq.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -757,6 +841,12 @@ collections:
     label: Glossary page
     file: src/data/pages/glossary.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -780,6 +870,12 @@ collections:
     label: Risk calculator
     file: src/data/pages/position-size.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -803,6 +899,12 @@ collections:
     label: Economic calendar
     file: src/data/pages/calendar.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -826,6 +928,12 @@ collections:
     label: Trading journal
     file: src/data/pages/journal.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -849,6 +957,12 @@ collections:
     label: Certificate
     file: src/data/pages/certificate.json
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -872,6 +986,12 @@ collections:
     label: Legal (privacy, terms, risk)
     file: src/data/pages/legal.md
     fields:
+    - name: hidden
+      label: Delete this page from the site
+      hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
+      widget: boolean
+      required: false
+      default: false
     - name: title
       label: SEO title (browser tab)
       widget: string
