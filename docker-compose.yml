@@ -1,5 +1,6 @@
 # On the VPS: the deploy workflow copies this file and deploy/Caddyfile to /opt/traderoute (or DEPLOY_PATH)
-# and runs `docker compose up -d`. Caddy serves https://traderuite.live (set DOMAIN to change it).
+# and runs `docker compose up -d`. The site listens on 127.0.0.1:8080; the server's own nginx proxies the domain to it
+# (deploy/nginx-host.conf). Without a host nginx, set repo variable COMPOSE_PROFILES=caddy to use Caddy for HTTPS.
 # Locally: `docker compose up web` and open http://localhost:8080.
 services:
   web:
@@ -8,8 +9,9 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${HOST_PORT:-8080}:80"
-  caddy:
+  caddy: # optional: only when nothing else uses ports 80/443 (`COMPOSE_PROFILES=caddy`)
     image: caddy:2-alpine
+    profiles: [caddy]
     container_name: traderoute-caddy
     restart: unless-stopped
     depends_on: [web]
