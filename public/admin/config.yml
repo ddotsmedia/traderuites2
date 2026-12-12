@@ -15,6 +15,19 @@ site_url: https://traderuite.live
 display_url: https://traderuite.live
 logo_url: /favicon.svg
 media_folder: public/img
+media_libraries:
+  default:
+    config:
+      max_file_size: 5000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+slug:
+  encoding: ascii
+  clean_accents: true
 public_folder: /img
 output:
   omit_empty_optional_fields: true
@@ -34,9 +47,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -126,9 +141,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -186,9 +203,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -236,9 +255,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -298,9 +319,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -336,9 +359,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -393,9 +418,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -438,9 +465,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -488,9 +517,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -521,9 +552,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -549,9 +582,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -589,9 +624,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -615,9 +652,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -648,9 +687,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -669,9 +710,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -689,9 +732,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -710,9 +755,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -731,9 +778,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -752,9 +801,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -773,9 +824,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -794,9 +847,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: kick
       label: Small label above heading
       widget: string
@@ -822,9 +877,11 @@ collections:
     - name: title
       label: SEO title (browser tab)
       widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
     - name: description
       label: SEO description (Google snippet)
       widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
     - name: heading
       label: Main heading
       hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
@@ -843,15 +900,40 @@ collections:
   create: true
   delete: true
   slug: '{{order}}-{{slug}}'
-  summary: '{{order}}. {{title}} ({{level}})'
+  summary: '{{order}}. {{title}} ({{level}}){{draft | ternary(" · DRAFT", "")}}'
+  preview_path: learn/{{filename}}
   sortable_fields:
   - order
   - title
   - level
+  view_filters:
+  - label: Beginner
+    field: level
+    pattern: Beginner
+  - label: Intermediate
+    field: level
+    pattern: Intermediate
+  - label: Advanced
+    field: level
+    pattern: Advanced
+  - label: Drafts
+    field: draft
+    pattern: true
+  view_groups:
+  - label: Level
+    field: level
+  - label: Status (draft)
+    field: draft
   fields:
   - name: title
     label: Title
     widget: string
+  - name: draft
+    label: Draft (hidden from the site)
+    widget: boolean
+    default: false
+    required: false
+    hint: Turn on to save without publishing. Turn off to make it live.
   - name: order
     label: Lesson number
     widget: number
@@ -867,11 +949,13 @@ collections:
   - name: summary
     label: Summary
     widget: text
+    pattern: ['^[\s\S]{20,300}$', 'Write 20 to 300 characters.']
   - name: video
     label: YouTube video id
     widget: string
     required: false
     hint: The part after v= in the YouTube link, e.g. dQw4w9WgXcQ
+    pattern: ['^[A-Za-z0-9_-]{11}$', 'A YouTube video id is exactly 11 letters, digits, - or _.']
   - name: quiz
     label: Quiz
     widget: list
@@ -884,6 +968,8 @@ collections:
     - name: options
       label: Answers
       widget: list
+      min: 2
+      max: 6
       field:
         name: o
         label: Answer
@@ -893,6 +979,8 @@ collections:
       widget: number
       value_type: int
       min: 0
+      max: 5
+      hint: Must point at one of the answers above.
   - name: body
     label: Lesson text
     widget: markdown
@@ -906,14 +994,31 @@ collections:
   create: true
   delete: true
   slug: '{{year}}-{{month}}-{{slug}}'
-  summary: '{{date}}: {{title}}'
+  summary: '{{date}}: {{title}}{{draft | ternary(" · DRAFT", "")}}'
+  preview_path: blog/{{filename}}
   sortable_fields:
   - date
   - title
+  view_filters:
+  - label: Drafts
+    field: draft
+    pattern: true
+  view_groups:
+  - label: Year
+    field: date
+    pattern: \d{4}
+  - label: Status (draft)
+    field: draft
   fields:
   - name: title
     label: Title
     widget: string
+  - name: draft
+    label: Draft (hidden from the site)
+    widget: boolean
+    default: false
+    required: false
+    hint: Turn on to save without publishing. Turn off to make it live.
   - name: date
     label: Date
     widget: datetime
@@ -923,6 +1028,7 @@ collections:
   - name: summary
     label: Summary
     widget: text
+    pattern: ['^[\s\S]{20,300}$', 'Write 20 to 300 characters.']
   - name: body
     label: Post
     widget: markdown

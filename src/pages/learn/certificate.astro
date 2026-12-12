@@ -4,7 +4,7 @@ import P from '../../data/pages/certificate.json';
 import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
-const ids = (await getCollection('lessons')).map((l) => l.id);
+const ids = (await getCollection('lessons', ({ data }) => !data.draft)).map((l) => l.id);
 ---
 <Base title={P.title} description={fill(P.description)}>
 <Hero kick={P.kick} title={P.heading} lead={P.lead} />

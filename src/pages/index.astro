@@ -7,7 +7,7 @@ import { SITE, CHAMP } from '../site';
 import F from '../data/faq.json';
 import P from '../data/pages/home.json';
 import { fill, md } from '../data/text';
-const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const levels = ['Beginner', 'Intermediate', 'Advanced'] as const;
 const why = P.why.map((c) => [c.heading, c.text]);
 const FAQ = F.items.slice(0, P.faqCount).map((f) => [f.q, f.a]);

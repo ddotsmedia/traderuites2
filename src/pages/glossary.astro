@@ -5,7 +5,7 @@ import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
 import G from '../data/glossary.json';
 import { getCollection } from 'astro:content';
-const ids = new Map((await getCollection('lessons')).map((l) => [l.id.replace(/^\d+-/, ''), l.id]));
+const ids = new Map((await getCollection('lessons', ({ data }) => !data.draft)).map((l) => [l.id.replace(/^\d+-/, ''), l.id]));
 const terms = G.terms.map((t) => [t.term, t.definition, (t as { lesson?: string }).lesson] as [string, string, string?]).sort((a, b) => a[0].localeCompare(b[0]));
 ---
 <Base title={P.title} description={fill(P.description)}>
