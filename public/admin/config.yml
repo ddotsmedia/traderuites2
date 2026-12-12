@@ -38,7 +38,7 @@ collections:
 - name: pages
   label: Pages
   icon: description
-  description: The text on every page of the site.
+  description: The text on every built-in page. To switch one off, use Site settings > Switched-off pages. To add your own pages, use Pages you add.
   files:
   - name: home
     label: Home
@@ -722,6 +722,34 @@ collections:
       label: Main heading
       hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
       widget: string
+    - name: hiddenPages
+      label: Switched-off pages
+      hint: Built-in pages listed here are removed from the site. Visitors who open them are sent to the home page, and they drop out of the menu, footer and sitemap, so no link breaks. Remove a page from this list to bring it back.
+      widget: select
+      multiple: true
+      required: false
+      default: []
+      options:
+      - about
+      - live
+      - community
+      - contact
+      - join
+      - championship
+      - championship/join
+      - results
+      - winners
+      - markets
+      - videos
+      - learn
+      - blog
+      - faq
+      - glossary
+      - tools/position-size
+      - tools/calendar
+      - tools/journal
+      - learn/certificate
+      - legal
     - name: footer
       label: Footer
       widget: string
@@ -890,6 +918,66 @@ collections:
       label: Intro text
       hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
       widget: text
+- name: custom_pages
+  label: Pages you add
+  label_singular: Page
+  icon: note_add
+  description: Add, edit and delete your own pages. Each page is served at its address, for example /my-page.
+  folder: src/content/pages
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{slug}}'
+  identifier_field: title
+  summary: '/{{filename}}: {{title}}{{draft | ternary(" · DRAFT", "")}}'
+  preview_path: '{{filename}}'
+  sortable_fields:
+  - title
+  - menuOrder
+  fields:
+  - name: title
+    label: SEO title (browser tab)
+    hint: The page address is made from this title when you first save, for example "Gold basics" becomes /gold-basics. A title that matches a built-in page (about, join, learn and so on) is not published.
+    widget: string
+    pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+  - name: description
+    label: SEO description (Google snippet)
+    widget: text
+    pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+  - name: draft
+    label: Draft (hidden from the site)
+    widget: boolean
+    default: false
+  - name: kick
+    label: Small label above heading
+    widget: string
+    required: false
+  - name: heading
+    label: Main heading
+    hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+    widget: string
+  - name: lead
+    label: Intro text
+    widget: text
+    required: false
+  - name: menu
+    label: Show in the main menu
+    widget: boolean
+    default: false
+  - name: menuLabel
+    label: Menu label (optional, defaults to the title)
+    widget: string
+    required: false
+  - name: menuOrder
+    label: Menu order (lower comes first)
+    widget: number
+    value_type: int
+    default: 100
+    required: false
+  - name: body
+    label: Page text
+    widget: markdown
 - name: lessons
   label: Course lessons
   label_singular: Lesson

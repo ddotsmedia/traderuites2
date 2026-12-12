@@ -13,4 +13,12 @@ const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string(), draft: z.boolean().default(false) }),
 });
-export const collections = { lessons, blog };
+// Pages added in the admin panel. Each file becomes /<file name>.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(), description: z.string(), kick: z.string().default(''), heading: z.string(), lead: z.string().default(''),
+    draft: z.boolean().default(false), menu: z.boolean().default(false), menuLabel: z.string().default(''), menuOrder: z.number().default(100),
+  }),
+});
+export const collections = { lessons, blog, pages };
