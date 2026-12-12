@@ -11,7 +11,17 @@
 <body>
   <!-- Sveltia CMS: Git-based admin. Sign in with a GitHub token that has write access to the repository. -->
   <script src="/admin/cms/sveltia-cms.js"></script>
-  <!-- Link to the admin dashboard, shown on top of the editor. -->
-  <a href="/admin/dashboard/" title="Open the dashboard" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#a78bfa;color:#0b0b14;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&#9638; Dashboard</a>
+  <!-- Dashboard button. Shown in the browser's top layer so the editor's full-screen UI can't cover it. -->
+  <a id="tr-dash" href="/admin/dashboard/" popover="manual" title="Open the dashboard" style="position:fixed;inset:auto 18px 18px auto;margin:0;border:0;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#a78bfa;color:#0b0b14;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&#9638; Dashboard</a>
+  <script>
+    (function () {
+      const a = document.getElementById('tr-dash');
+      const keep = () => {
+        if (document.body.lastElementChild !== a) document.body.appendChild(a); // re-attach if the editor moved or removed it
+        if (a.showPopover && !a.matches(':popover-open')) { try { a.showPopover(); } catch (e) {} }
+      };
+      keep(); setInterval(keep, 1500);
+    })();
+  </script>
 </body>
 </html>
