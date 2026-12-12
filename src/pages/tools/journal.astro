@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/journal.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 ---
-<Base title="Trading journal" description="A free trading journal that stays in your browser: log trades, see your win rate and average risk to reward.">
-<Hero kick="Trading journal" title="Review every trade, <em>learn from each one</em>." lead="Your trades are saved only in this browser. Download a copy any time, and open it in Excel or Google Sheets." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap" style="display:grid;gap:24px">
   <form class="card jf" id="jf">
     <div class="jg">

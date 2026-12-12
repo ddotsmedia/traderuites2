@@ -1,21 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/contact.json';
+import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
 import WaForm from '../components/WaForm.astro';
 import { SITE } from '../site';
 ---
-<Base title="Contact" description="Contact Trade Route Malayalam on WhatsApp about courses, live classes or the community.">
-<Hero kick="Contact" title="Let's start a <em>conversation</em>." lead="Questions about the course, live classes or community? Our team answers on WhatsApp." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap g2">
-  <WaForm id="contact" heading="Website enquiry" button="Write my WhatsApp message" fields={[
+  <WaForm id="contact" heading={P.formHeading} button={P.formButton} fields={[
     { name: 'name', label: 'Full name', required: true }, { name: 'wa', label: 'WhatsApp number', type: 'tel', required: true },
-    { name: 'subject', label: 'Subject', options: ['Courses', 'Live classes', 'Community', 'Championship', 'Other'], required: true },
+    { name: 'subject', label: 'Subject', options: P.subjects, required: true },
     { name: 'msg', label: 'Message', type: 'textarea', required: true },
   ]} consents={[]} />
   <div class="grid" style="grid-template-columns:1fr">
     <a class="card" href={`https://wa.me/${SITE.whatsapp}`} rel="noopener"><span class="note">WhatsApp</span><h3>{SITE.whatsappDisplay}</h3></a>
     <a class="card" href={`https://wa.me/${SITE.whatsapp2}`} rel="noopener"><span class="note">WhatsApp</span><h3>{SITE.whatsapp2Display}</h3></a>
-    <a class="card" href={SITE.telegram} rel="noopener"><span class="note">Telegram</span><h3>Trade Route group</h3></a>
+    <a class="card" href={SITE.telegram} rel="noopener"><span class="note">Telegram</span><h3>{P.telegramLabel}</h3></a>
   </div>
 </div></section>
 </Base>

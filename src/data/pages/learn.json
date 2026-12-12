@@ -1,0 +1,21 @@
+{
+  "title": "Free trading course",
+  "description": "An 11-lesson free trading course in Malayalam, from candles to market structure, liquidity and risk management.",
+  "kick": "The course",
+  "heading": "Eleven lessons, <em>three levels</em>.",
+  "lead": "Read a lesson, take its short quiz, then watch the live class. Your progress is saved in this browser. Finish all 11 to get your certificate.",
+  "levels": [
+    {
+      "level": "Beginner",
+      "text": "How markets move, candles, trend, support and resistance, and your first risk rules."
+    },
+    {
+      "level": "Intermediate",
+      "text": "Price action, market structure, liquidity, supply and demand, and order flow."
+    },
+    {
+      "level": "Advanced",
+      "text": "Risk management, your own strategy and journal, and psychology under pressure."
+    }
+  ]
+}

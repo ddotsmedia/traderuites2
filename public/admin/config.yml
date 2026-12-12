@@ -1,0 +1,1261 @@
+# Admin panel (Sveltia CMS) configuration. Each save commits to GitHub, which rebuilds and redeploys the site.
+backend:
+  name: github
+  repo: ddotsmedia/traderuites2
+  branch: main
+  base_url: https://traderuite.live
+  auth_endpoint: admin/auth
+  commit_messages:
+    create: 'Admin: create {{collection}} "{{slug}}"'
+    update: 'Admin: update {{collection}} "{{slug}}"'
+    delete: 'Admin: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Admin: upload "{{path}}"'
+    deleteMedia: 'Admin: delete "{{path}}"'
+site_url: https://traderuite.live
+display_url: https://traderuite.live
+logo_url: /favicon.svg
+media_folder: public/img
+media_libraries:
+  default:
+    config:
+      max_file_size: 5000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+slug:
+  encoding: ascii
+  clean_accents: true
+public_folder: /img
+output:
+  omit_empty_optional_fields: true
+  json:
+    indent_style: space
+    indent_size: 2
+collections:
+- name: pages
+  label: Pages
+  icon: description
+  description: The text on every page of the site.
+  files:
+  - name: home
+    label: Home
+    file: src/data/pages/home.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: primaryButton
+      label: Primary button
+      widget: string
+    - name: secondaryButton
+      label: Secondary button
+      widget: string
+    - name: stats
+      label: Stats
+      widget: list
+      fields:
+      - name: value
+        label: Value
+        hint: '`{pool}` and `{winners}` insert the championship values.'
+        widget: string
+      - name: label
+        label: Label
+        widget: string
+      summary: '{{fields.value}}'
+    - name: why
+      label: Why
+      widget: list
+      fields:
+      - name: heading
+        label: Main heading
+        hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.heading}}'
+    - name: courseKick
+      label: Course kick
+      widget: string
+    - name: courseHeading
+      label: Course heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: champKick
+      label: Champ kick
+      widget: string
+    - name: champHeading
+      label: Champ heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: champText
+      label: Champ text
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+    - name: communityKick
+      label: Community kick
+      widget: string
+    - name: communityHeading
+      label: Community heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: communityText
+      label: Community text
+      widget: string
+    - name: faqKick
+      label: Faq kick
+      widget: string
+    - name: faqHeading
+      label: Faq heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: faqCount
+      label: Faq count
+      hint: How many questions to show on the home page.
+      widget: number
+      value_type: int
+  - name: about
+    label: About
+    file: src/data/pages/about.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: cards
+      label: Cards
+      widget: list
+      fields:
+      - name: heading
+        label: Main heading
+        hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.heading}}'
+    - name: mentorKick
+      label: Mentor kick
+      widget: string
+    - name: mentorFallbackName
+      label: Mentor fallback name
+      widget: string
+    - name: mentorFallbackBio
+      label: Mentor fallback bio
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+    - name: historyHeading
+      label: History heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: history
+      label: History
+      widget: list
+      fields:
+      - name: date
+        label: Date
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.date}}'
+  - name: live
+    label: Live classes
+    file: src/data/pages/live.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: note
+      label: Note
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+    - name: schedule
+      label: Schedule
+      widget: list
+      fields:
+      - name: day
+        label: Day
+        widget: string
+      - name: time
+        label: Time
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.day}}'
+    - name: timezoneNote
+      label: Timezone note
+      widget: string
+    - name: videosKick
+      label: Videos kick
+      widget: string
+    - name: videosHeading
+      label: Videos heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+  - name: community
+    label: Community
+    file: src/data/pages/community.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: channels
+      label: Channels
+      widget: list
+      fields:
+      - name: heading
+        label: Main heading
+        hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      - name: link
+        label: Link
+        hint: 'A full https:// link, or one of: whatsappChannel, youtube, telegram, instagram (uses the link from Site settings).'
+        widget: string
+      - name: button
+        label: Button
+        widget: string
+      summary: '{{fields.heading}}'
+    - name: rulesHeading
+      label: Rules heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: rulesText
+      label: Rules text
+      widget: string
+    - name: rules
+      label: Rules
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: text
+    - name: storiesHeading
+      label: Stories heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: storiesText
+      label: Stories text
+      widget: string
+  - name: contact
+    label: Contact
+    file: src/data/pages/contact.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: formHeading
+      label: Form heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: formButton
+      label: Form button
+      widget: string
+    - name: subjects
+      label: Subjects
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: string
+    - name: telegramLabel
+      label: Telegram label
+      widget: string
+  - name: join
+    label: Join (free class)
+    file: src/data/pages/join.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: formHeading
+      label: Form heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: formButton
+      label: Form button
+      widget: string
+    - name: countries
+      label: Countries
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: string
+    - name: consents
+      label: Consents
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: text
+    - name: stepsHeading
+      label: Steps heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: steps
+      label: Steps
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: text
+    - name: note
+      label: Note
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+  - name: championship
+    label: Championship
+    file: src/data/pages/championship.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: tiersHeading
+      label: Tiers heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: tiersNote
+      label: Tiers note
+      widget: string
+    - name: rulesHeading
+      label: Rules heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: rules
+      label: Rules
+      widget: list
+      fields:
+      - name: heading
+        label: Main heading
+        hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.heading}}'
+  - name: championship-join
+    label: Championship entry
+    file: src/data/pages/championship-join.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: formHeading
+      label: Form heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: formButton
+      label: Form button
+      widget: string
+    - name: brokers
+      label: Brokers
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: string
+    - name: consents
+      label: Consents
+      widget: list
+      field:
+        name: item
+        label: Item
+        widget: text
+    - name: sideHeading
+      label: Side heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: sideText
+      label: Side text
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+  - name: results
+    label: Results board
+    file: src/data/pages/results.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: emptyHeading
+      label: Empty heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: emptyText
+      label: Empty text
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+    - name: note
+      label: Note
+      widget: text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+  - name: winners
+    label: Hall of fame
+    file: src/data/pages/winners.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: emptyHeading
+      label: Empty heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: emptyText
+      label: Empty text
+      widget: string
+  - name: markets
+    label: Markets
+    file: src/data/pages/markets.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: markets
+      label: Markets
+      widget: list
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: symbol
+        label: Symbol
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      - name: keywords
+        label: Keywords
+        hint: Comma-separated words; videos whose title contains any of them appear under this market.
+        widget: string
+      summary: '{{fields.name}}'
+  - name: videos
+    label: Videos
+    file: src/data/pages/videos.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: count
+      label: Count
+      hint: How many videos to show.
+      widget: number
+      value_type: int
+  - name: learn
+    label: Course overview
+    file: src/data/pages/learn.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+    - name: levels
+      label: Levels
+      widget: list
+      fields:
+      - name: level
+        label: Level
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      summary: '{{fields.level}}'
+  - name: blog
+    label: Blog index
+    file: src/data/pages/blog.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: faq
+    label: FAQ page
+    file: src/data/pages/faq.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: footer
+      label: Footer
+      widget: string
+  - name: glossary
+    label: Glossary page
+    file: src/data/pages/glossary.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: position-size
+    label: Risk calculator
+    file: src/data/pages/position-size.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: calendar
+    label: Economic calendar
+    file: src/data/pages/calendar.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: journal
+    label: Trading journal
+    file: src/data/pages/journal.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: certificate
+    label: Certificate
+    file: src/data/pages/certificate.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+  - name: legal
+    label: Legal (privacy, terms, risk)
+    file: src/data/pages/legal.md
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: kick
+      label: Small label above heading
+      widget: string
+    - name: heading
+      label: Main heading
+      widget: string
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+    - name: updated
+      label: Last updated
+      widget: string
+    - name: notice
+      label: Notice box
+      widget: text
+      required: false
+    - name: body
+      label: Page text
+      widget: markdown
+      hint: Each "## Heading" becomes a section in the "On this page" menu.
+  - name: '404'
+    label: Page not found
+    file: src/data/pages/404.json
+    fields:
+    - name: title
+      label: SEO title (browser tab)
+      widget: string
+      pattern: ['^.{0,70}$', 'Keep the title under 70 characters so Google shows it in full.']
+    - name: description
+      label: SEO description (Google snippet)
+      widget: text
+      pattern: ['^[\s\S]{20,160}$', 'Write 20 to 160 characters so Google shows the whole snippet.']
+    - name: heading
+      label: Main heading
+      hint: Wrap words in `<em>` and `</em>` to show them in the accent colour.
+      widget: string
+    - name: lead
+      label: Intro text
+      hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      widget: text
+- name: lessons
+  label: Course lessons
+  label_singular: Lesson
+  icon: school
+  folder: src/content/lessons
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{order}}-{{slug}}'
+  summary: '{{order}}. {{title}} ({{level}}){{draft | ternary(" · DRAFT", "")}}'
+  preview_path: learn/{{filename}}
+  sortable_fields:
+  - order
+  - title
+  - level
+  view_filters:
+  - label: Beginner
+    field: level
+    pattern: Beginner
+  - label: Intermediate
+    field: level
+    pattern: Intermediate
+  - label: Advanced
+    field: level
+    pattern: Advanced
+  - label: Drafts
+    field: draft
+    pattern: true
+  view_groups:
+  - label: Level
+    field: level
+  - label: Status (draft)
+    field: draft
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: draft
+    label: Draft (hidden from the site)
+    widget: boolean
+    default: false
+    required: false
+    hint: Turn on to save without publishing. Turn off to make it live.
+  - name: order
+    label: Lesson number
+    widget: number
+    value_type: int
+    min: 1
+  - name: level
+    label: Level
+    widget: select
+    options:
+    - Beginner
+    - Intermediate
+    - Advanced
+  - name: summary
+    label: Summary
+    widget: text
+    pattern: ['^[\s\S]{20,300}$', 'Write 20 to 300 characters.']
+  - name: video
+    label: YouTube video id
+    widget: string
+    required: false
+    hint: The part after v= in the YouTube link, e.g. dQw4w9WgXcQ
+    pattern: ['^[A-Za-z0-9_-]{11}$', 'A YouTube video id is exactly 11 letters, digits, - or _.']
+  - name: quiz
+    label: Quiz
+    widget: list
+    required: false
+    summary: '{{fields.q}}'
+    fields:
+    - name: q
+      label: Question
+      widget: string
+    - name: options
+      label: Answers
+      widget: list
+      min: 2
+      max: 6
+      field:
+        name: o
+        label: Answer
+        widget: string
+    - name: answer
+      label: Correct answer (0 = first, 1 = second ...)
+      widget: number
+      value_type: int
+      min: 0
+      max: 5
+      hint: Must point at one of the answers above.
+  - name: body
+    label: Lesson text
+    widget: markdown
+- name: blog
+  label: Blog posts
+  label_singular: Post
+  icon: edit_note
+  folder: src/content/blog
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{year}}-{{month}}-{{slug}}'
+  summary: '{{date}}: {{title}}{{draft | ternary(" · DRAFT", "")}}'
+  preview_path: blog/{{filename}}
+  sortable_fields:
+  - date
+  - title
+  view_filters:
+  - label: Drafts
+    field: draft
+    pattern: true
+  view_groups:
+  - label: Year
+    field: date
+    pattern: \d{4}
+  - label: Status (draft)
+    field: draft
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: draft
+    label: Draft (hidden from the site)
+    widget: boolean
+    default: false
+    required: false
+    hint: Turn on to save without publishing. Turn off to make it live.
+  - name: date
+    label: Date
+    widget: datetime
+    time_format: false
+    date_format: YYYY-MM-DD
+    format: YYYY-MM-DD
+  - name: summary
+    label: Summary
+    widget: text
+    pattern: ['^[\s\S]{20,300}$', 'Write 20 to 300 characters.']
+  - name: body
+    label: Post
+    widget: markdown
+- name: lists
+  label: FAQ and glossary
+  icon: list
+  files:
+  - name: faq
+    label: FAQ questions
+    file: src/data/faq.json
+    fields:
+    - name: items
+      label: Questions
+      widget: list
+      summary: '{{fields.q}}'
+      fields:
+      - name: q
+        label: Question
+        widget: string
+      - name: a
+        label: Answer
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+  - name: glossary
+    label: Glossary terms
+    file: src/data/glossary.json
+    fields:
+    - name: terms
+      label: Terms
+      widget: list
+      summary: '{{fields.term}}'
+      fields:
+      - name: term
+        label: Term
+        widget: string
+      - name: definition
+        label: Definition
+        widget: text
+      - name: lesson
+        label: Lesson link
+        widget: string
+        required: false
+        hint: Lesson file name without its number, e.g. first-risk-rules
+- name: settings
+  label: Site settings
+  icon: settings
+  files:
+  - name: settings
+    label: Settings, menu, footer and prizes
+    file: src/data/settings.json
+    fields:
+    - name: site
+      label: Site details, contacts and links
+      widget: object
+      fields:
+      - name: url
+        label: Url
+        widget: string
+        required: false
+      - name: name
+        label: Name
+        widget: string
+      - name: short
+        label: Short
+        widget: string
+      - name: tagline
+        label: Tagline
+        widget: string
+      - name: whatsapp
+        label: Whatsapp
+        widget: string
+      - name: whatsappDisplay
+        label: Whatsapp display
+        widget: string
+      - name: whatsapp2Display
+        label: Whatsapp2 display
+        widget: string
+      - name: whatsapp2
+        label: Whatsapp2
+        widget: string
+      - name: youtube
+        label: Youtube
+        widget: string
+      - name: youtubeChannelId
+        label: Youtube channel id
+        widget: string
+      - name: whatsappChannel
+        label: Whatsapp channel
+        widget: string
+      - name: telegram
+        label: Telegram
+        widget: string
+      - name: instagram
+        label: Instagram
+        widget: string
+      - name: classTime
+        label: Class time
+        widget: object
+        fields:
+        - name: hour
+          label: Hour
+          widget: number
+          value_type: int
+        - name: minute
+          label: Minute
+          widget: number
+          value_type: int
+        - name: tz
+          label: Tz
+          widget: string
+        - name: days
+          label: Days
+          widget: list
+          field:
+            name: item
+            label: Value
+            widget: number
+            value_type: int
+        hint: Hour and minute in 24-hour time; days are 1 = Monday to 7 = Sunday.
+      - name: sheets
+        label: Sheets
+        widget: object
+        fields:
+        - name: results
+          label: Results
+          widget: string
+          required: false
+        - name: winners
+          label: Winners
+          widget: string
+          required: false
+        hint: Google Sheet tabs published as CSV (File > Share > Publish to web > CSV). Leave empty to show the empty state.
+      - name: signupEndpoint
+        label: Signup endpoint
+        widget: string
+        required: false
+      - name: mentor
+        label: Mentor
+        widget: object
+        fields:
+        - name: name
+          label: Name
+          widget: string
+          required: false
+        - name: role
+          label: Role
+          widget: string
+          required: false
+        - name: photo
+          label: Photo
+          widget: image
+          required: false
+        - name: bio
+          label: Bio
+          widget: string
+          required: false
+      collapsed: true
+    - name: championship
+      label: Championship and prizes
+      widget: object
+      fields:
+      - name: starts
+        label: Starts
+        widget: string
+      - name: pool
+        label: Pool
+        widget: string
+      - name: winners
+        label: Winners
+        widget: number
+        value_type: int
+      - name: tiers
+        label: Tiers
+        widget: list
+        fields:
+        - name: place
+          label: Place
+          widget: string
+        - name: prize
+          label: Prize
+          widget: string
+        - name: n
+          label: N
+          widget: number
+          value_type: int
+        - name: paid
+          label: Paid
+          widget: string
+        summary: '{{fields.place}}'
+      collapsed: true
+    - name: nav
+      label: Main menu
+      widget: list
+      fields:
+      - name: href
+        label: Href
+        widget: string
+      - name: label
+        label: Label
+        widget: string
+      summary: '{{fields.href}}'
+      collapsed: true
+    - name: footer
+      label: Footer
+      widget: object
+      fields:
+      - name: about
+        label: About
+        widget: string
+      - name: risk
+        label: Risk
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      collapsed: true
+    - name: strip
+      label: Top announcement bar
+      widget: object
+      fields:
+      - name: text
+        label: Text
+        widget: text
+        hint: You can write `**bold**` and `[link text](/page)`. `{pool}` and `{winners}` insert the championship values.
+      - name: link
+        label: Link
+        hint: 'A full https:// link, or one of: whatsappChannel, youtube, telegram, instagram (uses the link from Site settings).'
+        widget: string
+      - name: linkText
+        label: Link text
+        widget: string
+      collapsed: true

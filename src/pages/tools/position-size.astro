@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/position-size.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 // Contract size = units per 1.0 lot. Brokers differ: check your platform's contract specification and edit if needed.
 const MK = [['XAUUSD', 'Gold (XAUUSD)', 100], ['EURUSD', 'EURUSD and other xxx/USD pairs', 100000], ['BTCUSD', 'Bitcoin (BTCUSD)', 1], ['USOIL', 'Crude oil (USOIL)', 1000], ['CUSTOM', 'Other (enter contract size)', 1]] as const;
 ---
-<Base title="Position size calculator" description="Free position size and risk calculator for gold, forex, Bitcoin and oil: find the lot size for your risk and stop loss.">
-<Hero kick="Risk calculator" title="How big should <em>this trade</em> be?" lead="Enter your balance, the share you are willing to lose, and where your stop loss goes. The calculator gives the lot size." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap g2">
   <form class="card calc" id="calc" novalidate>
     <label>Market<select name="mk">{MK.map(([v, n, c]) => <option value={v} data-c={c}>{n}</option>)}</select></label>

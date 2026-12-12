@@ -1,15 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/learn.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
-const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
-const levels = [['Beginner', 'How markets move, candles, trend, support and resistance, and your first risk rules.'], ['Intermediate', 'Price action, market structure, liquidity, supply and demand, and order flow.'], ['Advanced', 'Risk management, your own strategy and journal, and psychology under pressure.']];
+const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const levels = P.levels.map((l) => [l.level, l.text]);
 ---
-<Base title="Free trading course" description="An 11-lesson free trading course in Malayalam, from candles to market structure, liquidity and risk management.">
-<Hero kick="The course" title="Eleven lessons, <em>three levels</em>." lead="Read a lesson, take its short quiz, then watch the live class. Your progress is saved in this browser. Finish all 11 to get your certificate."><a class="btn btn-line" href="/learn/certificate" style="justify-self:start">My progress and certificate</a></Hero>
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead}><a class="btn btn-line" href="/learn/certificate" style="justify-self:start">My progress and certificate</a></Hero>
 <section style="padding-top:16px"><div class="wrap" style="display:grid;gap:40px">
   {levels.map(([lv, d], i) => (
-    <div><div class="head" style="margin-bottom:18px"><span class="pill">Level 0{i + 1}</span><h2>{lv}</h2><p class="muted">{d}</p></div>
+    <div><div class="head" style="margin-bottom:18px"><span class="pill">Level 0{i + 1}</span><h2>{lv}</h2><p class="muted" set:html={md(d)} /></div>
     <div class="grid">{lessons.filter((l) => l.data.level === lv).map((l) => (
       <a class="card lesson" href={`/learn/${l.id}`} data-id={l.id}><span class="note">Lesson {l.data.order}<span class="done"> · Done ✓</span></span><h3>{l.data.title}</h3><p>{l.data.summary}</p></a>))}</div></div>))}
 </div></section>

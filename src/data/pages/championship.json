@@ -1,0 +1,48 @@
+{
+  "title": "Trading Championship 2027",
+  "description": "Monthly trading championship from January 2027: {winners} winners, {pool} prize pool, ranked by percentage return.",
+  "kick": "Starts January 2027",
+  "heading": "Monthly <em>trading championship</em>",
+  "lead": "{winners} winners every month, {pool} prize pool. Trade your own account the way you normally do. Ranking is by percentage return, so every account competes on equal terms.",
+  "tiersHeading": "Prize tiers",
+  "tiersNote": "The name and code of the Exness prize currency are still to be confirmed.",
+  "rulesHeading": "Rules and regulations",
+  "rules": [
+    {
+      "heading": "Who can take part",
+      "text": "Anyone aged 18 or over with an account at a Trade Route partner broker and at least $50 in the ranked account when they register. Check that trading is allowed where you live."
+    },
+    {
+      "heading": "How to join",
+      "text": "Open a partner broker account through Trade Route. Register and lock your MT5 account. Trade as usual. Claim your ranking."
+    },
+    {
+      "heading": "What you can trade",
+      "text": "Any pair, any session and any strategy, within these rules."
+    },
+    {
+      "heading": "How ranking works",
+      "text": "Traders are ranked by percentage return. The board is recalculated every 12 hours. Open trades count at their floating value."
+    },
+    {
+      "heading": "Account rules",
+      "text": "Your ranked MT5 account is locked when you register. It cannot be switched or replaced during the championship."
+    },
+    {
+      "heading": "Winners and prizes",
+      "text": "The top 20 traders win prizes. 1st to 5th place are paid to your Trade Route wallet. 6th to 20th are paid in Exness Dollars (EXD), to Exness accounts only."
+    },
+    {
+      "heading": "Fair play review",
+      "text": "Before any payout, winners are checked for rule breaches, such as account sharing, copy-trading between entries or abusing price errors."
+    },
+    {
+      "heading": "Payouts",
+      "text": "Paid after the fair-play review, usually within 7 working days of the month closing."
+    },
+    {
+      "heading": "Regulations and risk",
+      "text": "Trading carries a substantial risk of loss, and prizes depend on your return. Nothing here is investment advice. In India, the RBI restricts forex trading by residents to authorised channels, so check your local rules before opening any account."
+    }
+  ]
+}

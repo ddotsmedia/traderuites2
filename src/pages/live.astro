@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/live.json';
+import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
 import NextClass from '../components/NextClass.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import { SITE } from '../site';
-const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 ---
-<Base title="Live classes" description="Live trading classes in Malayalam on YouTube, Monday to Friday at 8 PM IST, with live doubt clearing.">
-<Hero kick="Live classes" title="Learn live, <em>five days a week</em>." lead="Learn the concept, watch it on a real chart, and ask your doubts directly. We do not sell signals. We teach you to read the market.">
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead}>
   <NextClass /><div class="row"><a class="btn btn-acc" href={SITE.youtube} rel="noopener">Subscribe on YouTube</a><a class="btn btn-line" href="/trade-route-live-class.ics">Add to my calendar</a><a class="btn btn-line" href="/join">Register free</a></div>
-  <p class="note">"Add to my calendar" puts every class in your phone calendar with a reminder 15 minutes before. To install this site as an app, use "Add to Home screen" in your browser menu.</p>
+  <p class="note" set:html={md(P.note)} />
 </Hero>
-<section class="tight"><div class="wrap"><div class="grid">{days.map((d) => <div class="card"><span class="pill">{d}</span><h3>8:00 PM IST</h3><p>Live market session</p></div>)}</div>
-<p class="note" style="margin-top:12px">8 PM IST is 6:30 PM in the UAE and Oman, 5:30 PM in Saudi Arabia, Qatar and Kuwait.</p></div></section>
-<section><div class="wrap"><div class="head"><span class="kick">Recent classes</span><h2>Latest from the channel</h2></div><VideoGrid limit={6} /></div></section>
+<section class="tight"><div class="wrap"><div class="grid">{P.schedule.map((d) => <div class="card"><span class="pill">{d.day}</span><h3>{d.time}</h3><p>{d.text}</p></div>)}</div>
+<p class="note" style="margin-top:12px" set:html={md(P.timezoneNote)} /></div></section>
+<section><div class="wrap"><div class="head"><span class="kick">{P.videosKick}</span><h2>{P.videosHeading}</h2></div><VideoGrid limit={6} /></div></section>
 </Base>

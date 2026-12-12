@@ -1,23 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/championship-join.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import WaForm from '../../components/WaForm.astro';
 ---
-<Base title="Enter the championship" description="Register for the Trade Route Malayalam monthly trading championship and lock your MT5 account.">
-<Hero kick="Championship entry" title="Enter the <em>championship</em>." lead="Register and lock your MT5 account. Our team checks your entry and confirms on WhatsApp." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap g2">
-  <WaForm id="champ" heading="Championship entry" button="Create my entry message" fields={[
+  <WaForm id="champ" heading={P.formHeading} button={P.formButton} fields={[
     { name: 'name', label: 'Full name', required: true },
     { name: 'wa', label: 'WhatsApp number', type: 'tel', required: true, hint: 'With country code' },
-    { name: 'broker', label: 'Partner broker', options: ['Exness', 'Other partner broker'], required: true },
+    { name: 'broker', label: 'Partner broker', options: P.brokers, required: true },
     { name: 'mt5', label: 'MT5 account number', required: true, hint: 'This account is locked for the whole championship' },
     { name: 'deposit', label: 'Balance at registration (USD)', type: 'number', required: true, hint: 'At least $50' },
     { name: 'country', label: 'Country', required: true },
-  ]} consents={[
-    'I am 18 or over, and trading is allowed where I live.',
-    'I have read the championship rules, including the account lock and fair-play review.',
-    'I understand prizes depend on my return and that trading carries a high risk of loss.',
-  ]} />
-  <div class="card"><h3>Before you enter</h3><p>Read the <a href="/championship" style="color:var(--acc)">rules and prize tiers</a>. Open your account through Trade Route first: our team sends the partner link after you register for the free class.</p></div>
+  ]} consents={P.consents} />
+  <div class="card"><h3>{P.sideHeading}</h3><p set:html={md(P.sideText)} /></div>
 </div></section>
 </Base>

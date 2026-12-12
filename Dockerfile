@@ -8,6 +8,9 @@ RUN npm run build
 
 # Stage 2: serve with nginx
 FROM nginx:1.27-alpine
+RUN apk add --no-cache nodejs
+COPY deploy/admin-auth/server.mjs /opt/admin-auth/server.mjs
+COPY --chmod=755 deploy/admin-auth/start.sh /docker-entrypoint.d/90-admin-auth.sh
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

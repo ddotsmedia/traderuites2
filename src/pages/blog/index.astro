@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import P from '../../data/pages/blog.json';
+import { fill, md } from '../../data/text';
 import Hero from '../../components/Hero.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Blog" description="Market notes and learning guides from Trade Route Malayalam.">
-<Hero kick="Blog" title="Notes and <em>guides</em>." lead="Learning guides and educational market notes. Not trading advice." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap grid">{posts.map((p) => <a class="card" href={`/blog/${p.id}`}><span class="note">{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p></a>)}</div></section>
 </Base>

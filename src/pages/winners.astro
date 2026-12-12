@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/winners.json';
+import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
 import { SITE } from '../site';
 ---
-<Base title="Hall of fame" description="Past winners of the Trade Route Malayalam monthly trading championship.">
-<Hero kick="Hall of fame" title="Championship <em>winners</em>." lead="The top three of every month, after the fair-play review." />
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap" id="hof" data-src={SITE.sheets.winners}>
   <div class="grid" id="months"></div>
-  <div class="empty" id="empty"><h3>The first winners arrive in February 2027</h3><p style="margin-top:8px">After the January championship closes and its results are checked.</p></div>
+  <div class="empty" id="empty"><h3>{P.emptyHeading}</h3><p style="margin-top:8px" set:html={md(P.emptyText)} /></div>
 </div></section>
 </Base>
 <script>

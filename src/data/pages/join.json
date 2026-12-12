@@ -1,0 +1,31 @@
+{
+  "title": "Join the free class",
+  "description": "Register free for Trade Route Malayalam live trading classes in Malayalam, Monday to Friday at 8 PM IST.",
+  "kick": "Free class registration",
+  "heading": "Join the <em>free classes</em>.",
+  "lead": "Fill this in and send it to our team on WhatsApp. You will get the class links and group invites there.",
+  "formHeading": "Free class registration",
+  "formButton": "Create my WhatsApp message",
+  "countries": [
+    "India",
+    "UAE",
+    "Saudi Arabia",
+    "Qatar",
+    "Oman",
+    "Kuwait",
+    "Bahrain",
+    "Other"
+  ],
+  "consents": [
+    "I understand these are educational classes and that profits are never guaranteed.",
+    "I understand trading carries a high risk of loss. Live trading needs a minimum deposit of USD 100 in the suggested broker account.",
+    "I have read the privacy policy."
+  ],
+  "stepsHeading": "What happens next",
+  "steps": [
+    "Send the message on WhatsApp.",
+    "Our team adds you to the class group and shares the YouTube link.",
+    "Join the live class at 8 PM IST, Monday to Friday."
+  ],
+  "note": "**For residents of India:** forex trading with offshore brokers may be restricted under RBI and FEMA rules. Our team will confirm the options that apply to you before any broker link is shared."
+}

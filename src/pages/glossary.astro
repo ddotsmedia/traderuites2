@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import P from '../data/pages/glossary.json';
+import { fill, md } from '../data/text';
 import Hero from '../components/Hero.astro';
-import { GLOSSARY } from '../data/glossary';
+import G from '../data/glossary.json';
 import { getCollection } from 'astro:content';
-const ids = new Map((await getCollection('lessons')).map((l) => [l.id.replace(/^\d+-/, ''), l.id]));
-const terms = [...GLOSSARY].sort((a, b) => a[0].localeCompare(b[0]));
+const ids = new Map((await getCollection('lessons', ({ data }) => !data.draft)).map((l) => [l.id.replace(/^\d+-/, ''), l.id]));
+const terms = G.terms.map((t) => [t.term, t.definition, (t as { lesson?: string }).lesson] as [string, string, string?]).sort((a, b) => a[0].localeCompare(b[0]));
 ---
-<Base title="Trading glossary" description="Plain-language definitions of trading terms used in the Trade Route Malayalam course.">
-<Hero kick="Glossary" title="Trading terms, <em>explained simply</em>." lead={`${terms.length} terms used in our classes. Each links to the lesson that teaches it.`}>
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} vars={{ count: terms.length }}>
   <label style="max-width:420px">Search<input id="q" type="search" placeholder="Type a term, e.g. liquidity"></label>
 </Hero>
 <section style="padding-top:8px"><div class="wrap"><dl class="gl">{terms.map(([t, d, l]) => (
