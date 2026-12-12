@@ -1,0 +1,18 @@
+---
+// Pages added in the admin panel (src/content/pages/*.md) are served at /<file name>.
+// A name already used by a built-in page or folder is skipped, so it can never replace one.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { getCollection, render } from 'astro:content';
+import { fill } from '../data/text';
+export async function getStaticPaths() {
+  const taken = new Set(Object.keys(import.meta.glob('./**/*.astro')).map((f) => f.slice(2).split('/')[0].replace(/\.astro$/, '')));
+  taken.add('admin'); taken.add('img'); taken.add('i18n'); taken.add('assets');
+  return (await getCollection('pages', ({ id, data }) => !data.draft && !taken.has(id))).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props; const { Content } = await render(entry); const P = entry.data;
+---
+<Base title={P.title} description={fill(P.description)}>
+<Hero kick={P.kick} title={P.heading} lead={P.lead} />
+<section style="padding-top:8px"><div class="wrap prose"><Content /></div></section>
+</Base>

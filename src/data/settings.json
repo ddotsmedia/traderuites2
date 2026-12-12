@@ -114,5 +114,6 @@
     "text": "Trading Championship 2027 · Starts January 2027 · {winners} winners · Prize pool {pool}",
     "link": "/championship",
     "linkText": "See the rules →"
-  }
+  },
+  "hiddenPages": []
 }
