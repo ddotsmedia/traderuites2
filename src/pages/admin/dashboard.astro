@@ -13,6 +13,9 @@ const cfg = fs.readFileSync('public/admin/config.yml', 'utf8');
 const pageFiles = [...cfg.matchAll(/^  - name: '?([\w-]+)'?\n    label: (.+)\n    file: src\/data\/pages\//gm)].map(m => ({ name: m[1], label: m[2].replace(/^'|'$/g, '') }));
 const VIEW: Record<string, string> = { home: '/', '404': '/404/', 'championship-join': '/championship/join/', 'position-size': '/tools/position-size/', calendar: '/tools/calendar/', journal: '/tools/journal/', certificate: '/learn/certificate/' };
 const view = (n: string) => VIEW[n] ?? `/${n}/`;
+const isOff = (n: string) => { try { const t = fs.readFileSync(`src/data/pages/${n}.${n === 'legal' ? 'md' : 'json'}`, 'utf8'); return n === 'legal' ? /^hidden:\s*true\s*$/m.test(t.split(/^---\s*$/m)[1] ?? '') : JSON.parse(t).hidden === true; } catch { return false; } };
+const fixed = new Set(['home', '404']);
+const added = (await getCollection('pages')).map(e => ({ id: e.id, title: e.data.title as string, file: (e as any).filePath ?? `src/content/pages/${e.id}.md` }));
 const edit = (c: string, e: string) => `/admin/#/collections/${c}/entries/${e}`;
 
 const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
@@ -146,9 +149,11 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
     </section>
 
     <section class="panel">
-      <div class="ph"><h2>Quick edit: pages</h2><input id="filter" type="search" placeholder="Filter pages…" aria-label="Filter pages"></div>
+      <div class="ph"><h2>Pages: edit, delete, restore</h2><a class="mini acc" href="/admin/#/collections/custom_pages/new">+ New page</a><input id="filter" type="search" placeholder="Filter pages…" aria-label="Filter pages"></div>
+      <p class="muted" id="pgnote" style="margin:0 0 12px;font-size:13px">Delete takes a page off the live site; Restore brings it back with its text. Changes go live in about two minutes. You must be signed in to the admin panel.</p>
       <div class="pages" id="pages">
-        {pageFiles.map(p => <div class="pg" data-k={`${p.label} ${p.name}`.toLowerCase()}><div><b>{p.label}</b><small>{view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener">View</a><a class="mini acc" href={edit('pages', p.name)}>Edit</a></div></div>)}
+        {pageFiles.map(p => { const off = isOff(p.name); const file = `src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`; return <div class={`pg${off ? ' off' : ''}`} data-k={`${p.label} ${p.name}`.toLowerCase()}><div><b>{p.label}</b><small>{off ? 'Deleted' : view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener">View</a><a class="mini acc" href={edit('pages', p.name)}>Edit</a>{!fixed.has(p.name) && <button type="button" class="mini del" data-act="toggle" data-file={file} data-off={off ? '1' : ''} data-label={p.label}>{off ? 'Restore' : 'Delete'}</button>}</div></div>; })}
+        {added.map(p => <div class="pg" data-k={`${p.title} ${p.id}`.toLowerCase()}><div><b>{p.title}</b><small>/{p.id}/ · your page</small></div><div class="row"><a class="mini" href={`/${p.id}/`} target="_blank" rel="noopener">View</a><a class="mini acc" href={edit('custom_pages', p.id)}>Edit</a><button type="button" class="mini del" data-act="remove" data-file={p.file} data-label={p.title}>Delete</button></div></div>)}
       </div>
     </section>
 
@@ -248,6 +253,37 @@ gh(`/commits?sha=main&per_page=100&since=${new Date(Date.now() - 84 * 864e5).toI
     return `<li><i class="${a ? 'a' : ''}">${a ? 'edit_document' : 'terminal'}</i><div><a href="${c.html_url}" target="_blank" rel="noopener">${msg}</a><small>${a ? 'Admin panel' : (c.commit.author.name || '').replace(/[<>&]/g, '')} · ${rel(c.commit.author.date)}</small></div></li>`;
   }).join('') || '<li class="muted">No edits in the last 30 days.</li>';
 }).catch((e) => { $('feed').innerHTML = '<li class="muted">Could not load activity from GitHub right now. Try again in a minute.</li>'; $('last-edit').textContent = 'Unavailable'; });
+// One-click Delete / Restore: commits straight to GitHub with the admin panel's own sign-in token.
+const tok = () => { for (const k of ['sveltia-cms.user', 'decap-cms-user']) { try { const u = JSON.parse(localStorage.getItem(k) || 'null'); if (u && u.token) return u.token; } catch (e) {} } return ''; };
+const b64d = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const b64e = (t) => { let s = ''; new TextEncoder().encode(t).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+document.getElementById('pages').addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  const t = tok(), note = document.getElementById('pgnote');
+  if (!t) { note.innerHTML = 'Please <a href="/admin/">sign in to the admin panel</a> first, then come back here.'; return; }
+  const { act, file, label } = btn.dataset, restoring = !!btn.dataset.off;
+  if (!confirm(act === 'remove' ? `Delete "${label}" for good?` : restoring ? `Restore "${label}" on the site?` : `Delete "${label}" from the site? You can restore it here later.`)) return;
+  const api = `https://api.github.com/repos/${REPO}/contents/${file}`, h = { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json' };
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const cur = await fetch(api + '?ref=main', { headers: h, cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    let body;
+    if (act === 'remove') body = { message: `Admin: delete page "${label}"`, sha: cur.sha, branch: 'main' };
+    else {
+      let text = b64d(cur.content);
+      if (file.endsWith('.md')) { text = text.replace(/^hidden:.*\n/m, ''); if (!restoring) text = text.replace(/^---\n/, '---\nhidden: true\n'); }
+      else { const d = JSON.parse(text); if (restoring) delete d.hidden; else d.hidden = true; text = JSON.stringify(d, null, 2) + '\n'; }
+      body = { message: `Admin: ${restoring ? 'restore' : 'delete'} page "${label}"`, content: b64e(text), sha: cur.sha, branch: 'main' };
+    }
+    const r = await fetch(api, { method: act === 'remove' ? 'DELETE' : 'PUT', headers: h, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    const card = btn.closest('.pg');
+    if (act === 'remove') card.remove();
+    else { btn.dataset.off = restoring ? '' : '1'; btn.textContent = restoring ? 'Delete' : 'Restore'; card.classList.toggle('off', !restoring); card.querySelector('small').textContent = restoring ? 'Restored, live in ~2 min' : 'Deleted, live in ~2 min'; }
+    note.textContent = `Saved. The live site updates in about two minutes.`;
+  } catch (e) { btn.textContent = 'Try again'; note.innerHTML = `Could not save (${e.message}). Make sure you are <a href="/admin/">signed in to the admin panel</a>.`; }
+  btn.disabled = false;
+});
 </script>
 
 <style is:global>
@@ -290,7 +326,7 @@ main section{padding:0}
 .bars{display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:96px 1fr 24px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.bars b{color:var(--fg);text-align:right}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),#f0438a)}
 .pages{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.pg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);transition:border-color .2s}.pg:hover{border-color:var(--acc)}.pg b{font-size:14px;display:block}.pg small{color:var(--muted);font-size:12px}.pg .row{gap:6px;flex-wrap:nowrap}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);transition:border-color .2s}.pg:hover{border-color:var(--acc)}.pg b{font-size:14px;display:block}.pg small{color:var(--muted);font-size:12px}.pg .row{gap:6px;flex-wrap:nowrap}.pg.off{opacity:.6;border-style:dashed}button.mini{background:none;cursor:pointer;font-family:inherit}.mini.del:hover{color:#ff5d5d;border-color:#ff5d5d}.ph .mini{margin-left:auto}
 .shortcuts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.shortcuts a{display:flex;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600;font-size:14px;background:var(--card2)}.shortcuts a:hover{border-color:var(--acc)}.shortcuts i{color:var(--acc)}
 .foot{text-align:center}
 .hero{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:28px;border-radius:24px;border:1px solid rgba(167,139,250,.35);background:radial-gradient(600px 300px at 100% 0%,rgba(240,67,138,.35),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(61,220,151,.18),transparent 60%),linear-gradient(135deg,#1d1638,#0f0f1c);color:#f4f4fa}
