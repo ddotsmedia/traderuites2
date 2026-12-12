@@ -6,6 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Admin · Trade Route Malayalam</title>
   <link rel="icon" href="/favicon.svg">
+  <!-- Open the dashboard first: /admin with no editor route goes to /admin/dashboard/ once per visit. -->
+  <script>try{if(!location.hash&&!sessionStorage.getItem('tr-dash-seen')){sessionStorage.setItem('tr-dash-seen','1');location.replace('/admin/dashboard/')}}catch(e){}</script>
   <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url">
 </head>
 <body>
