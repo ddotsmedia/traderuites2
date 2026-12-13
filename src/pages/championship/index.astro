@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import P from '../../data/pages/championship.json';
 import { fill, md } from '../../data/text';
+import { shows } from '../../data/sections';
 import Hero from '../../components/Hero.astro';
 import Countdown from '../../components/Countdown.astro';
 import { CHAMP } from '../../site';
@@ -10,11 +11,11 @@ import { CHAMP } from '../../site';
 <Hero kick={P.kick} title={P.heading} lead={P.lead}>
   <Countdown /><div class="row"><a class="btn btn-acc" href="/championship/join">Enter the championship</a><a class="btn btn-line" href="/results">Results board</a></div>
 </Hero>
-<section class="tight"><div class="wrap"><div class="head"><h2>{P.tiersHeading}</h2></div><div class="scroll"><table>
+{shows(P, 'tiers') && (<section class="tight"><div class="wrap"><div class="head"><h2>{P.tiersHeading}</h2></div><div class="scroll"><table>
   <thead><tr><th>Place</th><th>Prize</th><th>Winners</th><th>Paid as</th></tr></thead>
   <tbody>{CHAMP.tiers.map((t) => <tr><td><b>{t.place}</b></td><td>{t.prize}</td><td>{t.n}</td><td>{t.paid}</td></tr>)}</tbody>
   <tfoot><tr><td><b>Total</b></td><td><b>{CHAMP.pool}</b></td><td><b>{CHAMP.winners}</b></td><td></td></tr></tfoot></table></div>
-  {P.tiersNote && <p class="note" style="margin-top:10px" set:html={md(P.tiersNote)} />}</div></section>
-<section><div class="wrap"><div class="head"><h2>{P.rulesHeading}</h2></div><ol class="rules">{P.rules.map((r) => <li class="card"><h3>{r.heading}</h3><p set:html={md(r.text)} /></li>)}</ol></div></section>
+  {P.tiersNote && <p class="note" style="margin-top:10px" set:html={md(P.tiersNote)} />}</div></section>)}
+{shows(P, 'rules') && (<section><div class="wrap"><div class="head"><h2>{P.rulesHeading}</h2></div><ol class="rules">{P.rules.map((r) => <li class="card"><h3>{r.heading}</h3><p set:html={md(r.text)} /></li>)}</ol></div></section>)}
 </Base>
 <style>.rules{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));counter-reset:r}.rules li{counter-increment:r}.rules h3::before{content:counter(r,decimal-leading-zero) "  ";color:var(--acc)}</style>

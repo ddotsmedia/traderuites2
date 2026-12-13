@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import settings from '../../data/settings.json';
 import faq from '../../data/faq.json';
 import glossary from '../../data/glossary.json';
+import { SECTIONS } from '../../data/sections';
 
 const REPO = 'ddotsmedia/traderuites2';
 const S: any = (settings as any).site;
@@ -79,6 +80,7 @@ posts.forEach(p => scan(fp(p, 'blog'), p.data.title, edit('blog', p.id)));
 lessons.forEach(l => scan(fp(l, 'lessons'), l.data.title, edit('lessons', l.id)));
 scan('src/data/settings.json', 'Site settings', '/admin/#/collections/settings/entries/settings');
 scan('src/data/faq.json', 'FAQ', '/admin/#/collections/lists/entries/faq');
+const secPages = Object.entries(SECTIONS).map(([name, list]) => { const off: string[] = pageData[name]?.hiddenSections ?? []; return { name, label: pageFiles.find(p => p.name === name)?.label ?? name, list: list.map(([k, l]) => ({ k, l, off: off.includes(k) })) }; });
 const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
 ---
 <!doctype html>
@@ -204,6 +206,13 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
         {added.map(p => <div class="pg own" data-k={`${p.title} ${p.id}`.toLowerCase()} style={`--c:${pcol(p.id)}`}><div class="pg-top"><i class="pg-ic">draft</i><span class="badge"></span><input type="checkbox" class="sel" aria-label={`Select ${p.title}`}></div><div class="pg-txt"><b>{p.title}</b><small>/{p.id}/ · your page</small></div><div class="row"><a class="mini" href={`/${p.id}/`} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('custom_pages', p.id)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={`/${p.id}/`} title="Copy link"><i>link</i></button><button type="button" class="mini del" data-act="remove" data-file={p.file} data-label={p.title}>Delete</button></div></div>)}
       </div>
       <p class="empty" id="pempty" hidden>No pages match.</p>
+    </section>
+
+    <section class="panel" id="secs">
+      <div class="ph"><h2><i>view_agenda</i>Page sections</h2><span class="pill">{secPages.reduce((n, p) => n + p.list.filter(x => x.off).length, 0)} removed</span></div>
+      <p class="muted pnote"><i>info</i><span>Remove takes a section off its page; Restore brings it back with its text. Changes go live in about two minutes. You can also tick sections under Remove sections in each page's editor.</span></p>
+      <div class="secs">{secPages.map(p => <div class="sp"><div class="sp-h"><b>{p.label}</b><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a></div>
+        <ul>{p.list.map(x => <li class={x.off ? 'off' : ''}><span>{x.l}</span><button type="button" class="mini del" data-act="section" data-file={`src/data/pages/${p.name}.json`} data-key={x.k} data-off={x.off ? '1' : ''} data-label={`${x.l}" on "${p.label}`}>{x.off ? 'Restore' : 'Remove'}</button></li>)}</ul></div>)}</div>
     </section>
 
     <section class="panel">
@@ -338,7 +347,11 @@ async function run(btn) {
     const cur = await fetch(api + '?ref=main', { headers: h, cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     let body;
     if (act === 'remove') body = { message: `Admin: delete page "${label}"`, sha: cur.sha, branch: 'main' };
-    else {
+    else if (act === 'section') {
+      const d = JSON.parse(b64d(cur.content)), k = btn.dataset.key, list = (d.hiddenSections || []).filter(x => x !== k);
+      if (!undo) list.push(k); if (list.length) d.hiddenSections = list; else delete d.hiddenSections;
+      body = { message: `Admin: ${undo ? 'restore' : 'remove'} section "${label}"`, content: b64e(JSON.stringify(d, null, 2) + '\n'), sha: cur.sha, branch: 'main' };
+    } else {
       const key = act === 'draft' ? 'draft' : 'hidden', verb = act === 'draft' ? (undo ? 'publish' : 'unpublish') : (undo ? 'restore' : 'delete page');
       body = { message: `Admin: ${verb} "${label}"`, content: b64e(setFlag(b64d(cur.content), file, key, !undo)), sha: cur.sha, branch: 'main' };
     }
@@ -346,6 +359,7 @@ async function run(btn) {
     if (!r.ok) throw new Error(r.status);
     const card = btn.closest('.pg');
     if (act === 'remove') card.remove();
+    else if (act === 'section') { btn.dataset.off = undo ? '' : '1'; btn.textContent = undo ? 'Remove' : 'Restore'; btn.closest('li').classList.toggle('off', !undo); }
     else if (act === 'draft') { btn.dataset.off = undo ? '' : '1'; btn.textContent = (undo ? 'Published' : 'Unpublished') + ' ✓'; }
     else { btn.dataset.off = undo ? '' : '1'; btn.textContent = undo ? 'Delete' : 'Restore'; card.classList.toggle('off', !undo); card.querySelector('small').textContent = undo ? 'Restored, live in ~2 min' : 'Deleted, live in ~2 min'; }
   } catch (e) { btn.textContent = 'Try again'; throw e; } finally { btn.disabled = false; }
@@ -357,9 +371,9 @@ document.addEventListener('click', async (ev) => {
   const btn = ev.target.closest('button[data-act]'); if (!btn) return;
   if (!tok()) return fail(new Error('not signed in'));
   const { act, label } = btn.dataset, undo = !!btn.dataset.off;
-  const q = act === 'remove' ? `Delete "${label}" for good?` : act === 'draft' ? (undo ? `Publish "${label}" on the site?` : `Unpublish "${label}"? It stays in the editor as a draft.`) : undo ? `Restore "${label}" on the site?` : `Delete "${label}" from the site? You can restore it here later.`;
+  const q = act === 'section' ? (undo ? `Restore "${label}"?` : `Remove "${label}"? You can restore it here later.`) : act === 'remove' ? `Delete "${label}" for good?` : act === 'draft' ? (undo ? `Publish "${label}" on the site?` : `Unpublish "${label}"? It stays in the editor as a draft.`) : undo ? `Restore "${label}" on the site?` : `Delete "${label}" from the site? You can restore it here later.`;
   if (!confirm(q)) return;
-  try { await run(btn); note().textContent = 'Saved. The live site updates in about two minutes.'; pfilter(); } catch (e) { fail(e); }
+  try { await run(btn); const msg = 'Saved. The live site updates in about two minutes.'; note().textContent = msg; const sn = btn.closest('#secs')?.querySelector('.pnote span'); if (sn) sn.textContent = msg; pfilter(); } catch (e) { fail(e); }
 });
 // Bulk select: delete or restore several pages at once (one commit each, one after another).
 const sels = () => [...document.querySelectorAll('.pg .sel:checked')];
@@ -477,6 +491,8 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.14),tr
 .pg.own .badge{color:#38bdf8;background:rgba(56,189,248,.13)}.pg.own .badge::after{content:"Your page"}
 .pg.off{opacity:.72}.pg.off .pg-ic{filter:grayscale(1)}
 .mini.del{margin-left:auto}
+.secs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.sp{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:14px}.sp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sp ul{list-style:none;margin:0;padding:0;display:grid}.sp li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.sp li.off span{text-decoration:line-through;color:var(--muted)}.sp li.off .mini.del{color:var(--acc);border-color:var(--acc)}
 .sel{margin-left:auto;width:18px;height:18px;accent-color:var(--acc);cursor:pointer}.pg-top .badge+.sel{margin-left:8px}.pg-top{gap:8px}.pg-top .badge{margin-left:auto}.pg.picked{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent)}
 .bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}.bulk b{margin-right:auto;font-size:14px}.bulk .mini.del{margin-left:0}
 #psort{min-height:40px;padding:8px 12px;font:600 14px var(--body);border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
