@@ -2,19 +2,20 @@
 import Base from '../layouts/Base.astro';
 import P from '../data/pages/about.json';
 import { fill, md } from '../data/text';
+import { shows } from '../data/sections';
 import Hero from '../components/Hero.astro';
 import { SITE } from '../site';
 const m = SITE.mentor;
 ---
 <Base title={P.title} description={fill(P.description)}>
 <Hero kick={P.kick} title={P.heading} lead={P.lead} />
-<section style="padding-top:8px"><div class="wrap grid">
+{shows(P, 'cards') && (<section style="padding-top:8px"><div class="wrap grid">
   {P.cards.map((c) => <div class="card"><h3>{c.heading}</h3><p set:html={md(c.text)} /></div>)}
-</div></section>
-<section><div class="wrap g2">
+</div></section>)}
+{shows(P, 'mentor') && (<section><div class="wrap g2">
   <div class="card mentor">{m.photo ? <img src={m.photo} alt={m.name} width="400" height="500"> : <div class="ph">Mentor photo to be added</div>}</div>
   <div class="head" style="margin:0"><span class="kick">{P.mentorKick}</span><h2>{m.name || P.mentorFallbackName}</h2><p class="lead">{m.bio || P.mentorFallbackBio}</p></div>
-</div></section>
-<section class="tight"><div class="wrap"><div class="head"><h2>{P.historyHeading}</h2></div><div class="grid">{P.history.map((h) => <div class="card"><span class="pill">{h.date}</span><p set:html={md(h.text)} /></div>)}</div></div></section>
+</div></section>)}
+{shows(P, 'history') && (<section class="tight"><div class="wrap"><div class="head"><h2>{P.historyHeading}</h2></div><div class="grid">{P.history.map((h) => <div class="card"><span class="pill">{h.date}</span><p set:html={md(h.text)} /></div>)}</div></div></section>)}
 </Base>
 <style>.mentor{padding:0;overflow:hidden;max-width:400px}.mentor img{width:100%;height:auto;display:block}.ph{aspect-ratio:4/5;display:grid;place-items:center;color:var(--muted)}</style>

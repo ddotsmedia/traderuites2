@@ -44,6 +44,19 @@ collections:
     label: Home
     file: src/data/pages/home.json
     fields:
+    - name: hiddenSections
+      label: Remove sections
+      hint: Tick a section to take it off this page. Untick it to bring it back; its text is kept. You can also do this from the dashboard.
+      widget: select
+      multiple: true
+      required: false
+      options:
+      - { label: 'Top banner (heading, buttons, stats)', value: hero }
+      - { label: 'Why learn with us cards', value: why }
+      - { label: 'Course levels', value: course }
+      - { label: 'Championship banner', value: championship }
+      - { label: 'Community links', value: community }
+      - { label: 'FAQ preview', value: faq }
     - name: title
       label: SEO title (browser tab)
       widget: string
@@ -138,6 +151,16 @@ collections:
     label: About
     file: src/data/pages/about.json
     fields:
+    - name: hiddenSections
+      label: Remove sections
+      hint: Tick a section to take it off this page. Untick it to bring it back; its text is kept. You can also do this from the dashboard.
+      widget: select
+      multiple: true
+      required: false
+      options:
+      - { label: 'Mission cards', value: cards }
+      - { label: 'Mentor', value: mentor }
+      - { label: 'Our history', value: history }
     - name: hidden
       label: Delete this page from the site
       hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
@@ -206,6 +229,15 @@ collections:
     label: Live classes
     file: src/data/pages/live.json
     fields:
+    - name: hiddenSections
+      label: Remove sections
+      hint: Tick a section to take it off this page. Untick it to bring it back; its text is kept. You can also do this from the dashboard.
+      widget: select
+      multiple: true
+      required: false
+      options:
+      - { label: 'Weekly schedule', value: schedule }
+      - { label: 'Recent videos', value: videos }
     - name: hidden
       label: Delete this page from the site
       hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
@@ -264,6 +296,16 @@ collections:
     label: Community
     file: src/data/pages/community.json
     fields:
+    - name: hiddenSections
+      label: Remove sections
+      hint: Tick a section to take it off this page. Untick it to bring it back; its text is kept. You can also do this from the dashboard.
+      widget: select
+      multiple: true
+      required: false
+      options:
+      - { label: 'Channel cards', value: channels }
+      - { label: 'Community rules', value: rules }
+      - { label: 'Member stories', value: stories }
     - name: hidden
       label: Delete this page from the site
       hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.
@@ -445,6 +487,15 @@ collections:
     label: Championship
     file: src/data/pages/championship.json
     fields:
+    - name: hiddenSections
+      label: Remove sections
+      hint: Tick a section to take it off this page. Untick it to bring it back; its text is kept. You can also do this from the dashboard.
+      widget: select
+      multiple: true
+      required: false
+      options:
+      - { label: 'Prize table', value: tiers }
+      - { label: 'Rules', value: rules }
     - name: hidden
       label: Delete this page from the site
       hint: Turn on to remove this page from the live site. Visitors who open it are sent to the home page, and it leaves the menu, footer and sitemap, so no link breaks. Turn it off again to bring the page back with all its text.

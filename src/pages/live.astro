@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import P from '../data/pages/live.json';
 import { fill, md } from '../data/text';
+import { shows } from '../data/sections';
 import Hero from '../components/Hero.astro';
 import NextClass from '../components/NextClass.astro';
 import VideoGrid from '../components/VideoGrid.astro';
@@ -12,7 +13,7 @@ import { SITE } from '../site';
   <NextClass /><div class="row"><a class="btn btn-acc" href={SITE.youtube} rel="noopener">Subscribe on YouTube</a><a class="btn btn-line" href="/trade-route-live-class.ics">Add to my calendar</a><a class="btn btn-line" href="/join">Register free</a></div>
   <p class="note" set:html={md(P.note)} />
 </Hero>
-<section class="tight"><div class="wrap"><div class="grid">{P.schedule.map((d) => <div class="card"><span class="pill">{d.day}</span><h3>{d.time}</h3><p>{d.text}</p></div>)}</div>
-<p class="note" style="margin-top:12px" set:html={md(P.timezoneNote)} /></div></section>
-<section><div class="wrap"><div class="head"><span class="kick">{P.videosKick}</span><h2>{P.videosHeading}</h2></div><VideoGrid limit={6} /></div></section>
+{shows(P, 'schedule') && (<section class="tight"><div class="wrap"><div class="grid">{P.schedule.map((d) => <div class="card"><span class="pill">{d.day}</span><h3>{d.time}</h3><p>{d.text}</p></div>)}</div>
+<p class="note" style="margin-top:12px" set:html={md(P.timezoneNote)} /></div></section>)}
+{shows(P, 'videos') && (<section><div class="wrap"><div class="head"><span class="kick">{P.videosKick}</span><h2>{P.videosHeading}</h2></div><VideoGrid limit={6} /></div></section>)}
 </Base>

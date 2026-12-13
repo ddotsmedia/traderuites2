@@ -7,13 +7,14 @@ import { SITE, CHAMP } from '../site';
 import F from '../data/faq.json';
 import P from '../data/pages/home.json';
 import { fill, md } from '../data/text';
+import { shows } from '../data/sections';
 const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const levels = ['Beginner', 'Intermediate', 'Advanced'] as const;
 const why = P.why.map((c) => [c.heading, c.text]);
 const FAQ = F.items.slice(0, P.faqCount).map((f) => [f.q, f.a]);
 ---
 <Base title={P.title} description={fill(P.description)}>
-<section><div class="wrap hero">
+{shows(P, 'hero') && (<section><div class="wrap hero">
   <div class="copy">
     <span class="kick">{P.kick}</span>
     <h1 set:html={md(P.heading)} />
@@ -24,27 +25,27 @@ const FAQ = F.items.slice(0, P.faqCount).map((f) => [f.q, f.a]);
   <div class="card stats">
     {P.stats.map((x) => <div><b>{fill(x.value)}</b><span>{fill(x.label)}</span></div>)}
   </div>
-</div></section>
+</div></section>)}
 
-<section class="tight"><div class="wrap grid">{why.map(([h, p]) => <div class="card"><h3>{h}</h3><p set:html={md(p)} /></div>)}</div></section>
+{shows(P, 'why') && (<section class="tight"><div class="wrap grid">{why.map(([h, p]) => <div class="card"><h3>{h}</h3><p set:html={md(p)} /></div>)}</div></section>)}
 
-<section><div class="wrap">
+{shows(P, 'course') && (<section><div class="wrap">
   <div class="head"><span class="kick">{P.courseKick}</span><h2 set:html={md(P.courseHeading)} /></div>
   <div class="grid">{levels.map((lv, i) => (
     <div class="card"><span class="pill">Level 0{i + 1}</span><h3>{lv}</h3>
       <ul class="ls">{lessons.filter((l) => l.data.level === lv).map((l) => <li><a href={`/learn/${l.id}`}>{l.data.title}</a></li>)}</ul></div>))}
   </div>
   <div class="row" style="margin-top:24px"><a class="btn btn-line" href="/learn">See all lessons</a><a class="btn btn-line" href="/glossary">Glossary</a><a class="btn btn-line" href="/tools/position-size">Risk calculator</a></div>
-</div></section>
+</div></section>)}
 
-<section class="band"><div class="wrap g2">
+{shows(P, 'championship') && (<section class="band"><div class="wrap g2">
   <div class="head" style="margin:0"><span class="kick">{P.champKick}</span><h2 set:html={md(P.champHeading)} />
     <p class="lead" set:html={md(P.champText)} />
     <div class="row"><a class="btn btn-acc" href="/championship">Rules and prizes</a><a class="btn btn-line" href="/results">Results board</a></div></div>
   <div class="card"><p class="note">Starts in</p><Countdown /></div>
-</div></section>
+</div></section>)}
 
-<section><div class="wrap g2">
+{shows(P, 'community') && (<section><div class="wrap g2">
   <div class="head" style="margin:0"><span class="kick">{P.communityKick}</span><h2 set:html={md(P.communityHeading)} /><p class="lead" set:html={md(P.communityText)} /></div>
   <div class="grid">
     <a class="card" href={SITE.whatsappChannel} rel="noopener"><h3>WhatsApp channel</h3><p>Class updates →</p></a>
@@ -52,12 +53,12 @@ const FAQ = F.items.slice(0, P.faqCount).map((f) => [f.q, f.a]);
     <a class="card" href={SITE.telegram} rel="noopener"><h3>Telegram</h3><p>Group discussion →</p></a>
     <a class="card" href={SITE.instagram} rel="noopener"><h3>Instagram</h3><p>Follow →</p></a>
   </div>
-</div></section>
+</div></section>)}
 
-<section><div class="wrap g2">
+{shows(P, 'faq') && (<section><div class="wrap g2">
   <div class="head" style="margin:0"><span class="kick">{P.faqKick}</span><h2 set:html={md(P.faqHeading)} /><a class="btn btn-line" href="/faq" style="justify-self:start">All questions</a></div>
   <div>{FAQ.map(([q, a]) => <details><summary>{q}</summary><p set:html={md(a)} /></details>)}</div>
-</div></section>
+</div></section>)}
 </Base>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}.copy{display:grid;gap:24px}
