@@ -15,6 +15,20 @@
   <style>
     :root,:root[data-theme]{--sui-base-hue:258!important;--sui-font-family-default:"Manrope","Noto Sans Malayalam",system-ui,sans-serif!important;
       --sui-control-small-border-radius:8px!important;--sui-control-medium-border-radius:10px!important;--sui-control-large-border-radius:12px!important;--sui-textbox-border-radius:10px!important;--sui-focus-ring-width:3px!important}
+    /* Entry lists (Pages, Lessons, Blog…): rows become separate rounded cards with a hover lift. */
+    .list-container .grid{border-collapse:separate!important;border-spacing:0 8px!important}
+    .list-container .grid-row .grid-cell{background-color:var(--sui-primary-background-color)!important;border-top:1px solid var(--sui-secondary-border-color)!important;border-bottom:1px solid var(--sui-secondary-border-color)!important;transition:background-color .15s,border-color .15s,box-shadow .15s}
+    .list-container .grid-row .grid-cell:first-child{border-left:1px solid var(--sui-secondary-border-color)!important;border-radius:12px 0 0 12px;padding-left:16px!important}
+    .list-container .grid-row .grid-cell:last-child{border-right:1px solid var(--sui-secondary-border-color)!important;border-radius:0 12px 12px 0}
+    .list-container .grid-row .grid-cell:only-child{border-radius:12px}
+    .list-container .grid-row:hover .grid-cell{background-color:hsl(258 90% 66% / .08)!important;border-color:hsl(258 90% 66% / .55)!important}
+    .list-container .grid-row:hover .grid-cell:first-child{box-shadow:inset 3px 0 0 #a78bfa}
+    .list-container .grid-row .grid-cell:first-child::before{content:"";display:inline-block;vertical-align:middle;width:10px;height:10px;margin-right:12px;border-radius:4px;background:linear-gradient(135deg,#a78bfa,#f0438a)}
+    .list-container .grid-row .grid-cell:has(input[type=checkbox],[role=checkbox]):first-child::before{display:none}
+    /* Collection list on the left: selected item gets the purple pill. */
+    [role=listbox] [role=option][aria-selected=true]{background-image:linear-gradient(90deg,hsl(258 90% 66% / .22),hsl(258 90% 66% / .06))!important;box-shadow:inset 3px 0 0 #a78bfa;border-radius:10px}
+    [role=listbox] [role=option]{border-radius:10px;transition:background-color .15s}
+    [role=listbox] [role=option]:hover{background-color:hsl(258 90% 66% / .1)!important}
     body::before{content:"";position:fixed;inset:0 0 auto;height:3px;z-index:2147483645;background:linear-gradient(90deg,#a78bfa,#f0438a,#ff7a59);pointer-events:none}
     button.primary:not(:disabled){background-image:linear-gradient(90deg,hsl(258 85% 62%),#f0438a)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 18px -6px rgba(240,67,138,.55);transition:filter .15s,transform .15s}
     button.primary:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
