@@ -20,11 +20,12 @@ const ipOf = (req) => String(req.headers['x-real-ip'] || req.socket.remoteAddres
 
 const page = (body, script = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Admin sign in · Trade Route</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#e8eaf0;font:16px/1.5 system-ui,sans-serif}
-form,.box{width:min(92vw,360px);display:grid;gap:14px;padding:28px;border:1px solid #262b36;border-radius:14px;background:#12151c}
-h1{margin:0 0 4px;font-size:20px}label{display:grid;gap:6px;font-size:14px;color:#a7adbb}
-input{font:inherit;padding:11px 12px;border-radius:9px;border:1px solid #333a48;background:#0b0d12;color:inherit}
-button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:9px;background:#f5b638;color:#111;cursor:pointer}.err{color:#ff7b7b;margin:0;font-size:14px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;color:#f4f4fa;font:16px/1.5 Manrope,system-ui,sans-serif;background:radial-gradient(700px 400px at 100% 0%,rgba(240,67,138,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(61,220,151,.16),transparent 60%),linear-gradient(135deg,#1d1638,#0b0b14)}
+form,.box{position:relative;width:min(92vw,380px);display:grid;gap:16px;padding:34px 30px 30px;border:1px solid rgba(167,139,250,.35);border-radius:22px;background:rgba(17,17,28,.82);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+form::before,.box::before{content:"";width:46px;height:46px;border-radius:14px;background:url(/favicon.svg) center/28px no-repeat,linear-gradient(135deg,#a78bfa,#f0438a);box-shadow:0 10px 26px rgba(167,139,250,.4)}
+h1{margin:0 0 2px;font:600 24px/1.2 Fraunces,Georgia,serif}p{margin:0;color:#a3a3bd}label{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#a3a3bd}
+input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,244,250,.14);background:rgba(255,255,255,.04);color:inherit;transition:border-color .2s,box-shadow .2s}input:focus{outline:0;border-color:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.2)}
+button{font:inherit;font-weight:800;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#a78bfa,#f0438a);color:#0b0b14;cursor:pointer;box-shadow:0 10px 26px rgba(240,67,138,.3);transition:transform .15s}button:hover{transform:translateY(-1px)}.err{color:#ff6b8a;margin:0;font-size:14px;padding:10px 12px;border-radius:10px;background:rgba(255,107,138,.1);border:1px solid rgba(255,107,138,.3)}
 </style></head><body>${body}${script ? `<script>${script}</script>` : ''}</body></html>`;
 
 const form = (msg = '') => page(`<form method="post" action="/admin/auth"><h1>Trade Route admin</h1>
