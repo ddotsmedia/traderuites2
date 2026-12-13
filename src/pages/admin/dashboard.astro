@@ -21,8 +21,10 @@ const pcol = (n: string) => PCOL[[...n].reduce((a, c) => a + c.charCodeAt(0), 0)
 const added = (await getCollection('pages')).map(e => ({ id: e.id, title: e.data.title as string, file: (e as any).filePath ?? `src/content/pages/${e.id}.md` }));
 const edit = (c: string, e: string) => `/admin/#/collections/${c}/entries/${e}`;
 
+const fp = (e: any, dir: string) => e.filePath ?? `src/content/${dir}/${e.id}.md`;
 const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const drafts = lessons.filter(l => l.data.draft).length + posts.filter(p => p.data.draft).length + (await getCollection('pages')).filter(e => e.data.draft).length;
 const words = (s = '') => s.split(/\s+/).filter(Boolean).length;
 const lessonWords = lessons.reduce((n, l) => n + words(l.body), 0);
 const levels = ['Beginner', 'Intermediate', 'Advanced'].map(lv => ({ lv, n: lessons.filter(l => l.data.level === lv).length }));
@@ -37,7 +39,7 @@ const setup = [
 const done = setup.filter(s => s.ok).length, pct = Math.round((done / setup.length) * 100);
 const kpis = [
   ['Pages', pageFiles.length, 'description', '#a78bfa'], ['Lessons', lessons.length, 'school', '#3ddc97'], ['Blog posts', posts.length, 'edit_note', '#ff7a59'],
-  ['FAQ answers', faqN, 'help', '#f0438a'], ['Glossary terms', glossN, 'menu_book', '#38bdf8'], ['Lesson words', lessonWords.toLocaleString('en'), 'notes', '#facc15'],
+  ['FAQ answers', faqN, 'help', '#f0438a'], ['Glossary terms', glossN, 'menu_book', '#38bdf8'], ['Lesson words', lessonWords.toLocaleString('en'), 'notes', '#facc15'], ['Drafts', drafts, 'draft', '#94a3b8'],
 ];
 const C: any = (settings as any).championship ?? {};
 const tiers = (C.tiers ?? []).map((t: any) => { const each = parseFloat(String(t.prize).replace(/[^0-9.]/g, '')) || 0; return { ...t, total: each * (t.n || 1) }; });
@@ -46,6 +48,37 @@ const mixCols = ['#a78bfa', '#3ddc97', '#ff7a59', '#f0438a', '#38bdf8'];
 const mix = [['Pages', pageFiles.length], ['Lessons', lessons.length], ['Blog posts', posts.length], ['FAQ', faqN], ['Glossary', glossN]].map(([l, n], i) => ({ l: l as string, n: n as number, c: mixCols[i] }));
 const mixTotal = mix.reduce((a, m) => a + m.n, 0);
 let acc = 0; const donut = mix.map(m => { const a = acc; acc += (m.n / mixTotal) * 100; return `${m.c} ${a}% ${acc}%`; }).join(',');
+// Content health (build time): missing or overlong search text, and internal links that go nowhere.
+const health: { what: string; issue: string; href: string }[] = [];
+const seo = (what: string, href: string, title = '', desc = '') => {
+  if (!desc.trim()) health.push({ what, issue: 'No search description', href });
+  else if (desc.length > 160) health.push({ what, issue: `Description is ${desc.length} characters (Google shows about 160)`, href });
+  if (title.length > 60) health.push({ what, issue: `Title is ${title.length} characters (Google shows about 60)`, href });
+};
+const pageData: Record<string, any> = {};
+for (const p of pageFiles) { try { pageData[p.name] = p.name === 'legal' ? {} : JSON.parse(fs.readFileSync(`src/data/pages/${p.name}.json`, 'utf8')); } catch { pageData[p.name] = {}; } }
+pageFiles.filter(p => p.name !== 'legal' && p.name !== '404').forEach(p => seo(p.label, edit('pages', p.name), pageData[p.name].title, pageData[p.name].description));
+(await getCollection('pages')).forEach(e => seo(e.data.title, edit('custom_pages', e.id), e.data.title, e.data.description));
+posts.forEach(p => { if (!p.data.summary?.trim()) health.push({ what: p.data.title, issue: 'Blog post has no summary', href: edit('blog', p.id) }); });
+lessons.forEach(l => { if (!l.data.summary?.trim()) health.push({ what: l.data.title, issue: 'Lesson has no summary', href: edit('lessons', l.id) }); });
+const routes = new Set(['/', '/learn/', '/blog/', ...pageFiles.map(p => view(p.name)), ...added.map(a => `/${a.id}/`), ...lessons.filter(l => !l.data.draft).map(l => `/learn/${l.id}/`), ...posts.filter(p => !p.data.draft).map(p => `/blog/${p.id}/`)]);
+const offRoutes = new Set(pageFiles.filter(p => isOff(p.name)).map(p => view(p.name)));
+const scan = (file: string, what: string, href: string) => {
+  let t = ''; try { t = fs.readFileSync(file, 'utf8'); } catch { return; }
+  const seen = new Set<string>();
+  for (const m of t.matchAll(/(?:href=\\?"|\]\(|"(?=\/))(\/[^"\s)#?\\]*)/g)) {
+    const raw = m[1]; if (/^\/(admin|images|uploads|i18n|_|assets)\b/.test(raw) || /\.[a-z0-9]{2,5}$/i.test(raw) || raw.startsWith('//')) continue;
+    const u = raw.endsWith('/') ? raw : raw + '/'; if (seen.has(u)) continue; seen.add(u);
+    if (offRoutes.has(u)) health.push({ what, issue: `Links to ${raw}, which is switched off`, href });
+    else if (!routes.has(u)) health.push({ what, issue: `Broken link to ${raw}`, href });
+  }
+};
+pageFiles.forEach(p => scan(`src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`, p.label, edit('pages', p.name)));
+added.forEach(a => scan(a.file, a.title, edit('custom_pages', a.id)));
+posts.forEach(p => scan(fp(p, 'blog'), p.data.title, edit('blog', p.id)));
+lessons.forEach(l => scan(fp(l, 'lessons'), l.data.title, edit('lessons', l.id)));
+scan('src/data/settings.json', 'Site settings', '/admin/#/collections/settings/entries/settings');
+scan('src/data/faq.json', 'FAQ', '/admin/#/collections/lists/entries/faq');
 const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
 ---
 <!doctype html>
@@ -129,6 +162,7 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
         </div>
         <ul class="list">
           {lessons.map(l => <li><span class="num">{l.data.order}</span><a href={edit('lessons', l.id)}>{l.data.title}</a>
+            {l.data.draft && <span class="dr">Draft</span>}<button type="button" class="mini pub" data-act="draft" data-file={fp(l, 'lessons')} data-off={l.data.draft ? '1' : ''} data-label={l.data.title} title={l.data.draft ? 'Publish this lesson' : 'Hide this lesson as a draft'}>{l.data.draft ? 'Publish' : 'Unpublish'}</button>
             <span class="tags">{l.data.video ? <i title="Has video">smart_display</i> : <i class="off" title="No video">videocam_off</i>}{l.data.quiz.length ? <i title={`${l.data.quiz.length} quiz questions`}>quiz</i> : <i class="off" title="No quiz">help_center</i>}</span></li>)}
         </ul>
       </div>
@@ -160,20 +194,28 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
           <button type="button" data-f="off"><em class="b-off"></em>Switched off <b id="n-off"></b></button>
           <button type="button" data-f="own"><em class="b-own"></em>Your pages <b id="n-own"></b></button>
         </div>
-        <label class="search"><i>search</i><input id="filter" type="search" placeholder="Filter pages…" aria-label="Filter pages"></label>
+        <div class="row"><select id="psort" aria-label="Sort pages"><option value="i">Site order</option><option value="az">A to Z</option><option value="st">By status</option></select>
+        <label class="search"><i>search</i><input id="filter" type="search" placeholder="Filter pages… ( / )" aria-label="Filter pages"></label></div>
       </div>
       <p class="muted pnote" id="pgnote"><i>info</i><span>Delete takes a page off the live site; Restore brings it back with its text. Changes go live in about two minutes. You must be signed in to the admin panel.</span></p>
+      <div class="bulk" id="bulk" hidden><b id="bulk-n">0 selected</b><button type="button" class="mini del" data-bulk="off"><i>delete</i>Delete selected</button><button type="button" class="mini acc" data-bulk="on"><i>restore</i>Restore selected</button><button type="button" class="mini" data-bulk="clear">Clear</button></div>
       <div class="pages" id="pages">
-        {pageFiles.map(p => { const off = isOff(p.name); const file = `src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`; return <div class={`pg${off ? ' off' : ''}`} data-k={`${p.label} ${p.name}`.toLowerCase()} style={`--c:${pcol(p.name)}`}><div class="pg-top"><i class="pg-ic">{ICON[p.name] ?? 'article'}</i><span class={`badge${fixed.has(p.name) ? ' fixed' : ''}`}></span></div><div class="pg-txt"><b>{p.label}</b><small>{off ? 'Deleted' : view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('pages', p.name)}><i>edit</i>Edit</a>{!fixed.has(p.name) && <button type="button" class="mini del" data-act="toggle" data-file={file} data-off={off ? '1' : ''} data-label={p.label}>{off ? 'Restore' : 'Delete'}</button>}</div></div>; })}
-        {added.map(p => <div class="pg own" data-k={`${p.title} ${p.id}`.toLowerCase()} style={`--c:${pcol(p.id)}`}><div class="pg-top"><i class="pg-ic">draft</i><span class="badge"></span></div><div class="pg-txt"><b>{p.title}</b><small>/{p.id}/ · your page</small></div><div class="row"><a class="mini" href={`/${p.id}/`} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('custom_pages', p.id)}><i>edit</i>Edit</a><button type="button" class="mini del" data-act="remove" data-file={p.file} data-label={p.title}>Delete</button></div></div>)}
+        {pageFiles.map(p => { const off = isOff(p.name); const file = `src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`; return <div class={`pg${off ? ' off' : ''}`} data-k={`${p.label} ${p.name}`.toLowerCase()} style={`--c:${pcol(p.name)}`}><div class="pg-top"><i class="pg-ic">{ICON[p.name] ?? 'article'}</i><span class={`badge${fixed.has(p.name) ? ' fixed' : ''}`}></span>{!fixed.has(p.name) && <input type="checkbox" class="sel" aria-label={`Select ${p.label}`}>}</div><div class="pg-txt"><b>{p.label}</b><small>{off ? 'Deleted' : view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('pages', p.name)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={view(p.name)} title="Copy link"><i>link</i></button>{!fixed.has(p.name) && <button type="button" class="mini del" data-act="toggle" data-file={file} data-off={off ? '1' : ''} data-label={p.label}>{off ? 'Restore' : 'Delete'}</button>}</div></div>; })}
+        {added.map(p => <div class="pg own" data-k={`${p.title} ${p.id}`.toLowerCase()} style={`--c:${pcol(p.id)}`}><div class="pg-top"><i class="pg-ic">draft</i><span class="badge"></span><input type="checkbox" class="sel" aria-label={`Select ${p.title}`}></div><div class="pg-txt"><b>{p.title}</b><small>/{p.id}/ · your page</small></div><div class="row"><a class="mini" href={`/${p.id}/`} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('custom_pages', p.id)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={`/${p.id}/`} title="Copy link"><i>link</i></button><button type="button" class="mini del" data-act="remove" data-file={p.file} data-label={p.title}>Delete</button></div></div>)}
       </div>
       <p class="empty" id="pempty" hidden>No pages match.</p>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2><i>health_and_safety</i>Content health</h2><span class={`pill${health.length ? ' warn' : ''}`}>{health.length ? `${health.length} to fix` : 'All good'}</span></div>
+      {health.length ? <ul class="checks health">{health.slice(0, 40).map(x => <li><i>error</i><span><b>{x.what}</b> · {x.issue}</span><a href={x.href}>Fix</a></li>)}</ul> : <p class="muted">Every page has a search description, and every link inside the site goes to a live page.</p>}
+      {health.length > 40 && <p class="muted">Showing the first 40.</p>}
     </section>
 
     <section class="grid2">
       <div class="panel">
         <div class="ph"><h2><i>edit_note</i>Blog posts</h2><a class="mini" href="/admin/#/collections/blog/new">New post</a></div>
-        <ul class="list">{posts.length ? posts.map(p => <li><a href={edit('blog', p.id)}>{p.data.title}</a><small class="date">{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></li>) : <li class="muted">No posts yet.</li>}</ul>
+        <ul class="list">{posts.length ? posts.map(p => <li><a href={edit('blog', p.id)}>{p.data.title}</a>{p.data.draft && <span class="dr">Draft</span>}<button type="button" class="mini pub" data-act="draft" data-file={fp(p, 'blog')} data-off={p.data.draft ? '1' : ''} data-label={p.data.title}>{p.data.draft ? 'Publish' : 'Unpublish'}</button><small class="date">{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></li>) : <li class="muted">No posts yet.</li>}</ul>
       </div>
       <div class="panel">
         <div class="ph"><h2><i>bolt</i>Shortcuts</h2></div>
@@ -280,12 +322,16 @@ document.addEventListener('click', (e) => { const l = e.target.closest('a[href^=
 const tok = () => { for (const k of ['sveltia-cms.user', 'decap-cms-user']) { try { const u = JSON.parse(localStorage.getItem(k) || 'null'); if (u && u.token) return u.token; } catch (e) {} } return ''; };
 const b64d = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
 const b64e = (t) => { let s = ''; new TextEncoder().encode(t).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
-document.getElementById('pages').addEventListener('click', async (ev) => {
-  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
-  const t = tok(), note = document.querySelector('#pgnote span');
-  if (!t) { note.innerHTML = 'Please <a href="/admin/">sign in to the admin panel</a> first, then come back here.'; return; }
-  const { act, file, label } = btn.dataset, restoring = !!btn.dataset.off;
-  if (!confirm(act === 'remove' ? `Delete "${label}" for good?` : restoring ? `Restore "${label}" on the site?` : `Delete "${label}" from the site? You can restore it here later.`)) return;
+// Sets or clears a true/false flag (hidden, draft) in a JSON file or in Markdown front matter.
+const setFlag = (text, file, key, on) => {
+  if (file.endsWith('.json')) { const d = JSON.parse(text); if (on) d[key] = true; else delete d[key]; return JSON.stringify(d, null, 2) + '\n'; }
+  return text.replace(/^---\n([\s\S]*?)\n---/, (_, fm) => { const lines = fm.split('\n').filter(l => !new RegExp('^' + key + ':').test(l)); if (on) lines.unshift(key + ': true'); return '---\n' + lines.join('\n') + '\n---'; });
+};
+const note = () => document.querySelector('#pgnote span');
+// One action on one button: delete for good (remove), switch a page off or on (toggle), draft or publish (draft).
+async function run(btn) {
+  const t = tok(); if (!t) throw new Error('not signed in');
+  const { act, file, label } = btn.dataset, undo = !!btn.dataset.off;
   const api = `https://api.github.com/repos/${REPO}/contents/${file}`, h = { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json' };
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
@@ -293,20 +339,51 @@ document.getElementById('pages').addEventListener('click', async (ev) => {
     let body;
     if (act === 'remove') body = { message: `Admin: delete page "${label}"`, sha: cur.sha, branch: 'main' };
     else {
-      let text = b64d(cur.content);
-      if (file.endsWith('.md')) { text = text.replace(/^hidden:.*\n/m, ''); if (!restoring) text = text.replace(/^---\n/, '---\nhidden: true\n'); }
-      else { const d = JSON.parse(text); if (restoring) delete d.hidden; else d.hidden = true; text = JSON.stringify(d, null, 2) + '\n'; }
-      body = { message: `Admin: ${restoring ? 'restore' : 'delete'} page "${label}"`, content: b64e(text), sha: cur.sha, branch: 'main' };
+      const key = act === 'draft' ? 'draft' : 'hidden', verb = act === 'draft' ? (undo ? 'publish' : 'unpublish') : (undo ? 'restore' : 'delete page');
+      body = { message: `Admin: ${verb} "${label}"`, content: b64e(setFlag(b64d(cur.content), file, key, !undo)), sha: cur.sha, branch: 'main' };
     }
     const r = await fetch(api, { method: act === 'remove' ? 'DELETE' : 'PUT', headers: h, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status);
     const card = btn.closest('.pg');
     if (act === 'remove') card.remove();
-    else { btn.dataset.off = restoring ? '' : '1'; btn.textContent = restoring ? 'Delete' : 'Restore'; card.classList.toggle('off', !restoring); card.querySelector('small').textContent = restoring ? 'Restored, live in ~2 min' : 'Deleted, live in ~2 min'; }
-    note.textContent = `Saved. The live site updates in about two minutes.`; pfilter();
-  } catch (e) { btn.textContent = 'Try again'; note.innerHTML = `Could not save (${e.message}). Make sure you are <a href="/admin/">signed in to the admin panel</a>.`; }
-  btn.disabled = false;
+    else if (act === 'draft') { btn.dataset.off = undo ? '' : '1'; btn.textContent = (undo ? 'Published' : 'Unpublished') + ' ✓'; }
+    else { btn.dataset.off = undo ? '' : '1'; btn.textContent = undo ? 'Delete' : 'Restore'; card.classList.toggle('off', !undo); card.querySelector('small').textContent = undo ? 'Restored, live in ~2 min' : 'Deleted, live in ~2 min'; }
+  } catch (e) { btn.textContent = 'Try again'; throw e; } finally { btn.disabled = false; }
+}
+const fail = (e) => { note().innerHTML = e.message === 'not signed in' ? 'Please <a href="/admin/">sign in to the admin panel</a> first, then come back here.' : `Could not save (${e.message}). Make sure you are <a href="/admin/">signed in to the admin panel</a>.`; };
+document.addEventListener('click', async (ev) => {
+  const cp = ev.target.closest('button[data-copy]');
+  if (cp) { const u = location.origin + cp.dataset.copy; try { await navigator.clipboard.writeText(u); cp.innerHTML = '<i>check</i>'; setTimeout(() => cp.innerHTML = '<i>link</i>', 1500); } catch (e) { prompt('Copy this link', u); } return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  if (!tok()) return fail(new Error('not signed in'));
+  const { act, label } = btn.dataset, undo = !!btn.dataset.off;
+  const q = act === 'remove' ? `Delete "${label}" for good?` : act === 'draft' ? (undo ? `Publish "${label}" on the site?` : `Unpublish "${label}"? It stays in the editor as a draft.`) : undo ? `Restore "${label}" on the site?` : `Delete "${label}" from the site? You can restore it here later.`;
+  if (!confirm(q)) return;
+  try { await run(btn); note().textContent = 'Saved. The live site updates in about two minutes.'; pfilter(); } catch (e) { fail(e); }
 });
+// Bulk select: delete or restore several pages at once (one commit each, one after another).
+const sels = () => [...document.querySelectorAll('.pg .sel:checked')];
+const bulkUi = () => { const n = sels().length; $('bulk').hidden = !n; $('bulk-n').textContent = `${n} selected`; };
+$('pages').addEventListener('change', (e) => { if (e.target.classList.contains('sel')) { e.target.closest('.pg').classList.toggle('picked', e.target.checked); bulkUi(); } });
+$('bulk').onclick = async (e) => {
+  const b = e.target.closest('button[data-bulk]'); if (!b) return;
+  if (b.dataset.bulk === 'clear') { sels().forEach(c => { c.checked = false; c.closest('.pg').classList.remove('picked'); }); return bulkUi(); }
+  if (!tok()) return fail(new Error('not signed in'));
+  const restore = b.dataset.bulk === 'on';
+  const btns = sels().map(c => c.closest('.pg').querySelector('button[data-act]')).filter(x => x && (restore ? x.dataset.off : !x.dataset.off));
+  if (!btns.length) return note().textContent = restore ? 'None of the selected pages are switched off.' : 'All selected pages are already switched off.';
+  const own = btns.filter(x => x.dataset.act === 'remove').length;
+  if (!confirm(`${restore ? 'Restore' : 'Delete'} ${btns.length} page${btns.length > 1 ? 's' : ''}?${own ? ` ${own} of your own page${own > 1 ? 's' : ''} will be deleted for good.` : ''}`)) return;
+  let ok = 0; for (const x of btns) { note().textContent = `Saving ${ok + 1} of ${btns.length}…`; try { await run(x); ok++; } catch (err) { fail(err); break; } }
+  if (ok === btns.length) note().textContent = `Saved ${ok} page${ok > 1 ? 's' : ''}. The live site updates in about two minutes.`;
+  sels().forEach(c => { c.checked = false; c.closest('.pg')?.classList.remove('picked'); }); bulkUi(); pfilter();
+};
+// Sort pages: site order, A to Z, or status (live, yours, switched off).
+document.querySelectorAll('.pg').forEach((p, i) => p.dataset.i = i);
+$('psort').onchange = () => { const v = $('psort').value, rank = { live: 0, own: 1, off: 2 };
+  [...document.querySelectorAll('.pg')].sort((a, b) => v === 'az' ? a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent) : v === 'st' ? (rank[pstate(a)] - rank[pstate(b)]) || (a.dataset.i - b.dataset.i) : a.dataset.i - b.dataset.i).forEach(p => $('pages').appendChild(p)); };
+// Keyboard: "/" jumps to the page filter, Escape clears it.
+document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('filter').focus(); } else if (e.key === 'Escape' && document.activeElement === $('filter')) { $('filter').value = ''; pfilter(); } });
 </script>
 
 <style is:global>
@@ -400,6 +477,13 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.14),tr
 .pg.own .badge{color:#38bdf8;background:rgba(56,189,248,.13)}.pg.own .badge::after{content:"Your page"}
 .pg.off{opacity:.72}.pg.off .pg-ic{filter:grayscale(1)}
 .mini.del{margin-left:auto}
+.sel{margin-left:auto;width:18px;height:18px;accent-color:var(--acc);cursor:pointer}.pg-top .badge+.sel{margin-left:8px}.pg-top{gap:8px}.pg-top .badge{margin-left:auto}.pg.picked{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent)}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}.bulk b{margin-right:auto;font-size:14px}.bulk .mini.del{margin-left:0}
+#psort{min-height:40px;padding:8px 12px;font:600 14px var(--body);border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.dr{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;color:#facc15;background:rgba(250,204,21,.13)}
+.mini.pub{padding:3px 9px;font-size:12px}.list .mini.pub{flex:none}
+.pill.warn{color:#facc15;background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.35)}.health li i{color:#facc15!important}.health b{font-weight:700}
+
 .empty{text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:14px;margin:0}
 .list small.date{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
 .shortcuts a{transition:border-color .2s,transform .2s}.shortcuts a:hover{border-color:var(--c,var(--acc));transform:translateY(-2px)}
