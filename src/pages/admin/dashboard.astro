@@ -99,6 +99,7 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
     <nav>
       <a class="on" href="/admin/dashboard/"><i>space_dashboard</i>Dashboard</a>
       <a href="/admin/#/collections/pages"><i>description</i>Pages</a>
+      <a href="#secs"><i>view_agenda</i>Page sections</a>
       <a href="/admin/#/collections/lessons"><i>school</i>Lessons</a>
       <a href="/admin/#/collections/blog"><i>edit_note</i>Blog</a>
       <a href="/admin/#/collections/lists"><i>list</i>FAQ & glossary</a>
@@ -115,6 +116,7 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
         <button class="btn btn-line" id="theme" type="button"><i>contrast</i>Theme</button>
         <a class="btn btn-line" href="/admin/#/collections/blog/new"><i>add</i>New post</a>
         <a class="btn btn-line" href="/admin/#/collections/custom_pages/new"><i>note_add</i>New page</a>
+        <a class="btn btn-line" href="#secs"><i>view_agenda</i>Remove sections</a>
         <a class="btn btn-acc" href="/admin/#/collections/pages"><i>edit</i>Open editor</a>
       </div>
     </header>
@@ -202,13 +204,13 @@ const ct = S.classTime ?? { hour: 20, minute: 0, days: [1, 2, 3, 4, 5] };
       <p class="muted pnote" id="pgnote"><i>info</i><span>Delete takes a page off the live site; Restore brings it back with its text. Changes go live in about two minutes. You must be signed in to the admin panel.</span></p>
       <div class="bulk" id="bulk" hidden><b id="bulk-n">0 selected</b><button type="button" class="mini del" data-bulk="off"><i>delete</i>Delete selected</button><button type="button" class="mini acc" data-bulk="on"><i>restore</i>Restore selected</button><button type="button" class="mini" data-bulk="clear">Clear</button></div>
       <div class="pages" id="pages">
-        {pageFiles.map(p => { const off = isOff(p.name); const file = `src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`; return <div class={`pg${off ? ' off' : ''}`} data-k={`${p.label} ${p.name}`.toLowerCase()} style={`--c:${pcol(p.name)}`}><div class="pg-top"><i class="pg-ic">{ICON[p.name] ?? 'article'}</i><span class={`badge${fixed.has(p.name) ? ' fixed' : ''}`}></span>{!fixed.has(p.name) && <input type="checkbox" class="sel" aria-label={`Select ${p.label}`}>}</div><div class="pg-txt"><b>{p.label}</b><small>{off ? 'Deleted' : view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('pages', p.name)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={view(p.name)} title="Copy link"><i>link</i></button>{!fixed.has(p.name) && <button type="button" class="mini del" data-act="toggle" data-file={file} data-off={off ? '1' : ''} data-label={p.label}>{off ? 'Restore' : 'Delete'}</button>}</div></div>; })}
+        {pageFiles.map(p => { const off = isOff(p.name); const file = `src/data/pages/${p.name}.${p.name === 'legal' ? 'md' : 'json'}`; return <div class={`pg${off ? ' off' : ''}`} data-k={`${p.label} ${p.name}`.toLowerCase()} style={`--c:${pcol(p.name)}`}><div class="pg-top"><i class="pg-ic">{ICON[p.name] ?? 'article'}</i><span class={`badge${fixed.has(p.name) ? ' fixed' : ''}`}></span>{!fixed.has(p.name) && <input type="checkbox" class="sel" aria-label={`Select ${p.label}`}>}</div><div class="pg-txt"><b>{p.label}</b><small>{off ? 'Deleted' : view(p.name)}</small></div><div class="row"><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('pages', p.name)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={view(p.name)} title="Copy link"><i>link</i></button>{SECTIONS[p.name] && <a class="mini" href="#secs" title="Remove or restore sections of this page"><i>view_agenda</i>Sections</a>}{!fixed.has(p.name) && <button type="button" class="mini del" data-act="toggle" data-file={file} data-off={off ? '1' : ''} data-label={p.label}>{off ? 'Restore' : 'Delete'}</button>}</div></div>; })}
         {added.map(p => <div class="pg own" data-k={`${p.title} ${p.id}`.toLowerCase()} style={`--c:${pcol(p.id)}`}><div class="pg-top"><i class="pg-ic">draft</i><span class="badge"></span><input type="checkbox" class="sel" aria-label={`Select ${p.title}`}></div><div class="pg-txt"><b>{p.title}</b><small>/{p.id}/ · your page</small></div><div class="row"><a class="mini" href={`/${p.id}/`} target="_blank" rel="noopener"><i>visibility</i>View</a><a class="mini acc" href={edit('custom_pages', p.id)}><i>edit</i>Edit</a><button type="button" class="mini" data-copy={`/${p.id}/`} title="Copy link"><i>link</i></button><button type="button" class="mini del" data-act="remove" data-file={p.file} data-label={p.title}>Delete</button></div></div>)}
       </div>
       <p class="empty" id="pempty" hidden>No pages match.</p>
     </section>
 
-    <section class="panel" id="secs">
+    <section class="panel" id="secs" style="scroll-margin-top:20px">
       <div class="ph"><h2><i>view_agenda</i>Page sections</h2><span class="pill">{secPages.reduce((n, p) => n + p.list.filter(x => x.off).length, 0)} removed</span></div>
       <p class="muted pnote"><i>info</i><span>Remove takes a section off its page; Restore brings it back with its text. Changes go live in about two minutes. You can also tick sections under Remove sections in each page's editor.</span></p>
       <div class="secs">{secPages.map(p => <div class="sp"><div class="sp-h"><b>{p.label}</b><a class="mini" href={view(p.name)} target="_blank" rel="noopener"><i>visibility</i>View</a></div>
