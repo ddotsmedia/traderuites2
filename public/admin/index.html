@@ -9,12 +9,23 @@
   <!-- Open the dashboard first: /admin with no editor route goes to /admin/dashboard/ once per visit. -->
   <script>try{if(!location.hash&&!sessionStorage.getItem('tr-dash-seen')){sessionStorage.setItem('tr-dash-seen','1');location.replace('/admin/dashboard/')}}catch(e){}</script>
   <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url">
+  <style>
+    #tr-dash{position:fixed;inset:auto 18px 18px auto;margin:0;border:0;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:11px 18px 11px 15px;border-radius:999px;background:linear-gradient(90deg,#a78bfa,#f0438a);color:#0b0b14;font:800 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 28px rgba(240,67,138,.35),0 0 0 1px rgba(255,255,255,.15) inset;transition:transform .15s,box-shadow .15s}
+    #tr-dash:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(240,67,138,.45)}
+    #tr-splash{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;gap:18px;color:#f4f4fa;font:600 15px system-ui,sans-serif;background:radial-gradient(700px 400px at 100% 0%,rgba(240,67,138,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(61,220,151,.16),transparent 60%),linear-gradient(135deg,#1d1638,#0b0b14);transition:opacity .4s}
+    #tr-splash.out{opacity:0;pointer-events:none}
+    #tr-splash span{width:64px;height:64px;border-radius:20px;background:url(/favicon.svg) center/36px no-repeat,linear-gradient(135deg,#a78bfa,#f0438a);box-shadow:0 14px 40px rgba(167,139,250,.45);animation:trp 1.4s ease-in-out infinite}
+    #tr-splash small{color:#a3a3bd;font-weight:500}
+    @keyframes trp{50%{transform:scale(.92);box-shadow:0 6px 20px rgba(167,139,250,.3)}}
+  </style>
 </head>
 <body>
+  <!-- Branded loading screen, removed as soon as the editor has drawn itself. -->
+  <div id="tr-splash"><span></span>Trade Route admin<small>Loading the editor…</small></div>
   <!-- Sveltia CMS: Git-based admin. Sign in with a GitHub token that has write access to the repository. -->
   <script src="/admin/cms/sveltia-cms.js"></script>
   <!-- Dashboard button. Shown in the browser's top layer so the editor's full-screen UI can't cover it. -->
-  <a id="tr-dash" href="/admin/dashboard/" popover="manual" title="Open the dashboard" style="position:fixed;inset:auto 18px 18px auto;margin:0;border:0;z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#a78bfa;color:#0b0b14;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&#9638; Dashboard</a>
+  <a id="tr-dash" href="/admin/dashboard/" popover="manual" title="Open the dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Dashboard</a>
   <script>
     (function () {
       const a = document.getElementById('tr-dash');
@@ -28,6 +39,11 @@
         if (a.showPopover && !a.matches(':popover-open')) { try { a.showPopover(); } catch (e) {} }
       };
       keep(); setInterval(keep, 700);
+      const sp = document.getElementById('tr-splash');
+      const hide = () => { if (!sp.isConnected || sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 450); };
+      const ready = () => [...document.body.children].some(el => !['SCRIPT', 'STYLE'].includes(el.tagName) && el !== sp && el !== a);
+      const wait = setInterval(() => { if (ready()) { clearInterval(wait); setTimeout(hide, 250); } }, 150);
+      setTimeout(hide, 8000);
       new MutationObserver(keep).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
       // Came here from the dashboard? Closing the editor (after saving or deleting) goes straight back to it.
       const inEditor = (h) => /\/entries\/|\/new(\?|$)/.test(h);
