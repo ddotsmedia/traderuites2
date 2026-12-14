@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { md } from '../data/text';
 import Lang from '../components/Lang.astro';
 import Ticker from '../components/Ticker.astro';
+import Social from '../components/Social.astro';
 interface Props { title: string; description: string; image?: string; jsonld?: object }
 const { title, description, image = '/og-image.png', jsonld } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -14,13 +15,13 @@ const org = { '@context': 'https://schema.org', '@type': 'EducationalOrganizatio
   sameAs: [SITE.youtube, SITE.instagram, SITE.telegram, SITE.whatsappChannel], ...(SITE.url ? { url: SITE.url + '/' } : {}) };
 const year = new Date().getFullYear();
 const added = (await getCollection('pages', ({ data }) => !data.draft && data.menu)).sort((a, b) => a.data.menuOrder - b.data.menuOrder);
-const nav = [...NAV.filter(([h]) => !isHidden(h)), ...added.map((e) => ['/' + e.id, e.data.menuLabel || e.data.title] as [string, string])];
+const nav = [['/', 'Home'] as [string, string], ...NAV.filter(([h]) => !isHidden(h)), ...added.map((e) => ['/' + e.id, e.data.menuLabel || e.data.title] as [string, string])];
 const off = isHidden(path);
 const cols: [string, [string, string][]][] = [
-  ['Education', [['/learn', 'Courses'], ['/glossary', 'Glossary'], ['/tools/position-size', 'Risk calculator'], ['/tools/calendar', 'Economic calendar'], ['/tools/journal', 'Trading journal'], ['/learn/certificate', 'Certificate'], ['/live', 'Live classes'], ['/markets', 'Markets'], ['/videos', 'Videos']]],
-  ['Championship', [['/championship', 'Rules and prizes'], ['/championship/join', 'Enter'], ['/results', 'Results'], ['/winners', 'Hall of fame']]],
-  ['Quick links', [['/about', 'About'], ['/community', 'Community'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/contact', 'Contact']]],
-  ['Legal', [['/legal#privacy-policy', 'Privacy policy'], ['/legal#terms-of-use', 'Terms of use'], ['/legal#disclaimer', 'Disclaimer'], ['/legal#risk-disclosure', 'Risk disclosure']]],
+  ['Academy', [['/about', 'About Us'], ['/academy', 'Academy'], ['/faq', 'FAQ'], ['/community', 'Community'], ['/blog', 'Blog'], ['/contact', 'Contact']]],
+  ['Learning Hub', [['/learn', 'All 17 courses'], ['/tools/position-size', 'Trading tools'], ['/tools/calendar', 'Economic calendar'], ['/tools/journal', 'Trading journal'], ['/glossary', 'Glossary'], ['/learn/certificate', 'Certificate']]],
+  ['Free Mentorship', [['/join', 'Register'], ['/live', 'Live sessions'], ['/markets', 'Market Insights'], ['/videos', 'Videos'], ['/championship', 'Challenges & Rewards'], ['/results', 'Results'], ['/winners', 'Hall of fame']]],
+  ['Legal', [['/legal#privacy-policy', 'Privacy Policy'], ['/legal#terms-of-use', 'Terms and Conditions'], ['/legal#disclaimer', 'Disclaimer'], ['/legal#risk-disclosure', 'Risk Disclaimer']]],
 ];
 ---
 <!doctype html>
@@ -31,7 +32,7 @@ const cols: [string, [string, string][]][] = [
 <title>{full}</title>
 <meta name="description" content={description}>
 {off && <><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"></>}
-<meta name="theme-color" content="#0b0b14">
+<meta name="theme-color" content="#081633">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {SITE.url && <link rel="canonical" href={abs(path === '/' ? '/' : path)}>}
 <meta property="og:type" content="website"><meta property="og:site_name" content={SITE.name}>
@@ -42,13 +43,13 @@ const cols: [string, [string, string][]][] = [
 <script type="application/ld+json" set:html={JSON.stringify(jsonld ?? org)} />
 <script is:inline>try{var t=localStorage.getItem('trl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-.strip{background:linear-gradient(90deg,#ff7a59,#f0438a 34%,#a855f7 68%,#6366f1);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.strip .wrap{display:flex;gap:14px;align-items:center;justify-content:center;min-height:40px;flex-wrap:wrap;text-align:center}
+.strip{background:#06102a;border-bottom:1px solid var(--line);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.strip .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:40px;flex-wrap:wrap;text-align:center}
 .strip a{background:#fff;color:#1b1340;text-decoration:none;padding:5px 12px;border-radius:999px;white-space:nowrap}
 .nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:70px}
-.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:700 19px var(--display);white-space:nowrap}.brand img{width:32px;height:32px}
-.links{display:flex;gap:20px;margin-inline-start:auto}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}.links a:hover,.links a[aria-current]{color:var(--fg)}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:800 17px var(--display);white-space:nowrap;text-transform:uppercase;letter-spacing:.02em;line-height:1}.brand span{display:grid}.brand small{font-size:10px;letter-spacing:.3em;font-weight:600;color:var(--muted)}.brand img{width:32px;height:32px}
+.links{display:flex;gap:16px;margin-inline-start:auto;align-items:center}.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}.links a.hl{background:var(--cta);color:#fff;padding:3px 8px;border-radius:6px}.links a:hover,.links a[aria-current]{color:var(--fg)}
 .tools{display:flex;gap:10px;align-items:center}
 .icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;color:var(--fg)}
 .icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -66,11 +67,11 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-block:48px 32px;
 <body>
 <div class="strip"><div class="wrap"><span set:html={md(STRIP.text)} /><a href={STRIP.link}>{STRIP.linkText}</a></div></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a>
-  <nav class="links" id="links" aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav>
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}<small>Academy</small></span></a>
+  <nav class="links" id="links" aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={(h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined} class={h === '/join' ? 'hl' : undefined}>{t}</a>)}</nav>
   <div class="tools"><Lang />
     <button class="icon" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
-    <a class="btn btn-acc" href="/join">Join free</a>
+    <a class="btn btn-cta" href="/join">Free Mentorship →</a>
     <button class="icon" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </div></header>
@@ -78,12 +79,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-block:48px 32px;
 <main>{off ? <section><div class="wrap"><p>This page is no longer available. <a href="/">Go to the home page</a>.</p></div></section> : <slot />}</main>
 <footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a><p class="muted" style="margin-top:10px">{SITE.tagline}. {FOOTER.about}</p></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>{SITE.short}</span></a><p class="muted" style="margin-top:10px">{SITE.tagline}.</p><p style="margin-top:10px;font-weight:800">{FOOTER.about}</p></div>
     {cols.map(([h, links]) => <div><h4>{h}</h4><ul>{links.filter(([u]) => !isHidden(u)).map(([u, t]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}
   </div>
-  <p class="risk">{FOOTER.risk}</p>
-  <p class="risk">© {year} {SITE.name}. All rights reserved.</p>
+  <p class="risk" set:html={md(FOOTER.risk.replace(/^Risk Disclaimer\.\s*/, '**Risk Disclaimer.** '))} />
+  <p class="risk">© {year} {SITE.name}. Education only, not investment advice.</p>
 </div></footer>
+<Social />
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(new URL('sw.js', (document.querySelector('link[rel=icon]') as HTMLLinkElement).href)).catch(() => {});
 const m = document.getElementById('menu'), l = document.getElementById('links');

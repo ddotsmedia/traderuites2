@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Curriculum from '../components/Curriculum.astro';
+import Offers from '../components/Offers.astro';
+import SessionClock from '../components/SessionClock.astro';
+import { SITE } from '../site';
+---
+<Base title="Academy" description={`${SITE.name}: ${SITE.tagline}. Four levels, seventeen courses, live sessions and Free Mentorship, Monday to Friday at 8:00 PM IST.`}>
+<Hero kick={SITE.name} title="Your route to <em>deep knowledge</em>." lead="Structured education, market analysis, practical learning and disciplined trading principles. Everything free for trading." >
+  <div class="row"><a class="btn btn-cta" href="/join">Free Mentorship →</a><a class="btn btn-line" href="/learn">Explore Learning Hub</a></div>
+</Hero>
+<section><div class="wrap"><Offers /></div></section>
+<section><div class="wrap"><Curriculum /></div></section>
+<section><div class="wrap g2"><div class="head" style="margin:0"><span class="kick">Market sessions</span><h2>When the markets <em>move</em>.</h2><p class="lead">Live session status in IST, plus the Free Mentorship class every weekday.</p></div><SessionClock /></div></section>
+</Base>

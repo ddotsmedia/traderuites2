@@ -1,45 +1,45 @@
 {
-  "title": "Trade Route Malayalam",
-  "description": "Learn gold, forex and crypto trading in Malayalam, free. Live classes Monday to Friday at 8 PM IST, an 11-lesson course and a monthly trading championship.",
-  "kick": "Free Malayalam trading education",
-  "heading": "Understand the Market. <em>Master Your Knowledge.</em>",
-  "lead": "Learn gold, forex and crypto trading through a structured course, practical market analysis and mentor-led live classes. Free, with no signals and no sales pitch.",
-  "primaryButton": "Join the free class",
-  "secondaryButton": "Explore our courses",
+  "title": "Trade Route Academy",
+  "description": "Trade Route Academy: your route to deep knowledge. Free trading education, a 17-course Learning Hub and Free Mentorship, Monday to Friday at 8:00 PM IST.",
+  "kick": "Everything free for trading",
+  "heading": "Learn trading. Build discipline. <em>Trade independently.</em>",
+  "lead": "Trade Route Academy is a financial market education community that helps learners understand the real world of trading through structured education, market analysis, practical learning and disciplined trading principles.",
+  "primaryButton": "Free Mentorship",
+  "secondaryButton": "Explore Learning Hub",
   "stats": [
     {
-      "value": "5",
-      "label": "live days a week"
+      "value": "4",
+      "label": "Levels · from market basics to your own trading system"
     },
     {
-      "value": "8 PM",
-      "label": "IST class time"
+      "value": "17",
+      "label": "Courses · in a self-paced Learning Hub"
     },
     {
-      "value": "11",
-      "label": "lessons, 3 levels"
+      "value": "Mon–Fri",
+      "label": "Live mentorship · 8:00 PM IST"
     },
     {
-      "value": "$500",
-      "label": "Monthly Giveaways"
+      "value": "2",
+      "label": "Languages · English and Malayalam"
     }
   ],
   "why": [
     {
-      "heading": "Start from zero",
-      "text": "Clear steps from the basics to advanced strategy, in Malayalam."
+      "heading": "Education first",
+      "text": "Understand the market before you trade it."
     },
     {
-      "heading": "Learn together",
-      "text": "Members discuss market structure and share chart analysis. Shared learning, not signals."
+      "heading": "Structure",
+      "text": "Read price, liquidity and key levels with a clear process."
     },
     {
-      "heading": "Live five days a week",
-      "text": "Every chart decision explained step by step on YouTube, Monday to Friday."
+      "heading": "Risk first",
+      "text": "Capital protection before profit targets."
     },
     {
-      "heading": "Psychology included",
-      "text": "Fear, greed and overtrading are part of the course, not an afterthought."
+      "heading": "Free",
+      "text": "Education is free. **Free Mentorship** requires a minimum $100 deposit."
     }
   ],
   "courseKick": "The course",
@@ -52,5 +52,28 @@
   "communityText": "Class updates, live sessions and group discussion on the platform you already use.",
   "faqKick": "Questions",
   "faqHeading": "Frequently asked questions",
-  "faqCount": 5
+  "faqCount": 5,
+  "chips": [
+    "Built for beginners",
+    "Built for structure readers",
+    "Built for disciplined traders"
+  ],
+  "aboutKick": "About the Academy",
+  "aboutHeading": "We teach <em>why</em>, not what to click.",
+  "aboutText": "We teach structure, liquidity, risk management and trading psychology, because a trader who understands <em>why</em> can adapt, while a trader who copies signals cannot.\n\n**We provide education, not trading signals, not copy-trading and never guaranteed-profit strategies.**",
+  "aboutButton": "Read our story",
+  "glanceKick": "By the numbers",
+  "glanceHeading": "The Academy at a glance",
+  "mentorKick": "Free Mentorship",
+  "mentorHeading": "Learn with us. <em>Grow with discipline.</em>",
+  "mentorText": "A free, instructor-led programme where you learn alongside a community and keep making your own decisions.",
+  "mentorItems": [
+    "Free Trading Strategies",
+    "Live Trading Sessions",
+    "Live Market Analysis",
+    "Community Trading Activities",
+    "Learning Community",
+    "Giveaways & Special Rewards (planned from 2027)"
+  ],
+  "mentorButton": "Register for Free Mentorship"
 }

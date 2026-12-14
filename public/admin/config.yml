@@ -51,11 +51,14 @@ collections:
       multiple: true
       required: false
       options:
-      - { label: 'Top banner (heading, buttons, stats)', value: hero }
-      - { label: 'Why learn with us cards', value: why }
-      - { label: 'Course levels', value: course }
+      - { label: 'Top banner (heading, buttons, learning route)', value: hero }
+      - { label: 'About the Academy', value: about }
+      - { label: 'Principle cards', value: why }
+      - { label: 'Academy at a glance (stats)', value: glance }
+      - { label: 'Four levels, seventeen courses', value: course }
+      - { label: 'What we offer', value: offer }
+      - { label: 'Free Mentorship and session times', value: mentorship }
       - { label: 'Championship banner', value: championship }
-      - { label: 'Community links', value: community }
       - { label: 'FAQ preview', value: faq }
     - name: title
       label: SEO title (browser tab)
@@ -82,8 +85,21 @@ collections:
     - name: secondaryButton
       label: Secondary button
       widget: string
+    - { name: chips, label: Small tags under the buttons, widget: list, required: false }
+    - { name: aboutKick, label: About section small label, widget: string }
+    - { name: aboutHeading, label: About section heading, widget: string }
+    - { name: aboutText, label: About section text, hint: 'Leave a blank line between paragraphs. `**bold**` and `<em>` work.', widget: text }
+    - { name: aboutButton, label: About section button, widget: string }
+    - { name: glanceKick, label: At a glance small label, widget: string }
+    - { name: glanceHeading, label: At a glance heading, widget: string }
+    - { name: mentorKick, label: Free Mentorship small label, widget: string }
+    - { name: mentorHeading, label: Free Mentorship heading, widget: string }
+    - { name: mentorText, label: Free Mentorship text, widget: text }
+    - { name: mentorItems, label: Free Mentorship list, widget: list }
+    - { name: mentorButton, label: Free Mentorship button, widget: string }
     - name: stats
       label: Stats
+      hint: 'In the label, put a short description after " · ", e.g. "Courses · in a self-paced Learning Hub".'
       widget: list
       fields:
       - name: value
@@ -147,6 +163,30 @@ collections:
       hint: How many questions to show on the home page.
       widget: number
       value_type: int
+  - name: academy
+    label: Academy (levels, courses and offers)
+    file: src/data/academy.json
+    fields:
+    - { name: levelsKick, label: Levels small label, widget: string }
+    - { name: levelsHeading, label: Levels heading, widget: string }
+    - { name: levelsText, label: Levels intro, widget: text }
+    - name: levels
+      label: Levels
+      widget: list
+      summary: '{{fields.name}}'
+      fields:
+      - { name: name, label: Level name, widget: string }
+      - { name: courses, label: Courses, widget: list }
+    - { name: offerKick, label: Offers small label, widget: string }
+    - { name: offerHeading, label: Offers heading, widget: string }
+    - name: offers
+      label: What we offer
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - { name: title, label: Title, widget: string }
+      - { name: text, label: Text, widget: text }
+      - { name: link, label: Link, widget: string }
   - name: about
     label: About
     file: src/data/pages/about.json
