@@ -35,6 +35,10 @@
       "role": "Lead mentor",
       "photo": "",
       "bio": ""
+    },
+    "supabase": {
+      "url": "",
+      "anonKey": ""
     }
   },
   "championship": {

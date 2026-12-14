@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "latest",
+    "@supabase/supabase-js": "^2.120.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {
