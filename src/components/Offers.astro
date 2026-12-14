@@ -1,0 +1,9 @@
+---
+import A from '../data/academy.json';
+import { md } from '../data/text';
+---
+<div class="head"><span class="kick">{A.offerKick}</span><h2 set:html={md(A.offerHeading)} /></div>
+<div class="grid">{A.offers.map((o, i) => (
+  <a class="card offer" href={o.link}><b class="num">0{i + 1}</b><h3>{o.title}</h3><p>{o.text}</p><span class="go">Explore →</span></a>))}
+</div>
+<style>.offer .num{font:800 30px var(--display);color:var(--acc)}.offer .go{color:var(--gold);font-weight:800}</style>

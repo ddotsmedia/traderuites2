@@ -1,0 +1,32 @@
+---
+// Forex session times in IST with a live open/closed status. Hours follow each market's local time, so UK/US daylight saving is handled by the browser.
+const S = [['Sydney', 'Australia/Sydney', 7, 16], ['Tokyo', 'Asia/Tokyo', 9, 18], ['London', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
+---
+<div class="card sc">
+  <div class="scroll"><table>
+    <thead><tr><th>Session</th><th>Hours (IST)</th><th>Status</th></tr></thead>
+    <tbody>
+      {S.map(([n, tz, o, c]) => <tr data-tz={tz} data-o={o} data-c={c}><td><b>{n}</b></td><td class="h">–</td><td><span class="st">–</span></td></tr>)}
+      <tr class="fm"><td><b>Free Mentorship</b></td><td>Mon–Fri · 8:00 PM IST</td><td><span class="st on">Mon–Fri</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">All times in IST (UTC+05:30). Session hours follow local market time (Sydney 07:00–16:00, Tokyo 09:00–18:00, London and New York 08:00–17:00), adjusted automatically for daylight saving. Exact hours vary by source and broker.</p>
+</div>
+<style>
+.sc .st{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--muted)}.sc .st.on{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up)}
+.sc .fm td:first-child b{background:var(--cta);color:#fff;padding:3px 8px;border-radius:6px}
+</style>
+<script>
+const off = (tz: string, d: Date) => { const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).reduce((a: any, x) => (a[x.type] = +x.value, a), {});
+  return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - d.getTime()) / 60000; };
+const ist = (m: number) => { const t = ((m % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const tick = () => { const now = new Date();
+  document.querySelectorAll<HTMLElement>('.sc tr[data-tz]').forEach((r) => {
+    const tz = r.dataset.tz!, o = +r.dataset.o!, c = +r.dataset.c!, k = off(tz, now);
+    r.querySelector('.h')!.textContent = `${ist(o * 60 - k + 330)}–${ist(c * 60 - k + 330)}`;
+    const local = new Date(now.getTime() + k * 60000), h = local.getUTCHours() + local.getUTCMinutes() / 60, wd = local.getUTCDay();
+    const open = wd > 0 && wd < 6 && h >= o && h < c, s = r.querySelector('.st')!;
+    s.textContent = open ? 'Open now' : 'Closed'; s.classList.toggle('on', open);
+  }); };
+tick(); setInterval(tick, 60000);
+</script>

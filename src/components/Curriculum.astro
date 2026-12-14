@@ -1,0 +1,12 @@
+---
+import A from '../data/academy.json';
+import { md } from '../data/text';
+---
+<div class="head"><span class="kick">{A.levelsKick}</span><h2 set:html={md(A.levelsHeading)} /><p class="lead">{A.levelsText}</p></div>
+<div class="grid lv">{A.levels.map((l, i) => (
+  <div class="card"><span class="pill">Level 0{i + 1}</span><h3>{l.name}</h3><p class="note">{l.courses.length} courses</p>
+    <ul class="ls">{l.courses.map((c) => <li>{c}</li>)}</ul>
+    <a class="btn btn-acc" href="/learn" style="justify-self:start;margin-top:auto">Enrol now →</a></div>))}
+</div>
+<p style="margin-top:20px"><a href="/learn" style="color:var(--acc)">Open the full Learning Hub →</a></p>
+<style>.lv .card{grid-template-rows:auto auto auto 1fr auto}.ls{margin:0;padding-left:18px;display:grid;gap:6px;align-content:start}</style>

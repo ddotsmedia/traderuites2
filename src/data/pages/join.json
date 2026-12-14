@@ -1,10 +1,10 @@
 {
-  "title": "Join the free class",
-  "description": "Register free for Trade Route Malayalam live trading classes in Malayalam, Monday to Friday at 8 PM IST.",
-  "kick": "Free class registration",
-  "heading": "Join the <em>free classes</em>.",
-  "lead": "Fill this in and send it to our team on WhatsApp. You will get the class links and group invites there.",
-  "formHeading": "Free class registration",
+  "title": "Free Mentorship",
+  "description": "Register for Trade Route Academy Free Mentorship: learn, practise and develop discipline with a free instructor-led community, Monday to Friday at 8:00 PM IST.",
+  "kick": "Trade Route Academy",
+  "heading": "<em>Free Mentorship</em>: learn, practise and develop discipline.",
+  "lead": "Free Mentorship is an instructor-led programme where you learn how experienced traders think: how they read structure and liquidity, plan risk and handle losing trades. You always make your own decisions.",
+  "formHeading": "Register, it is free",
   "formButton": "Create my WhatsApp message",
   "countries": [
     "India",
@@ -27,5 +27,5 @@
     "Our team adds you to the class group and shares the YouTube link.",
     "Join the live class at 8 PM IST, Monday to Friday."
   ],
-  "note": "**For residents of India:** forex trading with offshore brokers may be restricted under RBI and FEMA rules. Our team will confirm the options that apply to you before any broker link is shared."
+  "note": "Education on this site is free. **Free Mentorship requires a minimum $100 deposit** with a partner broker; our team explains the options on WhatsApp.\n\n**For residents of India:** forex trading with offshore brokers may be restricted under RBI and FEMA rules. Our team will confirm the options that apply to you before any broker link is shared."
 }

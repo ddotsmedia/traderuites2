@@ -1,9 +1,9 @@
 {
   "site": {
     "url": "https://traderuite.live",
-    "name": "Trade Route Malayalam",
+    "name": "Trade Route Academy",
     "short": "Trade Route",
-    "tagline": "Free trading education in Malayalam",
+    "tagline": "Your Route to Deep Knowledge",
     "whatsapp": "919809909009",
     "whatsappDisplay": "+91 98099 09009",
     "whatsapp2Display": "+91 85477 66873",
@@ -82,38 +82,38 @@
   },
   "nav": [
     {
-      "href": "/learn",
-      "label": "Courses"
+      "href": "/about",
+      "label": "About Us"
     },
     {
-      "href": "/live",
-      "label": "Live classes"
+      "href": "/academy",
+      "label": "Academy"
+    },
+    {
+      "href": "/learn",
+      "label": "Learning Hub"
+    },
+    {
+      "href": "/join",
+      "label": "Free Mentorship"
+    },
+    {
+      "href": "/markets",
+      "label": "Market Insights"
     },
     {
       "href": "/championship",
-      "label": "Championship"
-    },
-    {
-      "href": "/results",
-      "label": "Results"
-    },
-    {
-      "href": "/community",
-      "label": "Community"
-    },
-    {
-      "href": "/about",
-      "label": "About"
+      "label": "Challenges & Rewards"
     }
   ],
   "footer": {
-    "about": "Free classes, live sessions and a learning community.",
-    "risk": "Trading financial markets involves a substantial risk of loss and is not suitable for everyone. Content here is educational only and is not investment advice. Past performance does not guarantee future results."
+    "about": "Everything free for trading. Free Mentorship Monday to Friday, 8:00 PM IST.",
+    "risk": "Risk Disclaimer. Trade Route Academy provides financial market education for informational and learning purposes. The content is not personalised investment advice, trading signals or a guarantee of financial results. Trading financial instruments involves substantial risk and may result in loss of capital. Learners are responsible for their own decisions."
   },
   "strip": {
-    "text": "Trading Championship 2027 · Starts January 2027 · {winners} winners · Prize pool {pool}",
-    "link": "/championship",
-    "linkText": "See the rules →"
+    "text": "Your Route to Deep Knowledge · Free Mentorship Monday to Friday, 8:00 PM IST",
+    "link": "/join",
+    "linkText": "Register free →"
   },
   "hiddenPages": []
 }

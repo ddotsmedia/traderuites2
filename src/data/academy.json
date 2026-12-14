@@ -1,0 +1,20 @@
+{
+  "levelsKick": "The Learning Hub",
+  "levelsHeading": "Four levels. Seventeen courses. <em>One clear path.</em>",
+  "levelsText": "Self-paced and independent of mentorship. Start with Level 01 or jump to the level that fits you.",
+  "levels": [
+    { "name": "Basic Trading", "courses": ["Introduction to Financial Markets", "Forex Trading Fundamentals", "Trading Platforms: MT5 & TradingView", "Understanding Charts & Candlesticks"] },
+    { "name": "Intermediate Trading", "courses": ["Technical Analysis", "Market Structure", "Advanced Candlestick & Price Action", "Technical Indicators", "Fundamental Analysis: Why Economic News Moves Gold, Bitcoin and Oil"] },
+    { "name": "Advanced Trading", "courses": ["Smart Money Concepts (SMC)", "Institutional Trading Models", "Trading Strategies & Setup Development"] },
+    { "name": "Professional Trading Practice", "courses": ["Risk & Money Management", "Trading Psychology", "Backtesting & Strategy Validation", "Trading Journal & Performance Analysis", "Build Your Independent Trading System"] }
+  ],
+  "offerKick": "What we offer",
+  "offerHeading": "Everything free for <em>trading</em>.",
+  "offers": [
+    { "title": "Free Trading Strategies", "text": "Rule-based approaches explained step by step, with their limits.", "link": "/join" },
+    { "title": "Live Trading Sessions", "text": "Watch how a disciplined process is applied in real time.", "link": "/live" },
+    { "title": "Live Market Analysis", "text": "Structure, liquidity and key levels on Gold, Bitcoin and Oil.", "link": "/markets" },
+    { "title": "Trading Education", "text": "A 17-course self-paced Learning Hub from basics to your own system.", "link": "/learn" },
+    { "title": "Giveaways & Special Rewards", "text": "Planned from 2027. Details are published only when confirmed.", "link": "/championship" }
+  ]
+}
