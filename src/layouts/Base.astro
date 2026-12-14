@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV, CHAMP, FOOTER, STRIP, isHidden } from '../site';
+import { SITE, NAV, CHAMP, FOOTER, STRIP, SUPABASE, isHidden } from '../site';
 import { getCollection } from 'astro:content';
 import { md } from '../data/text';
 import Lang from '../components/Lang.astro';
@@ -19,7 +19,7 @@ const nav = [['/', 'Home'] as [string, string], ...NAV.filter(([h]) => !isHidden
 const off = isHidden(path);
 const cols: [string, [string, string][]][] = [
   ['Academy', [['/about', 'About Us'], ['/academy', 'Academy'], ['/faq', 'FAQ'], ['/community', 'Community'], ['/blog', 'Blog'], ['/contact', 'Contact']]],
-  ['Learning Hub', [['/learn', 'All 17 courses'], ['/tools/position-size', 'Trading tools'], ['/tools/calendar', 'Economic calendar'], ['/tools/journal', 'Trading journal'], ['/glossary', 'Glossary'], ['/learn/certificate', 'Certificate']]],
+  ['Learning Hub', [['/learn', 'All 17 courses'], ['/tools/position-size', 'Trading tools'], ['/tools/calendar', 'Economic calendar'], ['/tools/journal', 'Trading journal'], ['/glossary', 'Glossary'], ['/learn/certificate', 'Certificate'], ['/student', 'Student login']]],
   ['Free Mentorship', [['/join', 'Register'], ['/live', 'Live sessions'], ['/markets', 'Market Insights'], ['/videos', 'Videos'], ['/championship', 'Challenges & Rewards'], ['/results', 'Results'], ['/winners', 'Hall of fame']]],
   ['Legal', [['/legal#privacy-policy', 'Privacy Policy'], ['/legal#terms-of-use', 'Terms and Conditions'], ['/legal#disclaimer', 'Disclaimer'], ['/legal#risk-disclosure', 'Risk Disclaimer']]],
 ];
@@ -33,6 +33,7 @@ const cols: [string, [string, string][]][] = [
 <meta name="description" content={description}>
 {off && <><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"></>}
 <meta name="theme-color" content="#081633">
+{SUPABASE.url && SUPABASE.anonKey && <meta name="trl-sb" content={SUPABASE.url} data-key={SUPABASE.anonKey}>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {SITE.url && <link rel="canonical" href={abs(path === '/' ? '/' : path)}>}
 <meta property="og:type" content="website"><meta property="og:site_name" content={SITE.name}>

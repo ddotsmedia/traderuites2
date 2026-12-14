@@ -28,3 +28,9 @@ export const HIDDEN: string[] = [
 ];
 export const isHidden = (href: string) => { const p = href.split('#')[0].replace(/\/+$/, '') || '/'; return p !== '/' && HIDDEN.some((h) => p === h || p.startsWith(h + '/')); };
 export const STRIP = s.strip;
+/** Student login. Settings (admin panel) or PUBLIC_SUPABASE_URL / PUBLIC_SUPABASE_ANON_KEY at build time. Empty = login shows "coming soon". */
+const sb = (s.site as { supabase?: { url?: string; anonKey?: string } }).supabase ?? {};
+export const SUPABASE = {
+  url: (import.meta.env.PUBLIC_SUPABASE_URL as string) || sb.url || '',
+  anonKey: (import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string) || sb.anonKey || '',
+};

@@ -36,12 +36,15 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700
 @media (max-width:900px){.lessonwrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 </style>
 <script>
+import { getClient, syncProgress } from '../../scripts/student';
+const sbm = document.querySelector<HTMLMetaElement>('meta[name=trl-sb]');
 document.querySelectorAll<HTMLElement>('.quiz').forEach((q) => {
   q.querySelector('button')!.addEventListener('click', () => {
     const sets = q.querySelectorAll('fieldset'); let right = 0;
     sets.forEach((f) => { const c = f.querySelector<HTMLInputElement>('input:checked'); if (c && c.dataset.ok === '1') right++; });
     q.querySelector('.res')!.textContent = `${right} of ${sets.length} correct` + (right === sets.length ? '. Lesson marked as done.' : '. Try again.');
-    if (right === sets.length) { try { const d = JSON.parse(localStorage.getItem('trl-done') || '[]'); if (!d.includes(q.dataset.id)) d.push(q.dataset.id); localStorage.setItem('trl-done', JSON.stringify(d)); } catch (e) {} }
+    if (right === sets.length) { try { const d = JSON.parse(localStorage.getItem('trl-done') || '[]'); if (!d.includes(q.dataset.id)) d.push(q.dataset.id); localStorage.setItem('trl-done', JSON.stringify(d)); } catch (e) {}
+      if (sbm) getClient(sbm.content, sbm.dataset.key!).then(async (sb) => { const u = sb && (await sb.auth.getSession()).data.session?.user; if (sb && u) syncProgress(sb, u.id); }); }
   });
 });
 </script>

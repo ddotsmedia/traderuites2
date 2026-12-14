@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { getCollection } from 'astro:content';
+import { SUPABASE } from '../site';
+const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const on = !!(SUPABASE.url && SUPABASE.anonKey);
+---
+<Base title="Student login" description="Sign in to Trade Route Academy to save your course progress on every device.">
+<Hero kick="Student area" title="Student login" lead="Sign in to save your course progress and pick up on any device." />
+<section style="padding-top:8px"><div class="wrap" id="student" data-url={SUPABASE.url} data-key={SUPABASE.anonKey}>
+  {!on ? (
+    <div class="card"><h3>Coming soon</h3><p>Student accounts are on the way. Your progress is saved in this browser for now.</p><a class="btn btn-line" href="/learn" style="justify-self:start">Go to the Learning Hub</a></div>
+  ) : (<>
+    <p class="note" data-s="loading">Loading…</p>
+    <div class="g2" data-s="out" hidden>
+      <form class="card" id="auth" style="display:grid;gap:14px">
+        <h3 data-m="in">Sign in</h3><h3 data-m="up" hidden>Create an account</h3>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label data-pw>Password<input name="pw" type="password" minlength="6" autocomplete="current-password"></label>
+        <button class="btn btn-cta" type="submit" data-m="in">Sign in</button>
+        <button class="btn btn-cta" type="submit" data-m="up" hidden>Create account</button>
+        <button class="btn btn-line" type="button" id="magic">Email me a sign-in link</button>
+        <p><a href="#" id="toggle" data-m="in">New here? Create an account</a><a href="#" id="toggle2" data-m="up" hidden>Have an account? Sign in</a></p>
+        <p class="note" role="status">
+          <span data-msg="sent" hidden>Check your email for the link.</span>
+          <span data-msg="confirm" hidden>Account created. Check your email to confirm it, then sign in.</span>
+          <span data-msg="err" hidden>That did not work. Check your email and password and try again.</span>
+          <span data-msg="pw" hidden>Enter a password of at least 6 characters.</span>
+        </p>
+      </form>
+      <div class="card"><h3>Why sign in?</h3><p>Your finished lessons are saved to your account, so your progress and certificate follow you to your phone and computer.</p></div>
+    </div>
+    <div data-s="in" hidden style="display:grid;gap:20px">
+      <div class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <p style="margin:0">Signed in as <b id="who"></b></p><button class="btn btn-line" id="logout" type="button">Sign out</button>
+      </div>
+      <div class="head"><h2>My course progress</h2><p><b id="count">0</b> / {lessons.length} <span>courses done</span></p></div>
+      <div class="grid">{lessons.map((l) => (
+        <a class="card lesson" href={`/learn/${l.id}`} data-id={l.id}><span class="note">Lesson {l.data.order}<span class="done"> · Done ✓</span></span><h3>{l.data.title}</h3></a>))}</div>
+      <a class="btn btn-line" href="/learn/certificate" style="justify-self:start">My progress and certificate</a>
+    </div>
+  </>)}
+</div></section>
+</Base>
+<style>.done{display:none;color:var(--up);font-weight:700}.lesson.is-done .done{display:inline}[hidden]{display:none!important}</style>
+<script>
+import { getClient, syncProgress } from '../scripts/student';
+const box = document.getElementById('student')!;
+const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s);
+const all = (s: string) => box.querySelectorAll<HTMLElement>(s);
+const sb = await getClient(box.dataset.url!, box.dataset.key!);
+if (sb) {
+  const state = (s: string) => all('[data-s]').forEach((e) => (e.hidden = e.dataset.s !== s));
+  const msg = (m?: string) => all('[data-msg]').forEach((e) => (e.hidden = e.dataset.msg !== m));
+  let mode = 'in';
+  const setMode = (m: string) => { mode = m; all('[data-m]').forEach((e) => (e.hidden = e.dataset.m !== m)); msg(); };
+  const show = async (user: { id: string; email?: string } | null) => {
+    if (!user) return state('out');
+    $('#who')!.textContent = user.email || '';
+    state('in');
+    const done = await syncProgress(sb, user.id);
+    all('.lesson').forEach((c) => c.classList.toggle('is-done', done.includes(c.dataset.id!)));
+    $('#count')!.textContent = String(all('.lesson.is-done').length);
+  };
+  sb.auth.onAuthStateChange((_e, s) => { show(s?.user ?? null); });
+  ['#toggle', '#toggle2'].forEach((id) => $(id)!.addEventListener('click', (e) => { e.preventDefault(); setMode(mode === 'in' ? 'up' : 'in'); }));
+  const form = $<HTMLFormElement>('#auth')!;
+  const email = () => (form.email as HTMLInputElement).value.trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const password = (form.pw as HTMLInputElement).value;
+    if (password.length < 6) return msg('pw');
+    if (mode === 'in') { const { error } = await sb.auth.signInWithPassword({ email: email(), password }); msg(error ? 'err' : undefined); }
+    else { const { data, error } = await sb.auth.signUp({ email: email(), password, options: { emailRedirectTo: location.origin + '/student' } }); msg(error ? 'err' : data.session ? undefined : 'confirm'); }
+  });
+  $('#magic')!.addEventListener('click', async () => {
+    if (!form.email.reportValidity()) return;
+    const { error } = await sb.auth.signInWithOtp({ email: email(), options: { emailRedirectTo: location.origin + '/student' } });
+    msg(error ? 'err' : 'sent');
+  });
+  $('#logout')!.addEventListener('click', () => sb.auth.signOut());
+}
+</script>

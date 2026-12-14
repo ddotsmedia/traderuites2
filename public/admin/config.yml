@@ -1464,6 +1464,14 @@ collections:
           widget: string
           required: false
         hint: Google Sheet tabs published as CSV (File > Share > Publish to web > CSV). Leave empty to show the empty state.
+      - name: supabase
+        label: Student login (Supabase)
+        widget: object
+        required: false
+        hint: From your Supabase project, Settings > API. Leave both empty to show "coming soon" on the student login page.
+        fields:
+          - { name: url, label: Project URL, widget: string, required: false }
+          - { name: anonKey, label: Anon public key, widget: string, required: false }
       - name: signupEndpoint
         label: Signup endpoint
         widget: string
