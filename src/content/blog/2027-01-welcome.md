@@ -3,7 +3,7 @@ title: "How to use the Trade Route course"
 date: 2026-12-08
 summary: "A short guide to the three levels, the live classes and the championship."
 ---
-The course has three levels and 11 lessons. Start with Beginner even if you have traded before: the risk rules there are the ones most traders skip.
+The course has four levels and 17 courses. Start with Beginner even if you have traded before: the risk rules there are the ones most traders skip.
 
 1. Read one lesson and take its short quiz.
 2. Watch the live class Monday to Friday at 8 PM IST and ask your questions.

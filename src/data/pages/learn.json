@@ -1,21 +1,25 @@
 {
   "title": "Free trading course",
-  "description": "An 11-lesson free trading course in Malayalam, from candles to market structure, liquidity and risk management.",
+  "description": "A free 17-course trading academy in Malayalam, from financial markets and charts to Smart Money Concepts, risk and your own trading system.",
   "kick": "The course",
-  "heading": "Eleven lessons, <em>three levels</em>.",
-  "lead": "Read a lesson, take its short quiz, then watch the live class. Your progress is saved in this browser. Finish all 11 to get your certificate.",
+  "heading": "Seventeen courses, <em>four levels</em>.",
+  "lead": "Read a course, take its short quiz, then watch the live class. Your progress is saved in this browser. Finish all 17 to get your certificate.",
   "levels": [
     {
       "level": "Beginner",
-      "text": "How markets move, candles, trend, support and resistance, and your first risk rules."
+      "text": "Basic Trading: financial markets, forex fundamentals, MT5 and TradingView, charts and candlesticks."
     },
     {
       "level": "Intermediate",
-      "text": "Price action, market structure, liquidity, supply and demand, and order flow."
+      "text": "Intermediate Trading: technical analysis, market structure, price action, indicators and fundamental analysis."
     },
     {
       "level": "Advanced",
-      "text": "Risk management, your own strategy and journal, and psychology under pressure."
+      "text": "Advanced Trading: Smart Money Concepts, institutional trading models, strategies and setup development."
+    },
+    {
+      "level": "Professional",
+      "text": "Professional Trading Practice: risk and money management, psychology, backtesting, journal and your own trading system."
     }
   ]
 }

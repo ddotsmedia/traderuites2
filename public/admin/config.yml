@@ -1215,6 +1215,9 @@ collections:
   - label: Advanced
     field: level
     pattern: Advanced
+  - label: Professional
+    field: level
+    pattern: Professional
   - label: Drafts
     field: draft
     pattern: true
@@ -1234,7 +1237,7 @@ collections:
     required: false
     hint: Turn on to save without publishing. Turn off to make it live.
   - name: order
-    label: Lesson number
+    label: Course number
     widget: number
     value_type: int
     min: 1
@@ -1245,6 +1248,7 @@ collections:
     - Beginner
     - Intermediate
     - Advanced
+    - Professional
   - name: summary
     label: Summary
     widget: text
