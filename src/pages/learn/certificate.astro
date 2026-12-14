@@ -9,7 +9,7 @@ const ids = (await getCollection('lessons', ({ data }) => !data.draft)).map((l) 
 <Base title={P.title} description={fill(P.description)}>
 <Hero kick={P.kick} title={P.heading} lead={P.lead} />
 <section style="padding-top:8px"><div class="wrap g2" id="cert" data-ids={JSON.stringify(ids)}>
-  <div class="card"><span class="note">Your progress</span><b class="prog" id="prog">0 / 11</b><div class="bar"><span id="bar"></span></div><a class="btn btn-line" href="/learn" style="justify-self:start">Continue the course</a></div>
+  <div class="card"><span class="note">Your progress</span><b class="prog" id="prog">0 / 17</b><div class="bar"><span id="bar"></span></div><a class="btn btn-line" href="/learn" style="justify-self:start">Continue the course</a></div>
   <div class="card" id="ready" hidden><label>Your name, as it should appear<input id="nm" autocomplete="name" maxlength="40"></label><button class="btn btn-acc" type="button" id="dl">Download certificate</button><p class="note">This certificate shows you finished the free course. It is not a professional or regulated qualification.</p></div>
 </div></section>
 </Base>
@@ -24,6 +24,6 @@ document.getElementById('ready')!.hidden = n < ids.length;
 document.getElementById('dl')!.addEventListener('click', () => {
   const name = (document.getElementById('nm') as HTMLInputElement).value.trim() || 'Trade Route learner';
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  download(card('Certificate of completion', [name, 'completed the 11-lesson trading course', 'Beginner · Intermediate · Advanced'], `Free course · ${date}`), 'trade-route-certificate.png');
+  download(card('Certificate of completion', [name, 'completed the 17-course trading academy', 'Basic · Intermediate · Advanced · Professional'], `Free course · ${date}`), 'trade-route-certificate.png');
 });
 </script>

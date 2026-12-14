@@ -35,7 +35,7 @@
     {
       "term": "Stop loss",
       "definition": "An order that closes a trade at a set loss.",
-      "lesson": "first-risk-rules"
+      "lesson": "risk-money-management"
     },
     {
       "term": "Take profit",
@@ -44,7 +44,7 @@
     {
       "term": "Risk to reward",
       "definition": "The possible gain of a trade divided by its possible loss.",
-      "lesson": "risk-management"
+      "lesson": "risk-money-management"
     },
     {
       "term": "Drawdown",
@@ -53,32 +53,32 @@
     {
       "term": "Candlestick",
       "definition": "A chart bar showing open, high, low and close for one period.",
-      "lesson": "how-markets-move"
+      "lesson": "charts-candlesticks"
     },
     {
       "term": "Wick",
       "definition": "The thin line of a candle showing prices reached but not held.",
-      "lesson": "how-markets-move"
+      "lesson": "charts-candlesticks"
     },
     {
       "term": "Timeframe",
       "definition": "The period each candle covers, such as 5 minutes, 4 hours or 1 day.",
-      "lesson": "how-markets-move"
+      "lesson": "charts-candlesticks"
     },
     {
       "term": "Trend",
       "definition": "The general direction of price: up, down or sideways.",
-      "lesson": "trend-support-resistance"
+      "lesson": "technical-analysis"
     },
     {
       "term": "Support",
       "definition": "A level where falling price has tended to stop.",
-      "lesson": "trend-support-resistance"
+      "lesson": "technical-analysis"
     },
     {
       "term": "Resistance",
       "definition": "A level where rising price has tended to stop.",
-      "lesson": "trend-support-resistance"
+      "lesson": "technical-analysis"
     },
     {
       "term": "Price action",
@@ -113,57 +113,57 @@
     {
       "term": "Liquidity",
       "definition": "Where many orders sit, often stop losses beyond swing points.",
-      "lesson": "liquidity"
+      "lesson": "smart-money-concepts"
     },
     {
       "term": "Liquidity sweep",
       "definition": "Price runs through clustered stops, then reverses.",
-      "lesson": "liquidity"
+      "lesson": "smart-money-concepts"
     },
     {
       "term": "Stop hunt",
       "definition": "Another name for a move that takes out obvious stop losses.",
-      "lesson": "liquidity"
+      "lesson": "smart-money-concepts"
     },
     {
       "term": "Supply zone",
       "definition": "The base before a strong move down.",
-      "lesson": "supply-demand"
+      "lesson": "smart-money-concepts"
     },
     {
       "term": "Demand zone",
       "definition": "The base before a strong move up.",
-      "lesson": "supply-demand"
+      "lesson": "smart-money-concepts"
     },
     {
       "term": "Order flow",
       "definition": "The buying and selling pressure behind price moves.",
-      "lesson": "order-flow"
+      "lesson": "institutional-trading-models"
     },
     {
       "term": "Fair value gap",
       "definition": "A gap between candle wicks left by a very fast move.",
-      "lesson": "order-flow"
+      "lesson": "institutional-trading-models"
     },
     {
       "term": "Displacement",
       "definition": "A fast, one-directional move showing aggressive orders.",
-      "lesson": "order-flow"
+      "lesson": "institutional-trading-models"
     },
     {
       "term": "Expectancy",
       "definition": "The average result per trade over many trades.",
-      "lesson": "risk-management"
+      "lesson": "risk-money-management"
     },
     {
       "term": "Correlation",
       "definition": "How closely two markets move together.",
-      "lesson": "risk-management"
+      "lesson": "risk-money-management"
     },
     {
       "term": "Trading journal",
       "definition": "A record of each trade, its reason, result and lessons.",
-      "lesson": "strategy-journal"
+      "lesson": "journal-performance"
     },
     {
       "term": "Overtrading",
