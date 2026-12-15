@@ -18,13 +18,13 @@ jobs:
     env:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/traderuites2' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - name: Check that the site builds before touching the server
         run: npm ci && npm run build
       - name: Pull, rebuild and restart on the VPS
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@v1.2.5
         env:
           REPO_URL: https://github.com/${{ github.repository }}.git
           REF: ${{ github.sha }}
