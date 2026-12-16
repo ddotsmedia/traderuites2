@@ -38,7 +38,7 @@ collections:
 - name: pages
   label: Pages
   icon: description
-  description: Edit any page here. To delete a page, open it and turn on Delete this page from the site (turn it off to restore it). To add a new page, use Pages you add.
+  description: Edit any page here. To delete a page, open it and turn on Delete this page from the site (turn it off to restore it). To remove a section, open Home, About, Championship, Community or Live and tick it under Remove sections at the top. To add a new page, use Pages you add.
   files:
   - name: home
     label: Home
